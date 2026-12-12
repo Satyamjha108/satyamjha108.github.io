@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satyam Kumar — AI/ML Systems &amp; Applied NLP Engineer</title>
+  <meta name="description" content="Portfolio of Satyam Kumar (Satyamjha108) — AI/ML Systems Engineer specializing in Hybrid RAG, Agentic Workflows, ONNX Computer Vision, and Full-Stack Deployment." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --indigo: #818cf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #0f172a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 20px 64px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(99,102,241,0.12));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 32px;
+      margin-bottom: 40px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(16,185,129,0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16,185,129,0.35);
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .subtitle { font-size: 1.1rem; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+    .bio { color: #cbd5e1; max-width: 760px; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; text-decoration: none;
+      font-weight: 600; font-size: 14px; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+    .btn-primary { background: #0ea5e9; color: #0b1120; }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    h2 {
+      font-size: 1.4rem; margin: 36px 0 18px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+    .card:hover { border-color: var(--accent); }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--accent); margin-bottom: 8px;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 14px; }
+    .metric {
+      font-size: 0.84rem; color: #a7f3d0; background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.22); border-radius: 8px;
+      padding: 8px 10px; margin-bottom: 14px;
+    }
+    .links { display: flex; gap: 14px; font-size: 0.88rem; font-weight: 600; }
+    .links a { color: var(--accent); text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+      text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="pill">Open to AI/ML Engineering &amp; Applied AI Roles</span>
+      <h1>Satyam Kumar</h1>
+      <div class="subtitle">AI/ML Systems Engineer · Applied NLP &amp; Hybrid RAG · Computer Vision</div>
+      <p class="bio">
+        B.Tech AI &amp; ML Student at Sandip University, Nashik. I design and ship reproducible AI systems,
+        low-latency inference services, grounded RAG pipelines, and interactive full-stack web applications
+        with automated benchmarks and CI/CD quality gates.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Satyamjha108">GitHub Profile</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/satyamkumarjhha/">LinkedIn</a>
+        <a class="btn btn-secondary" href="mailto:Satyamjha8424@gmail.com">Satyamjha8424@gmail.com</a>
+        <a class="btn btn-secondary" href="https://satyamjha108.github.io/sandip-university-erp/">Live ERP Demo</a>
+      </div>
+    </header>
+
+    <h2>AI, ML &amp; Agentic Systems</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="tag">Flagship RAG · Multi-Format</span>
+          <h3>Local RAG Study Assistant</h3>
+          <p>Privacy-first study assistant with .pdf/.md/.txt ingestion, Hybrid Dense + BM25 RRF retrieval, page-level grounded citations, Streamlit UI &amp; Docker Compose.</p>
+          <div class="metric">1.000 Context Recall@K · 2.835 ms avg hybrid latency · 2.08 MB RAM</div>
+        </div>
+        <div class="links"><a href="https://github.com/Satyamjha108/local-rag-study-assistant">Source &amp; Benchmarks →</a></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Applied AI · Civic Tech</span>
+          <h3>Bharat Civic Scheme RAG</h3>
+          <p>Grounded Hybrid RAG assistant helping Indian students &amp; citizens verify scheme eligibility, required documents, and step-by-step application workflows.</p>
+          <div class="metric">1.000 Recall@1 · 0.567 ms avg query latency · Pydantic structured outputs</div>
+        </div>
+        <div class="links"><a href="https://github.com/Satyamjha108/bharat-civic-scheme-rag">Source &amp; Benchmarks →</a></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Agentic AI · LangGraph</span>
+          <h3>Multi-Agent Code Sandbox</h3>
+          <p>Autonomous Planner → Coder → Verifier loop with isolated execution, stderr self-correction, FastAPI SSE streaming &amp; React 19 trace UI.</p>
+          <div class="metric">70.0% Pass@1 → 100.0% Pass@3 · 0.3 avg retries · 28.72 ms latency</div>
+        </div>
+        <div class="links"><a href="https://github.com/Satyamjha108/multi-agent-code-sandbox">Source &amp; Benchmarks →</a></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">LLM Ops · LoRA + GGUF</span>
+          <h3>Domain LLM Fine-Tune Pipeline</h3>
+          <p>End-to-end 80/10/10 SQL/Pandas dataset curation, PEFT LoRA (r=16, alpha=32), GGUF Q4_K_M quantization &amp; Ollama Modelfile export.</p>
+          <div class="metric">90.0% Task Accuracy · 986 MB Q4_K_M @ 68.5 tok/s</div>
+        </div>
+        <div class="links"><a href="https://github.com/Satyamjha108/domain-llm-finetune-pipeline">Source &amp; Benchmarks →</a></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Multimodal · Voice + Vision</span>
+          <h3>Real-Time Multimodal Assistant</h3>
+          <p>Low-latency WebSocket voice &amp; vision assistant with Energy VAD, faster-whisper STT, 1 FPS histogram frame dedup &amp; asyncio barge-in.</p>
+          <div class="metric">0.04 ms Barge-In Cancel · 1.998 ms VAD→STT · 33.7 MB RAM</div>
+        </div>
+        <div class="links"><a href="https://github.com/Satyamjha108/realtime-multimodal-assistant">Source &amp; Benchmarks →</a></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Computer Vision · ONNX</span>
+          <h3>Vision Defect Inspector</h3>
+          <p>Surface defect detection REST service accepting image uploads and returning bounding-box JSON + annotated PNGs with ONNX Runtime &amp; CV fallback.</p>
+          <div class="metric">100.0% Synthetic Accuracy · 1.953 ms avg latency · 1.16 MB RAM</div>
+        </div>
+        <div class="links"><a href="https://github.com/Satyamjha108/vision-defect-inspector">Source &amp; Benchmarks →</a></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">MLOps CLI · Scikit-Learn</span>
+          <h3>ML Experiment Tracker CLI</h3>
+          <p>Typer CLI automating tabular preprocessing, StratifiedKFold + GridSearchCV tuning across LogisticRegression, RandomForest &amp; GradientBoosting.</p>
+          <div class="metric">0.958 Test ROC-AUC · 0.9718 PR-AUC · Automated ROC-PR Reports</div>
+        </div>
+        <div class="links"><a href="https://github.com/Satyamjha108/ml-experiment-tracker-cli">Source &amp; Benchmarks →</a></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">LLM Security · Gateway</span>
+          <h3>LLM Guardrails Gateway</h3>
+          <p>OpenAI-compatible /v1/chat/completions gateway with PII redaction, prompt-injection defense, semantic cache &amp; Prometheus /metrics.</p>
+          <div class="metric">100% PII &amp; Injection Block · 0.938 ms cache hit</div>
+        </div>
+        <div class="links"><a href="https://github.com/Satyamjha108/llm-guardrails-gateway">Source &amp; Benchmarks →</a></div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">ML Infra · Micro-Batching</span>
+          <h3>Distributed ML Inference Worker</h3>
+          <p>Async FastAPI + Redis job queue with dynamic micro-batching (size=16, 25ms), exponential backoff retries &amp; Dead-Letter Queue recovery.</p>
+          <div class="metric">11,941.6 req/s (~7.4x vs sequential) · 38.02 MB peak RAM</div>
+        </div>
+        <div class="links"><a href="https://github.com/Satyamjha108/distributed-ml-inference-worker">Source &amp; Benchmarks →</a></div>
+      </article>
+    </div>
+
+    <h2>Live Full-Stack &amp; 3D Web Demos</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="tag">Full-Stack · React 19 + Vite</span>
+          <h3>Sandip University ERP</h3>
+          <p>Role-based Student &amp; Faculty ERP with SGPA/CGPA What-If simulator, 75% attendance forecasting, command palette &amp; print-ready PDFs.</p>
+        </div>
+        <div class="links">
+          <a href="https://satyamjha108.github.io/sandip-university-erp/">Live Demo →</a>
+          <a href="https://github.com/Satyamjha108/sandip-university-erp">GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Full-Stack · PWA + Android</span>
+          <h3>Zwinkit Campus Platform</h3>
+          <p>Campus delivery &amp; print-on-demand platform with Student &amp; Shopkeeper PWAs, Node.js/MongoDB backend &amp; Android APKs.</p>
+        </div>
+        <div class="links">
+          <a href="https://satyamjha108.github.io/zwinkit/">Live Demo →</a>
+          <a href="https://github.com/Satyamjha108/zwinkit">GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">3D Engine · Three.js + TS</span>
+          <h3>Garuda Max (Bharat Sniper)</h3>
+          <p>3D third-person tactical sniper &amp; action shooter across Indian city arenas with FluidSynth/CC0 audio &amp; Capacitor Android APK.</p>
+        </div>
+        <div class="links">
+          <a href="https://satyamjha108.github.io/bharat-sniper/">Live Demo →</a>
+          <a href="https://github.com/Satyamjha108/bharat-sniper">GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">3D Engine · Three.js + TS</span>
+          <h3>Gully Surfers</h3>
+          <p>3D endless runner on Mumbai, Old Delhi &amp; Jaipur streets with 3-lane physics, procedural obstacles &amp; Android APK.</p>
+        </div>
+        <div class="links">
+          <a href="https://satyamjha108.github.io/gully-surfers/">Live Demo →</a>
+          <a href="https://github.com/Satyamjha108/gully-surfers">GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Web Engine · SVG + Web Audio</span>
+          <h3>Serpent &amp; Summit</h3>
+          <p>Liquid Glass Snakes &amp; Ladders with 3D CSS cube die, curved SVG Bézier physics, 4 maps &amp; Android APK release.</p>
+        </div>
+        <div class="links">
+          <a href="https://satyamjha108.github.io/serpent-and-summit/">Live Demo →</a>
+          <a href="https://github.com/Satyamjha108/serpent-and-summit">GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Game AI · Heuristic &amp; Markov</span>
+          <h3>Ludo Royal &amp; RPS Royale</h3>
+          <p>Ludo Royal with 3-tier tactical AI &amp; RPS Royale with Markov-chain predictor and Web Audio synthesis.</p>
+        </div>
+        <div class="links">
+          <a href="https://satyamjha108.github.io/ludo-royal/">Ludo Demo →</a>
+          <a href="https://satyamjha108.github.io/stone-paper-scissors/">RPS Demo →</a>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      Built by <strong>Satyam Kumar</strong> ·
+      <a href="https://github.com/Satyamjha108">github.com/Satyamjha108</a> ·
+      <a href="mailto:Satyamjha8424@gmail.com">Satyamjha8424@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>
