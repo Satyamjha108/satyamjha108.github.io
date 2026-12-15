@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-accent="emerald">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,6 +18,10 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <!-- Cursor-Spotlight Architectural Dot Matrix -->
+    <div class="dot-grid-base" aria-hidden="true"></div>
+    <div class="dot-grid-glow" aria-hidden="true"></div>
+
     <header class="topbar">
       <div class="container topbar-inner">
         <a href="#top" class="brand">
@@ -26,16 +30,19 @@
         </a>
         <nav class="nav-links" aria-label="Primary navigation">
           <a href="#projects">Projects</a>
+          <a href="#lab">Local Lab</a>
           <a href="#opensource">Open Source</a>
-          <a href="#stack">Stack</a>
           <a href="https://github.com/Satyamjha108" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://linkedin.com/in/satyamkumarjhha" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <button type="button" id="open-palette" class="cmd-pill mono" aria-label="Open Command Palette">
+            ⌘K
+          </button>
         </nav>
       </div>
     </header>
 
     <main id="top" class="container">
-      <section class="hero" aria-labelledby="hero-heading">
+      <section class="hero reveal" aria-labelledby="hero-heading">
         <div class="hero-badge mono">
           <span class="status-dot" aria-hidden="true"></span>
           Open to AI/ML &amp; Systems Engineering Roles
@@ -70,98 +77,253 @@
         </div>
 
         <div class="cta-row">
-          <a href="#projects" class="btn btn-primary">Explore Systems</a>
-          <button type="button" id="copy-email" class="btn">Copy Email</button>
+          <a href="#projects" class="btn btn-primary magnetic">Explore Systems</a>
+          <button type="button" id="copy-email" class="btn magnetic">Copy Email</button>
+          <button type="button" id="open-palette-hero" class="btn mono magnetic">⌘K Terminal</button>
           <a href="https://github.com/Satyamjha108" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
-          <a href="https://instagram.com/satyam_jhha_" target="_blank" rel="noopener noreferrer" class="btn">Instagram ↗</a>
         </div>
       </section>
 
-      <section id="projects" class="section" aria-labelledby="projects-heading">
+      <!-- FLAGSHIP PROJECT CARDS WITH 3-TAB SWITCHER -->
+      <section id="projects" class="section reveal" aria-labelledby="projects-heading">
         <div class="section-head">
           <h2 id="projects-heading">Flagship Systems</h2>
-          <span class="mono muted">3 Production Mega-Projects</span>
+          <span class="mono muted">Overview · Architecture · Live Output</span>
         </div>
 
         <div class="cards-grid">
-          <article class="card">
+          <!-- CARD 1: CAMPUS-OS -->
+          <article id="card-campus" class="card">
             <div class="card-head">
               <div>
                 <span class="tag mono">UNIFIED CAMPUS SUPER-APP</span>
                 <h3>CampusOS</h3>
               </div>
-              <span class="metric-tag mono">94.8% RRF</span>
+              <div class="tab-pills mono" role="tablist" aria-label="CampusOS views">
+                <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-card="campus" data-tab="overview">Overview</button>
+                <button type="button" class="tab-pill" role="tab" aria-selected="false" data-card="campus" data-tab="arch">Architecture</button>
+                <button type="button" class="tab-pill" role="tab" aria-selected="false" data-card="campus" data-tab="output">Live Output</button>
+              </div>
             </div>
-            <p class="card-desc">
-              Full-stack student ERP with 75% attendance risk &amp; bunk planner, CGPA predictor, Zwinkit commerce &amp;
-              smart print queue, digital hostel gate-pass, and Hybrid BM25 + Dense RAG syllabus &amp; scholarship engine.
-            </p>
-            <div class="stack-row mono">
-              <span>React 19</span><span>TypeScript</span><span>FastAPI</span><span>Ollama</span><span>Capacitor</span>
+
+            <div class="tab-panel is-active" data-panel="campus-overview">
+              <p class="card-desc">
+                Full-stack student ERP with 75% attendance bunk planner, CGPA predictor, Zwinkit commerce &amp; smart
+                print queue, digital hostel gate-pass, and Hybrid BM25 + Dense RAG syllabus &amp; scholarship engine.
+              </p>
+              <div class="stack-row mono">
+                <span>React 19</span><span>TypeScript</span><span>FastAPI</span><span>Ollama</span><span>Capacitor</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://satyamjha108.github.io/campus-os/" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic">Live Web Demo ↗</a>
+                <a href="https://github.com/Satyamjha108/campus-os" target="_blank" rel="noopener noreferrer" class="btn">Source Code ↗</a>
+              </div>
             </div>
-            <div class="card-actions">
-              <a href="https://satyamjha108.github.io/campus-os/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                Live Web Demo ↗
-              </a>
-              <a href="https://github.com/Satyamjha108/campus-os" target="_blank" rel="noopener noreferrer" class="btn">
-                Source Code ↗
-              </a>
+
+            <div class="tab-panel" data-panel="campus-arch">
+              <svg class="arch-svg" viewBox="0 0 720 120" role="img" aria-label="CampusOS architecture">
+                <path d="M128 60 H188 M312 60 H372 M512 60 H572" class="arch-line" />
+                <rect x="8" y="34" width="120" height="52" rx="8" class="arch-node" />
+                <text x="68" y="57" text-anchor="middle" class="arch-title">Query / PDF</text>
+                <text x="68" y="73" text-anchor="middle" class="arch-sub">React 19 PWA</text>
+
+                <rect x="188" y="34" width="124" height="52" rx="8" class="arch-node" />
+                <text x="250" y="57" text-anchor="middle" class="arch-title">BM25 + Dense</text>
+                <text x="250" y="73" text-anchor="middle" class="arch-sub">Hybrid Vectors</text>
+
+                <rect x="372" y="34" width="140" height="52" rx="8" class="arch-node arch-node-accent" />
+                <text x="442" y="57" text-anchor="middle" class="arch-title">RRF + Ollama</text>
+                <text x="442" y="73" text-anchor="middle" class="arch-sub">Q4_K_M k=60</text>
+
+                <rect x="572" y="34" width="140" height="52" rx="8" class="arch-node" />
+                <text x="642" y="57" text-anchor="middle" class="arch-title">Cited Output</text>
+                <text x="642" y="73" text-anchor="middle" class="arch-sub">Page + Snippet</text>
+              </svg>
+            </div>
+
+            <div class="tab-panel" data-panel="campus-output">
+              <div class="term-box">
+                <div class="term-bar mono">
+                  <span>POST /api/v1/rag/query</span>
+                  <div class="term-actions">
+                    <button type="button" class="term-btn" data-run-sample="campus">▶ Run Sample</button>
+                    <button type="button" class="term-btn" data-copy-sample="campus">Copy</button>
+                  </div>
+                </div>
+                <pre class="term-pre mono" data-output="campus">Click [▶ Run Sample] to stream Hybrid RRF citation output...</pre>
+              </div>
             </div>
           </article>
 
-          <article class="card">
+          <!-- CARD 2: SENTINEL-DEVOPS-AGENT -->
+          <article id="card-sentinel" class="card">
             <div class="card-head">
               <div>
                 <span class="tag mono">AUTONOMOUS PR SANDBOX</span>
                 <h3>Sentinel DevOps Agent</h3>
               </div>
-              <span class="metric-tag mono">175ms Boot</span>
+              <div class="tab-pills mono" role="tablist" aria-label="Sentinel views">
+                <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-card="sentinel" data-tab="overview">Overview</button>
+                <button type="button" class="tab-pill" role="tab" aria-selected="false" data-card="sentinel" data-tab="arch">Architecture</button>
+                <button type="button" class="tab-pill" role="tab" aria-selected="false" data-card="sentinel" data-tab="output">Live Output</button>
+              </div>
             </div>
-            <p class="card-desc">
-              Self-hosted LangGraph code reviewer with regex/entropy secret redaction, prompt-injection firewall (HTTP
-              400), semantic caching, OpenTelemetry spans, and network-disabled Docker verification sandboxes.
-            </p>
-            <div class="stack-row mono">
-              <span>LangGraph</span><span>FastAPI SSE</span><span>Docker SDK</span><span>OpenTelemetry</span><span>Capacitor</span>
+
+            <div class="tab-panel is-active" data-panel="sentinel-overview">
+              <p class="card-desc">
+                Self-hosted LangGraph code reviewer with regex/entropy secret redaction, prompt-injection firewall (HTTP
+                400), semantic caching, OpenTelemetry spans, and network-disabled Docker verification sandboxes.
+              </p>
+              <div class="stack-row mono">
+                <span>LangGraph</span><span>FastAPI SSE</span><span>Docker SDK</span><span>OpenTelemetry</span><span>Capacitor</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://satyamjha108.github.io/sentinel-devops-agent/" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic">Live Web Demo ↗</a>
+                <a href="https://github.com/Satyamjha108/sentinel-devops-agent" target="_blank" rel="noopener noreferrer" class="btn">Source Code ↗</a>
+              </div>
             </div>
-            <div class="card-actions">
-              <a href="https://satyamjha108.github.io/sentinel-devops-agent/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                Live Web Demo ↗
-              </a>
-              <a href="https://github.com/Satyamjha108/sentinel-devops-agent" target="_blank" rel="noopener noreferrer" class="btn">
-                Source Code ↗
-              </a>
+
+            <div class="tab-panel" data-panel="sentinel-arch">
+              <svg class="arch-svg" viewBox="0 0 720 120" role="img" aria-label="Sentinel architecture">
+                <path d="M128 60 H188 M312 60 H372 M512 60 H572" class="arch-line" />
+                <rect x="8" y="34" width="120" height="52" rx="8" class="arch-node" />
+                <text x="68" y="57" text-anchor="middle" class="arch-title">PR Diff Input</text>
+                <text x="68" y="73" text-anchor="middle" class="arch-sub">FastAPI SSE</text>
+
+                <rect x="188" y="34" width="124" height="52" rx="8" class="arch-node arch-node-accent" />
+                <text x="250" y="57" text-anchor="middle" class="arch-title">Guardrails</text>
+                <text x="250" y="73" text-anchor="middle" class="arch-sub">PII + Injection</text>
+
+                <rect x="372" y="34" width="140" height="52" rx="8" class="arch-node" />
+                <text x="442" y="57" text-anchor="middle" class="arch-title">LangGraph</text>
+                <text x="442" y="73" text-anchor="middle" class="arch-sub">Plan -&gt; Patch</text>
+
+                <rect x="572" y="34" width="140" height="52" rx="8" class="arch-node" />
+                <text x="642" y="57" text-anchor="middle" class="arch-title">Docker Box</text>
+                <text x="642" y="73" text-anchor="middle" class="arch-sub">net=disabled</text>
+              </svg>
+            </div>
+
+            <div class="tab-panel" data-panel="sentinel-output">
+              <div class="term-box">
+                <div class="term-bar mono">
+                  <span>POST /api/v1/review/stream</span>
+                  <div class="term-actions">
+                    <button type="button" class="term-btn" data-run-sample="sentinel">▶ Run Sample</button>
+                    <button type="button" class="term-btn" data-copy-sample="sentinel">Copy</button>
+                  </div>
+                </div>
+                <pre class="term-pre mono" data-output="sentinel">Click [▶ Run Sample] to stream PII redaction + Docker sandbox verification...</pre>
+              </div>
             </div>
           </article>
 
-          <article class="card">
+          <!-- CARD 3: EDGE-VISION-MLOPS -->
+          <article id="card-edge" class="card">
             <div class="card-head">
               <div>
                 <span class="tag mono">EDGE CV &amp; DRIFT ENGINE</span>
                 <h3>Edge Vision MLOps</h3>
               </div>
-              <span class="metric-tag mono">14.2ms INT8</span>
+              <div class="tab-pills mono" role="tablist" aria-label="Edge Vision views">
+                <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-card="edge" data-tab="overview">Overview</button>
+                <button type="button" class="tab-pill" role="tab" aria-selected="false" data-card="edge" data-tab="arch">Architecture</button>
+                <button type="button" class="tab-pill" role="tab" aria-selected="false" data-card="edge" data-tab="output">Live Output</button>
+              </div>
             </div>
-            <p class="card-desc">
-              Real-time WebSocket computer vision pipeline benchmarking FP32 vs. INT8 ONNX quantization (-75% memory),
-              ADWIN/PSI concept-drift watchdog, Prometheus metrics, and automated LoRA retraining.
-            </p>
-            <div class="stack-row mono">
-              <span>ONNX INT8</span><span>OpenCV</span><span>WebSockets</span><span>PyTorch PEFT</span><span>Capacitor</span>
+
+            <div class="tab-panel is-active" data-panel="edge-overview">
+              <p class="card-desc">
+                Real-time WebSocket computer vision pipeline benchmarking FP32 vs. INT8 ONNX quantization (-75% memory),
+                ADWIN/PSI concept-drift watchdog, Prometheus metrics, and automated LoRA retraining.
+              </p>
+              <div class="stack-row mono">
+                <span>ONNX INT8</span><span>OpenCV</span><span>WebSockets</span><span>PyTorch PEFT</span><span>Capacitor</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://satyamjha108.github.io/edge-vision-mlops/" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic">Live Web Demo ↗</a>
+                <a href="https://github.com/Satyamjha108/edge-vision-mlops" target="_blank" rel="noopener noreferrer" class="btn">Source Code ↗</a>
+              </div>
             </div>
-            <div class="card-actions">
-              <a href="https://satyamjha108.github.io/edge-vision-mlops/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                Live Web Demo ↗
-              </a>
-              <a href="https://github.com/Satyamjha108/edge-vision-mlops" target="_blank" rel="noopener noreferrer" class="btn">
-                Source Code ↗
-              </a>
+
+            <div class="tab-panel" data-panel="edge-arch">
+              <svg class="arch-svg" viewBox="0 0 720 120" role="img" aria-label="Edge Vision architecture">
+                <path d="M128 60 H188 M312 60 H372 M512 60 H572" class="arch-line" />
+                <rect x="8" y="34" width="120" height="52" rx="8" class="arch-node" />
+                <text x="68" y="57" text-anchor="middle" class="arch-title">WS Frame</text>
+                <text x="68" y="73" text-anchor="middle" class="arch-sub">Camera / Edge</text>
+
+                <rect x="188" y="34" width="124" height="52" rx="8" class="arch-node arch-node-accent" />
+                <text x="250" y="57" text-anchor="middle" class="arch-title">ONNX INT8</text>
+                <text x="250" y="73" text-anchor="middle" class="arch-sub">14.2ms p50</text>
+
+                <rect x="372" y="34" width="140" height="52" rx="8" class="arch-node" />
+                <text x="442" y="57" text-anchor="middle" class="arch-title">StreamGuard</text>
+                <text x="442" y="73" text-anchor="middle" class="arch-sub">ADWIN + PSI</text>
+
+                <rect x="572" y="34" width="140" height="52" rx="8" class="arch-node" />
+                <text x="642" y="57" text-anchor="middle" class="arch-title">LoRA Retrain</text>
+                <text x="642" y="73" text-anchor="middle" class="arch-sub">Export + Metrics</text>
+              </svg>
+            </div>
+
+            <div class="tab-panel" data-panel="edge-output">
+              <div class="term-box">
+                <div class="term-bar mono">
+                  <span>GET /api/v1/benchmark</span>
+                  <div class="term-actions">
+                    <button type="button" class="term-btn" data-run-sample="edge">▶ Run Sample</button>
+                    <button type="button" class="term-btn" data-copy-sample="edge">Copy</button>
+                  </div>
+                </div>
+                <pre class="term-pre mono" data-output="edge">Click [▶ Run Sample] to stream INT8 telemetry and ADWIN/PSI drift alert...</pre>
+              </div>
             </div>
           </article>
         </div>
       </section>
 
-      <section id="opensource" class="section" aria-labelledby="oss-heading">
+      <!-- APPLE SILICON LOCAL AI LAB HARDWARE VISUALIZER -->
+      <section id="lab" class="section reveal" aria-labelledby="lab-heading">
+        <div class="section-head">
+          <h2 id="lab-heading">Apple Silicon Local AI Lab</h2>
+          <span class="mono muted">M5 MacBook Air · 16GB Unified Memory</span>
+        </div>
+
+        <div class="card">
+          <div class="lab-presets mono">
+            <button type="button" class="tab-pill is-active" data-lab="campus">CampusOS RAG</button>
+            <button type="button" class="tab-pill" data-lab="sentinel">Sentinel Docker Sandbox</button>
+            <button type="button" class="tab-pill" data-lab="edge">Edge INT8 Vision</button>
+          </div>
+
+          <div class="lab-bars mono">
+            <div class="lab-row">
+              <span>Model Weights</span>
+              <div class="bar-track"><div id="lab-bar-weights" class="bar-fill fill-accent" style="--w: 34%"></div></div>
+              <span id="lab-val-weights">5.4 GB</span>
+            </div>
+            <div class="lab-row">
+              <span>KV Cache / Runtime</span>
+              <div class="bar-track"><div id="lab-bar-kv" class="bar-fill fill-cyan" style="--w: 11%"></div></div>
+              <span id="lab-val-kv">1.8 GB</span>
+            </div>
+            <div class="lab-row">
+              <span>Docker / OS Headroom</span>
+              <div class="bar-track"><div id="lab-bar-headroom" class="bar-fill fill-muted" style="--w: 55%"></div></div>
+              <span id="lab-val-headroom">8.8 GB</span>
+            </div>
+          </div>
+
+          <div class="lab-footer mono">
+            <span>Throughput / Latency: <strong id="lab-throughput" class="text-accent">48.5 t/s · 18.4ms RRF</strong></span>
+            <span>Runtime: <strong id="lab-runtime">Ollama Q4_K_M + FastAPI</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPEN-SOURCE CONTRIBUTIONS -->
+      <section id="opensource" class="section reveal" aria-labelledby="oss-heading">
         <div class="section-head">
           <h2 id="oss-heading">Open-Source Contributions</h2>
           <span class="mono muted">Upstream Pull Requests</span>
@@ -185,28 +347,6 @@
           </a>
         </div>
       </section>
-
-      <section id="stack" class="section" aria-labelledby="stack-heading">
-        <div class="section-head">
-          <h2 id="stack-heading">Technical Stack</h2>
-          <span class="mono muted">Apple Silicon 16GB Lab</span>
-        </div>
-
-        <div class="stack-grid">
-          <div class="card">
-            <h3 class="stack-title mono">AI &amp; LLM Systems</h3>
-            <p class="card-desc">Ollama · PyTorch · PEFT / LoRA · GGUF Quantization · LangGraph · Hybrid RAG (BM25 + Dense RRF) · Pydantic</p>
-          </div>
-          <div class="card">
-            <h3 class="stack-title mono">MLOps &amp; Edge Vision</h3>
-            <p class="card-desc">ONNX Runtime (INT8/FP32) · OpenCV · ADWIN / PSI Drift Detection · OpenTelemetry · Prometheus</p>
-          </div>
-          <div class="card">
-            <h3 class="stack-title mono">Backend &amp; Web</h3>
-            <p class="card-desc">Python 3.11+ · FastAPI · WebSockets / SSE · Docker · TypeScript · React 19 · Tailwind CSS · Capacitor</p>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="footer mono">
@@ -215,6 +355,24 @@
         <span>Satyamjha8424@gmail.com</span>
       </div>
     </footer>
+
+    <!-- NATIVE DIALOG: ⌘K COMMAND PALETTE & QUICK TERMINAL -->
+    <dialog id="command-palette" class="cmd-dialog" closedby="any" aria-labelledby="palette-title">
+      <div class="cmd-head">
+        <h2 id="palette-title" class="mono">Command Palette &amp; Quick Terminal (⌘K)</h2>
+        <form method="dialog"><button type="submit" class="term-btn mono">ESC</button></form>
+      </div>
+      <input
+        type="search"
+        id="palette-input"
+        class="cmd-input mono"
+        placeholder="Search or run: whoami | oss | stack | theme | email | campus | sentinel | edge"
+        autocomplete="off"
+        autofocus
+      />
+      <div id="palette-cli-out" class="cmd-cli-out mono" aria-live="polite"></div>
+      <ul id="palette-list" class="cmd-list mono" role="listbox" aria-label="Commands"></ul>
+    </dialog>
 
     <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
     <script type="module" src="./app.js"></script>
