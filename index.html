@@ -1,1079 +1,396 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark light" />
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("glass-theme");
-        var mode = saved === "light" || saved === "dark" ? saved : "dark";
-        document.querySelector('meta[name="color-scheme"]').content = mode;
-        document.documentElement.setAttribute("data-theme", mode);
-      } catch (e) {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
-    })();
-  </script>
-  <title>Satyam Kumar — Vibrant Liquid Glass AI/ML Portfolio</title>
-  <meta name="description" content="Satyam Kumar (Satyamjha108) — AI/ML Systems Engineer specializing in Hybrid RAG, Agentic Workflows, ONNX Computer Vision, and Full-Stack Deployment." />
-  <style>
-    :root {
-      --bg-base: #070B19;
-      --text: #F8FAFC;
-      --text-soft: #CBD5E1;
-      --text-muted: #94A3B8;
-      --glass-bg: rgba(15, 23, 42, 0.56);
-      --glass-bg-strong: rgba(17, 25, 45, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-specular: rgba(255, 255, 255, 0.28);
-      --pill-bg: rgba(255, 255, 255, 0.07);
-      --input-bg: rgba(7, 11, 25, 0.65);
-      --shadow: 0 18px 44px rgba(2, 6, 23, 0.55);
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Satyam Kumar — AI Systems, Distributed Inference &amp; Applied ML Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Satyam Kumar — Architecting Local-First AI Systems, Autonomous Docker Sandboxes, Hybrid RAG Engines, and Edge INT8 MLOps Pipelines."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-      --cyan: #06B6D4;
-      --cyan-text: #67E8F9;
-      --indigo: #6366F1;
-      --indigo-text: #A5B4FC;
-      --violet: #A855F7;
-      --violet-text: #D8B4FE;
-      --emerald: #10B981;
-      --emerald-text: #6EE7B7;
-      --amber: #F59E0B;
-      --amber-text: #FCD34D;
+    <!-- Hero Section -->
+    <header class="hero" id="top">
+      <canvas id="neural-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <div class="top-row">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            Available for AI/ML &amp; Systems Engineering Roles
+          </div>
+          <button id="cmd-open-btn" class="cmd-trigger" type="button">
+            <span>Quick Jump &amp; Actions</span>
+            <span class="kbd">⌘K</span>
+          </button>
+        </div>
 
-      color-scheme: dark light;
-    }
+        <div class="hero-profile">
+          <div class="avatar-ring">
+            <img src="https://avatars.githubusercontent.com/u/186817338?v=4" alt="Satyam Kumar portrait" />
+          </div>
+          <div>
+            <p class="mono" style="font-size: 12.5px; color: #a5b4fc;">
+              B.Tech AI &amp; ML @ Sandip University · Nashik, India
+            </p>
+          </div>
+        </div>
 
-    html[data-theme="light"],
-    :root:has(> head > meta[name="color-scheme"][content="light"]) {
-      --bg-base: #F0F4FF;
-      --text: #0F172A;
-      --text-soft: #334155;
-      --text-muted: #475569;
-      --glass-bg: rgba(255, 255, 255, 0.68);
-      --glass-bg-strong: rgba(255, 255, 255, 0.86);
-      --glass-border: rgba(15, 23, 42, 0.12);
-      --glass-specular: rgba(255, 255, 255, 0.96);
-      --pill-bg: rgba(15, 23, 42, 0.055);
-      --input-bg: rgba(255, 255, 255, 0.78);
-      --shadow: 0 16px 38px rgba(15, 23, 42, 0.085);
+        <h1>Satyam Kumar — AI Systems, Distributed Inference &amp; Applied ML Engineer</h1>
+        <p class="hero-sub">
+          Building privacy-first local AI platforms on Apple Silicon: Hybrid RRF retrieval with grounded citations,
+          LangGraph autonomous PR sandboxes with prompt-injection guardrails, and INT8 quantized edge vision pipelines
+          with real-time PSI/ADWIN concept-drift detection.
+        </p>
 
-      --cyan: #0891B2;
-      --cyan-text: #0E7490;
-      --indigo: #4F46E5;
-      --indigo-text: #4338CA;
-      --violet: #9333EA;
-      --violet-text: #7E22CE;
-      --emerald: #059669;
-      --emerald-text: #047857;
-      --amber: #D97706;
-      --amber-text: #B45309;
-      color-scheme: light;
-    }
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore Flagship Systems</a>
+          <button id="copy-email-btn" class="btn" type="button">Copy Email · Satyamjha8424@gmail.com</button>
+          <a class="btn" href="https://github.com/Satyamjha108" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/satyamkumarjhha/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: var(--bg-base);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.35s ease;
-    }
-
-    /* Animated Aurora Mesh Backdrop */
-    .mesh-bg {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-    }
-    .orb {
-      position: absolute; border-radius: 50%; filter: blur(95px);
-      will-change: transform;
-      animation: drift 20s ease-in-out infinite alternate;
-    }
-    .orb-cyan { width: 46vw; height: 46vw; max-width: 560px; max-height: 560px; background: rgba(6, 182, 212, 0.32); top: -12%; left: -10%; }
-    .orb-indigo { width: 48vw; height: 48vw; max-width: 600px; max-height: 600px; background: rgba(99, 102, 241, 0.30); top: 14%; right: -12%; animation-delay: -6s; }
-    .orb-emerald { width: 40vw; height: 40vw; max-width: 500px; max-height: 500px; background: rgba(16, 185, 129, 0.24); bottom: -12%; left: 18%; animation-delay: -11s; }
-    .orb-violet { width: 36vw; height: 36vw; max-width: 460px; max-height: 460px; background: rgba(168, 85, 247, 0.24); bottom: 10%; right: 16%; animation-delay: -15s; }
-
-    html[data-theme="light"] .orb-cyan { background: rgba(6, 182, 212, 0.22); }
-    html[data-theme="light"] .orb-indigo { background: rgba(99, 102, 241, 0.20); }
-    html[data-theme="light"] .orb-emerald { background: rgba(16, 185, 129, 0.18); }
-    html[data-theme="light"] .orb-violet { background: rgba(168, 85, 247, 0.18); }
-
-    @keyframes drift {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(38px, -26px, 0) scale(1.07); }
-      100% { transform: translate3d(-28px, 32px, 0) scale(0.95); }
-    }
-
-    .container { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 18px 20px 72px; }
-
-    .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
-      border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-specular), var(--shadow);
-    }
-
-    :where(a:any-link, button, input):focus-visible {
-      outline: 3px solid var(--cyan);
-      outline-offset: 3px;
-    }
-
-    /* Skip Link */
-    .skip-link {
-      position: absolute; left: -9999px; top: 10px; z-index: 100;
-      padding: 10px 16px; border-radius: 10px; background: var(--cyan); color: #04101B; font-weight: 700;
-    }
-    .skip-link:focus { left: 16px; }
-
-    /* Sticky Glass Navbar */
-    .navbar {
-      position: sticky; top: 14px; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 11px 18px; border-radius: 18px; margin-bottom: 26px;
-      background: var(--glass-bg-strong);
-    }
-    .brand {
-      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
-      font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em;
-    }
-    .monogram {
-      display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, #06B6D4, #6366F1); color: #ffffff; font-weight: 800; font-size: 0.92rem;
-      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.35);
-    }
-    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .nav-links a {
-      text-decoration: none; color: var(--text-soft); font-size: 0.86rem; font-weight: 600;
-      padding: 7px 12px; border-radius: 10px; min-height: 36px; display: inline-flex; align-items: center;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-    .nav-links a:hover { background: var(--pill-bg); color: var(--cyan-text); }
-
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .nav-btn {
-      display: inline-flex; align-items: center; gap: 7px; min-height: 36px;
-      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--glass-border);
-      background: var(--pill-bg); color: var(--text); font-size: 0.83rem; font-weight: 600;
-      cursor: pointer; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
-    }
-    .nav-btn:hover { transform: translateY(-2px); border-color: var(--cyan); }
-    .nav-btn-accent {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(99, 102, 241, 0.22));
-      border-color: rgba(6, 182, 212, 0.45);
-    }
-
-    /* Split Bento Hero */
-    .hero-bento {
-      display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; margin-bottom: 34px;
-    }
-    @media (max-width: 920px) { .hero-bento { grid-template-columns: 1fr; } }
-
-    .hero-left { border-radius: 24px; padding: 32px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
-    .avatar-ring {
-      position: relative; width: 122px; height: 122px; flex-shrink: 0; border-radius: 50%; padding: 4px;
-      background: conic-gradient(from 0deg, #06B6D4, #6366F1, #A855F7, #10B981, #06B6D4);
-      box-shadow: 0 0 36px rgba(6, 182, 212, 0.35);
-    }
-    .avatar-ring img {
-      width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
-      background: #0F172A; border: 3px solid var(--bg-base);
-    }
-    .hero-info { flex: 1; min-width: 250px; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 700; color: var(--emerald-text);
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.38);
-      margin-bottom: 10px;
-    }
-    .pulse-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: #10B981;
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    h1 {
-      font-size: clamp(2rem, 3.8vw, 2.75rem); letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 6px;
-      background: linear-gradient(120deg, var(--text) 20%, var(--cyan-text) 65%, var(--violet-text) 100%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .hero-role { font-size: 1rem; font-weight: 700; color: var(--cyan-text); margin-bottom: 10px; }
-    .hero-pitch { font-size: 0.94rem; color: var(--text-soft); margin-bottom: 18px; }
-
-    .social-pills { display: flex; flex-wrap: wrap; gap: 9px; }
-    .social-pill {
-      display: inline-flex; align-items: center; gap: 7px; min-height: 36px;
-      padding: 7px 13px; border-radius: 12px; text-decoration: none; color: var(--text);
-      background: var(--pill-bg); border: 1px solid var(--glass-border);
-      font-size: 0.83rem; font-weight: 600; cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background-color 0.2s ease;
-    }
-    .social-pill svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
-    .social-pill:hover { transform: translateY(-2px); border-color: var(--cyan); background: rgba(6, 182, 212, 0.14); }
-    .pill-linkedin:hover { border-color: #0A66C2; background: rgba(10, 102, 194, 0.18); }
-    .pill-insta:hover { border-color: #EC4899; background: rgba(236, 72, 153, 0.16); }
-    .pill-email:hover { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); }
-
-    /* Right Card: 4-Metric Impact Dashboard */
-    .hero-right { border-radius: 24px; padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .stat-tile {
-      border-radius: 16px; padding: 18px 16px;
-      background: var(--pill-bg); border: 1px solid var(--glass-border);
-      display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
-    }
-    .stat-tile:hover { transform: translateY(-3px); border-color: var(--cyan); }
-    .stat-val { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 4px; }
-    .stat-cyan { color: var(--cyan-text); }
-    .stat-indigo { color: var(--indigo-text); }
-    .stat-violet { color: var(--violet-text); }
-    .stat-emerald { color: var(--emerald-text); }
-    .stat-lbl { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); }
-
-    /* Section Headings */
-    .section-head {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-      gap: 14px; margin: 34px 0 18px;
-    }
-    .section-head h2 { font-size: 1.4rem; letter-spacing: -0.015em; }
-
-    /* Filter Bar + Search */
-    .controls-wrap {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-      gap: 12px; width: 100%; margin-bottom: 20px;
-    }
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-pill {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--glass-border);
-      background: var(--pill-bg); color: var(--text-soft); font-size: 0.83rem; font-weight: 600;
-      cursor: pointer; min-height: 36px; transition: all 0.2s ease;
-    }
-    .filter-pill.active, .filter-pill:hover {
-      background: rgba(6, 182, 212, 0.16); color: var(--cyan-text); border-color: var(--cyan);
-    }
-
-    .search-box { position: relative; flex: 1; min-width: 230px; max-width: 340px; }
-    .search-box input {
-      width: 100%; padding: 9px 14px 9px 38px; border-radius: 12px;
-      border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text);
-      font-size: 0.88rem; min-height: 38px;
-    }
-    .search-box svg {
-      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-      width: 16px; height: 16px; color: var(--text-muted); pointer-events: none;
-    }
-
-    /* 3-Column Bento Project Grid */
-    .project-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
-    }
-    @media (max-width: 1024px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 660px) { .project-grid { grid-template-columns: 1fr; } }
-
-    .p-card {
-      border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
-      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.2s ease;
-    }
-    .p-card.hidden { display: none; }
-    .p-card:hover { transform: translateY(-4px); }
-
-    /* Domain Header Banners & Glows */
-    .card-banner {
-      padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      border-bottom: 1px solid var(--glass-border);
-    }
-    .banner-left { display: flex; align-items: center; gap: 10px; }
-    .domain-icon {
-      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-    .domain-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .domain-badge { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
-
-    /* Domain color accents */
-    .cat-rag .card-banner { background: linear-gradient(135deg, rgba(6, 182, 212, 0.24), rgba(59, 130, 246, 0.14)); }
-    .cat-rag .domain-icon { background: rgba(6, 182, 212, 0.22); color: var(--cyan-text); }
-    .cat-rag .domain-badge { color: var(--cyan-text); }
-    .cat-rag:hover { border-color: rgba(6, 182, 212, 0.55); box-shadow: inset 0 1px 0 var(--glass-specular), 0 16px 38px rgba(6, 182, 212, 0.18); }
-
-    .cat-agents .card-banner { background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(99, 102, 241, 0.14)); }
-    .cat-agents .domain-icon { background: rgba(168, 85, 247, 0.22); color: var(--violet-text); }
-    .cat-agents .domain-badge { color: var(--violet-text); }
-    .cat-agents:hover { border-color: rgba(168, 85, 247, 0.55); box-shadow: inset 0 1px 0 var(--glass-specular), 0 16px 38px rgba(168, 85, 247, 0.18); }
-
-    .cat-vision .card-banner { background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(249, 115, 22, 0.14)); }
-    .cat-vision .domain-icon { background: rgba(245, 158, 11, 0.22); color: var(--amber-text); }
-    .cat-vision .domain-badge { color: var(--amber-text); }
-    .cat-vision:hover { border-color: rgba(245, 158, 11, 0.55); box-shadow: inset 0 1px 0 var(--glass-specular), 0 16px 38px rgba(245, 158, 11, 0.18); }
-
-    .cat-web .card-banner { background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(20, 184, 166, 0.14)); }
-    .cat-web .domain-icon { background: rgba(16, 185, 129, 0.22); color: var(--emerald-text); }
-    .cat-web .domain-badge { color: var(--emerald-text); }
-    .cat-web:hover { border-color: rgba(16, 185, 129, 0.55); box-shadow: inset 0 1px 0 var(--glass-specular), 0 16px 38px rgba(16, 185, 129, 0.18); }
-
-    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-    .card-body h3 { font-size: 1.08rem; margin-bottom: 8px; letter-spacing: -0.01em; }
-    .metric-pill {
-      display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 8px;
-      background: rgba(16, 185, 129, 0.13); color: var(--emerald-text); border: 1px solid rgba(16, 185, 129, 0.28);
-      margin-bottom: 10px; align-self: flex-start;
-    }
-    .card-desc {
-      font-size: 0.87rem; color: var(--text-soft); margin-bottom: 12px;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; margin-top: auto; }
-    .chip {
-      font-size: 0.72rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
-      background: var(--pill-bg); border: 1px solid var(--glass-border); color: var(--text-soft);
-    }
-
-    .card-footer { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-demo {
-      flex: 1; text-align: center; text-decoration: none; font-size: 0.82rem; font-weight: 700;
-      padding: 8px 12px; border-radius: 10px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, #06B6D4, #10B981); color: #04101B;
-      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.3);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .btn-demo:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-code {
-      flex: 1; text-align: center; text-decoration: none; font-size: 0.82rem; font-weight: 600;
-      padding: 8px 12px; border-radius: 10px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center;
-      background: var(--pill-bg); color: var(--text); border: 1px solid var(--glass-border);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-    .btn-code:hover { border-color: var(--cyan); background: rgba(6, 182, 212, 0.12); }
-
-    /* Architecture Standards Strip */
-    .arch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 34px; }
-    @media (max-width: 900px) { .arch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 520px) { .arch-grid { grid-template-columns: 1fr; } }
-    .arch-card { border-radius: 18px; padding: 18px; }
-    .arch-card h3 { font-size: 0.96rem; margin-bottom: 6px; color: var(--cyan-text); }
-    .arch-card p { font-size: 0.84rem; color: var(--text-soft); }
-
-    /* Skills & Education Bento */
-    .bento-2 { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; margin-bottom: 34px; }
-    @media (max-width: 820px) { .bento-2 { grid-template-columns: 1fr; } }
-    .info-card { border-radius: 20px; padding: 24px; }
-    .info-card h3 { font-size: 1.1rem; margin-bottom: 14px; color: var(--cyan-text); }
-    .skill-row { margin-bottom: 14px; }
-    .skill-row:last-child { margin-bottom: 0; }
-    .skill-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 7px; }
-    .skill-badges { display: flex; flex-wrap: wrap; gap: 7px; }
-    .s-badge {
-      font-size: 0.78rem; font-weight: 600; padding: 5px 11px; border-radius: 999px;
-      border: 1px solid var(--glass-border); background: var(--pill-bg); color: var(--text);
-    }
-    .s-cyan { background: rgba(6, 182, 212, 0.14); border-color: rgba(6, 182, 212, 0.35); color: var(--cyan-text); }
-    .s-indigo { background: rgba(99, 102, 241, 0.14); border-color: rgba(99, 102, 241, 0.35); color: var(--indigo-text); }
-    .s-emerald { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35); color: var(--emerald-text); }
-
-    footer {
-      border-radius: 20px; padding: 24px; text-align: center; color: var(--text-soft); font-size: 0.9rem;
-    }
-    footer a { color: var(--cyan-text); text-decoration: none; font-weight: 600; }
-
-    .toast {
-      position: fixed; bottom: 24px; right: 24px; z-index: 60;
-      padding: 12px 18px; border-radius: 12px; font-size: 0.86rem; font-weight: 700;
-      color: var(--emerald-text); opacity: 0; pointer-events: none;
-      transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    .visually-hidden {
-      position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important;
-      width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .orb, .pulse-dot { animation: none !important; }
-      * { transition-duration: 0.01ms !important; }
-    }
-
-    @media print {
-      body { background: #ffffff !important; color: #0f172a !important; }
-      .mesh-bg, .navbar, .controls-wrap, .toast, .nav-actions, .card-footer { display: none !important; }
-      .glass { background: #ffffff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; backdrop-filter: none !important; }
-      h1 { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
-      .project-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
-      .p-card.hidden { display: flex !important; }
-      .card-desc { -webkit-line-clamp: unset !important; }
-    }
-  </style>
-</head>
-<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <div class="mesh-bg" aria-hidden="true">
-    <div class="orb orb-cyan"></div>
-    <div class="orb orb-indigo"></div>
-    <div class="orb orb-emerald"></div>
-    <div class="orb orb-violet"></div>
-  </div>
-
-  <div class="container">
-    <header class="navbar glass">
-      <a class="brand" href="#top">
-        <span class="monogram" aria-hidden="true">SK.</span>
-        <span>Satyam Kumar</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#projects">Projects</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <button id="printResumeBtn" class="nav-btn nav-btn-accent" type="button">
-          <span aria-hidden="true">📄</span> Print / Save Resume
-        </button>
-        <button id="themeToggle" class="nav-btn" type="button" aria-label="Toggle Dark and Light Glass theme">
-          <span id="themeIcon" aria-hidden="true">☀️</span>
-          <span id="themeLabel">Light Glass</span>
-        </button>
+        <div class="telemetry-bar">
+          <div class="telemetry-chip">
+            <div class="t-label">Edge Vision Profiler</div>
+            <div class="t-val mono">INT8 Inference: 14.2ms · -75% RAM</div>
+          </div>
+          <div class="telemetry-chip indigo">
+            <div class="t-label">CampusOS Hybrid RAG</div>
+            <div class="t-val mono">Hybrid RAG RRF Precision: 94.8%</div>
+          </div>
+          <div class="telemetry-chip amber">
+            <div class="t-label">Sentinel DevOps Sandbox</div>
+            <div class="t-val mono">Sandbox Isolation: &lt;180ms cold start</div>
+          </div>
+        </div>
       </div>
     </header>
 
-    <main id="main-content">
-      <!-- Split Bento Hero -->
-      <section class="hero-bento" id="top">
-        <div class="hero-left glass">
-          <div class="avatar-ring">
-            <img src="https://avatars.githubusercontent.com/u/186817338?v=4" alt="Portrait of Satyam Kumar" />
-          </div>
-          <div class="hero-info">
-            <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span> Open to AI/ML &amp; Full-Stack Internships</span>
-            <h1>Satyam Kumar</h1>
-            <div class="hero-role">AI/ML Systems Engineer · Applied NLP &amp; RAG · Computer Vision</div>
-            <p class="hero-pitch">
-              B.Tech AI &amp; ML Student @ Sandip University, Nashik. Building privacy-first Hybrid RAG pipelines,
-              autonomous coding agents, ONNX vision APIs, and full-stack web apps with verified benchmarks.
-            </p>
-            <div class="social-pills">
-              <a class="social-pill" href="https://github.com/Satyamjha108" target="_blank" rel="noopener">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                GitHub
-              </a>
-              <a class="social-pill pill-linkedin" href="https://www.linkedin.com/in/satyamkumarjhha" target="_blank" rel="noopener">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                LinkedIn
-              </a>
-              <a class="social-pill pill-insta" href="https://www.instagram.com/satyam_jhha_" target="_blank" rel="noopener">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                Instagram
-              </a>
-              <a class="social-pill pill-email" href="mailto:Satyamjha8424@gmail.com">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                Email
-              </a>
-              <button id="copyEmailBtn" class="social-pill" type="button">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-                Copy Email
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-right glass" aria-label="Impact Dashboard">
-          <div class="stat-tile">
-            <div class="stat-val stat-cyan">12</div>
-            <div class="stat-lbl">Benchmarked AI/ML Systems</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-val stat-emerald">6</div>
-            <div class="stat-lbl">Live Web &amp; Android Apps</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-val stat-indigo">21+</div>
-            <div class="stat-lbl">Public Repositories</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-val stat-violet">CI/CD</div>
-            <div class="stat-lbl">Automated Pytest &amp; GitHub Actions</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Projects Section -->
-      <section id="projects">
+    <main class="container">
+      <!-- Bento-Grid Flagship Mega-Projects -->
+      <section class="block" id="projects">
         <div class="section-head">
-          <h2>Featured Systems &amp; Live Apps</h2>
-        </div>
-
-        <div class="controls-wrap">
-          <div class="filter-pills" role="tablist" aria-label="Filter projects">
-            <button class="filter-pill active" data-filter="all" aria-pressed="true">All (18)</button>
-            <button class="filter-pill" data-filter="rag" aria-pressed="false">RAG &amp; NLP (4)</button>
-            <button class="filter-pill" data-filter="agents" aria-pressed="false">Agents &amp; LLM Ops (3)</button>
-            <button class="filter-pill" data-filter="vision" aria-pressed="false">Vision &amp; ML (5)</button>
-            <button class="filter-pill" data-filter="web" aria-pressed="false">Full-Stack &amp; 3D (6)</button>
-          </div>
-          <div class="search-box">
-            <label for="projectSearch" class="visually-hidden">Search projects by tech stack or keyword</label>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="projectSearch" type="search" placeholder="Filter by FastAPI, Three.js, ONNX, React..." />
+          <div>
+            <h2>Flagship Mega-Projects</h2>
+            <p>Interactive system cards — inspect architecture diagrams and live CLI/API outputs inside each card.</p>
           </div>
         </div>
 
-        <div class="project-grid" id="projectGrid">
-          <!-- RAG & NLP (4) -->
-          <article class="p-card glass cat-rag" data-cat="rag" data-tags="python fastapi graphrag networkx neo4j cypher bm25 rrf">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 15M15.5 7.5 13 15M9 6h6"/></svg></div>
-                <span class="domain-badge">RAG &amp; NLP · GraphRAG</span>
+        <div class="bento-grid">
+          <!-- Mega-Project 1: campus-os -->
+          <article class="glass-card tilt-card" id="proj-campus">
+            <div class="card-header">
+              <span class="badge badge-emerald">Full-Stack · Hybrid RAG</span>
+              <span class="badge mono">Q4_K_M + RRF</span>
+            </div>
+            <h3 class="card-title">campus-os</h3>
+            <div class="card-tabs">
+              <button class="tab-btn active" data-tab="overview" type="button">Overview</button>
+              <button class="tab-btn" data-tab="arch" type="button">Architecture</button>
+              <button class="tab-btn" data-tab="demo" type="button">CLI / API Demo</button>
+            </div>
+            <div class="tab-panel active" data-panel="overview">
+              <p>
+                Unified AI Campus Super-App consolidating Academic ERP (attendance, SGPA, timetable),
+                Syllabus Hybrid RAG (BM25 + Dense + RRF with page-level citations &amp; quiz generation),
+                Zwinkit campus delivery/print queue, and Indian scholarship eligibility matching.
+              </p>
+              <div class="stack-pills">
+                <span class="stack-pill">React 19</span>
+                <span class="stack-pill">TypeScript</span>
+                <span class="stack-pill">FastAPI</span>
+                <span class="stack-pill">SQLAlchemy</span>
+                <span class="stack-pill">Ollama</span>
+                <span class="stack-pill">Docker</span>
               </div>
             </div>
-            <div class="card-body">
-              <h3>Nexus GraphRAG</h3>
-              <span class="metric-pill">1.000 Recall@2 · 0.424ms · 0.014 MB RAM</span>
-              <p class="card-desc">Entity-aware Knowledge Graph + Hybrid Vector RAG with NetworkX k-hop traversal &amp; Neo4j Cypher export.</p>
-              <div class="chips"><span class="chip">NetworkX</span><span class="chip">FastAPI</span><span class="chip">Neo4j Cypher</span><span class="chip">RRF</span></div>
-              <div class="card-footer">
-                <a class="btn-code" href="https://github.com/Satyamjha108/nexus-graph-rag" target="_blank" rel="noopener">Source Code</a>
-              </div>
+            <div class="tab-panel" data-panel="arch">
+              <svg class="arch-svg" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="48" width="90" height="40" rx="8" fill="#0f172a" stroke="#10b981" />
+                <text x="53" y="72" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono">React 19 PWA</text>
+                <line x1="98" y1="68" x2="132" y2="68" stroke="#6366f1" stroke-width="2" />
+                <rect x="132" y="48" width="95" height="40" rx="8" fill="#0f172a" stroke="#6366f1" />
+                <text x="179" y="72" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="JetBrains Mono">FastAPI Async</text>
+                <line x1="227" y1="58" x2="266" y2="30" stroke="#10b981" stroke-width="1.5" />
+                <line x1="227" y1="78" x2="266" y2="106" stroke="#f59e0b" stroke-width="1.5" />
+                <rect x="266" y="10" width="142" height="38" rx="8" fill="#0f172a" stroke="#10b981" />
+                <text x="337" y="33" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-family="JetBrains Mono">BM25 + Dense RRF</text>
+                <rect x="266" y="88" width="142" height="38" rx="8" fill="#0f172a" stroke="#f59e0b" />
+                <text x="337" y="111" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-family="JetBrains Mono">ERP + Schemes DB</text>
+              </svg>
             </div>
-          </article>
-
-          <article class="p-card glass cat-rag" data-cat="rag" data-tags="python fastapi rag bm25 rrf pypdf streamlit docker ollama">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
-                <span class="domain-badge">RAG &amp; NLP · Flagship</span>
-              </div>
+            <div class="tab-panel" data-panel="demo">
+              <pre class="terminal-box">$ POST /api/v1/rag/query {"mode":"hybrid"}
+{
+  "model_used": "llama3.2:3b-instruct-q4_K_M",
+  "latency_ms": 2.41,
+  "citations": [{"source":"ai_ml_unit1_rag.md","page":2,"rrf_score":0.0328}]
+}</pre>
             </div>
-            <div class="card-body">
-              <h3>Local RAG Study Assistant</h3>
-              <span class="metric-pill">1.000 Recall@K · 2.83ms · 2.08 MB RAM</span>
-              <p class="card-desc">Multi-format (.pdf/.md/.txt) study RAG with Hybrid Dense + BM25 RRF, page-level citations, Streamlit UI &amp; Docker Compose.</p>
-              <div class="chips"><span class="chip">FastAPI</span><span class="chip">BM25 RRF</span><span class="chip">Streamlit</span><span class="chip">Docker</span></div>
-              <div class="card-footer">
-                <a class="btn-code" href="https://github.com/Satyamjha108/local-rag-study-assistant" target="_blank" rel="noopener">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="p-card glass cat-rag" data-cat="rag" data-tags="python fastapi pydantic bm25 rrf rag civic-tech nlp">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-                <span class="domain-badge">RAG &amp; NLP · Applied AI</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3>Bharat Civic Scheme RAG</h3>
-              <span class="metric-pill">1.000 Recall@1 · 0.57ms Avg Latency</span>
-              <p class="card-desc">Grounded Hybrid RAG assistant helping Indian students &amp; citizens check scheme eligibility, documents &amp; application steps.</p>
-              <div class="chips"><span class="chip">FastAPI</span><span class="chip">Pydantic</span><span class="chip">Hybrid RRF</span><span class="chip">Web UI</span></div>
-              <div class="card-footer">
-                <a class="btn-demo" href="https://satyamjha108.github.io/bharat-civic-scheme-rag/" target="_blank" rel="noopener">Live Demo</a>
-                <a class="btn-code" href="https://github.com/Satyamjha108/bharat-civic-scheme-rag" target="_blank" rel="noopener">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="p-card glass cat-rag" data-cat="rag" data-tags="python websockets whisper vad vision asyncio react multimodal">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></div>
-                <span class="domain-badge">RAG &amp; NLP · Multimodal</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3>Real-Time Multimodal Assistant</h3>
-              <span class="metric-pill">0.04ms Barge-In · 33.7 MB Peak RAM</span>
-              <p class="card-desc">Low-latency WebSocket voice &amp; vision assistant with Energy VAD, faster-whisper STT, frame dedup &amp; asyncio barge-in.</p>
-              <div class="chips"><span class="chip">WebSockets</span><span class="chip">Whisper</span><span class="chip">Asyncio</span><span class="chip">React</span></div>
-              <div class="card-footer">
-                <a class="btn-code" href="https://github.com/Satyamjha108/realtime-multimodal-assistant" target="_blank" rel="noopener">Source Code</a>
-              </div>
+            <div class="card-footer">
+              <a href="https://github.com/Satyamjha108/campus-os" target="_blank" rel="noopener">GitHub Source</a>
+              <a href="https://github.com/Satyamjha108/campus-os#readme" target="_blank" rel="noopener">Architecture Docs</a>
             </div>
           </article>
 
-          <!-- Agents & LLM Ops (3) -->
-          <article class="p-card glass cat-agents" data-cat="agents" data-tags="langgraph docker fastapi sse react python agents">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8" y="14" width="8" height="7" rx="1"/><path d="M6.5 10v2.5h11V10"/><path d="M12 12.5V14"/></svg></div>
-                <span class="domain-badge">Agents &amp; LLM Ops</span>
+          <!-- Mega-Project 2: sentinel-devops-agent -->
+          <article class="glass-card tilt-card" id="proj-sentinel">
+            <div class="card-header">
+              <span class="badge badge-indigo">LangGraph · Security</span>
+              <span class="badge mono">SSE + Docker</span>
+            </div>
+            <h3 class="card-title">sentinel-devops-agent</h3>
+            <div class="card-tabs">
+              <button class="tab-btn active" data-tab="overview" type="button">Overview</button>
+              <button class="tab-btn" data-tab="arch" type="button">Architecture</button>
+              <button class="tab-btn" data-tab="demo" type="button">CLI / API Demo</button>
+            </div>
+            <div class="tab-panel active" data-panel="overview">
+              <p>
+                Local-first autonomous PR reviewer and Docker verification sandbox. Masks secrets/PII and blocks
+                prompt injections prior to inference, orchestrates Planner → Coder → Verifier agents via LangGraph,
+                streams SSE traces with OpenTelemetry spans, and outputs verified unified diffs.
+              </p>
+              <div class="stack-pills">
+                <span class="stack-pill">LangGraph</span>
+                <span class="stack-pill">FastAPI SSE</span>
+                <span class="stack-pill">Docker SDK</span>
+                <span class="stack-pill">OpenTelemetry</span>
+                <span class="stack-pill">React 19</span>
               </div>
             </div>
-            <div class="card-body">
-              <h3>Multi-Agent Code Sandbox</h3>
-              <span class="metric-pill">70% Pass@1 → 100% Pass@3 · 28.72ms</span>
-              <p class="card-desc">Autonomous Planner → Coder → Verifier loop with Docker execution, stderr self-repair, FastAPI SSE &amp; React 19 UI.</p>
-              <div class="chips"><span class="chip">LangGraph</span><span class="chip">Docker</span><span class="chip">FastAPI SSE</span><span class="chip">React 19</span></div>
-              <div class="card-footer">
-                <a class="btn-code" href="https://github.com/Satyamjha108/multi-agent-code-sandbox" target="_blank" rel="noopener">Source Code</a>
-              </div>
+            <div class="tab-panel" data-panel="arch">
+              <svg class="arch-svg" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="48" width="84" height="40" rx="8" fill="#0f172a" stroke="#f59e0b" />
+                <text x="50" y="72" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-family="JetBrains Mono">Guardrails</text>
+                <line x1="92" y1="68" x2="116" y2="68" stroke="#6366f1" stroke-width="2" />
+                <rect x="116" y="48" width="76" height="40" rx="8" fill="#0f172a" stroke="#6366f1" />
+                <text x="154" y="72" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-family="JetBrains Mono">Planner</text>
+                <line x1="192" y1="68" x2="216" y2="68" stroke="#6366f1" stroke-width="2" />
+                <rect x="216" y="48" width="76" height="40" rx="8" fill="#0f172a" stroke="#6366f1" />
+                <text x="254" y="72" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-family="JetBrains Mono">Coder</text>
+                <line x1="292" y1="68" x2="316" y2="68" stroke="#10b981" stroke-width="2" />
+                <rect x="316" y="48" width="92" height="40" rx="8" fill="#0f172a" stroke="#10b981" />
+                <text x="362" y="72" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-family="JetBrains Mono">Docker Verify</text>
+              </svg>
             </div>
-          </article>
-
-          <article class="p-card glass cat-agents" data-cat="agents" data-tags="fastapi guardrails pii security semantic-cache prometheus ollama">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-                <span class="domain-badge">Agents &amp; LLM Ops · Security</span>
-              </div>
+            <div class="tab-panel" data-panel="demo">
+              <pre class="terminal-box">$ pytest tests/test_e2e_agent.py -q
+--- a/stats.py
++++ b/stats.py
+- return sum(values) / len(values)
++ return sum(values) / len(values) if values else 0.0
+[verifier] passed=true spans=4 redacted_secrets=1</pre>
             </div>
-            <div class="card-body">
-              <h3>LLM Guardrails Gateway</h3>
-              <span class="metric-pill">100% PII/Injection Block · 0.94ms Hit</span>
-              <p class="card-desc">OpenAI-compatible /v1/chat/completions proxy with PII redaction, prompt-injection defense, semantic cache &amp; Prometheus.</p>
-              <div class="chips"><span class="chip">FastAPI</span><span class="chip">Guardrails</span><span class="chip">Prometheus</span><span class="chip">Ollama</span></div>
-              <div class="card-footer">
-                <a class="btn-code" href="https://github.com/Satyamjha108/llm-guardrails-gateway" target="_blank" rel="noopener">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="p-card glass cat-agents" data-cat="agents" data-tags="pytorch peft lora gguf q4_k_m ollama fine-tuning llm">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M5 16h14"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg></div>
-                <span class="domain-badge">Agents &amp; LLM Ops · LoRA</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3>Domain LLM Fine-Tune Pipeline</h3>
-              <span class="metric-pill">90.0% Accuracy · 986MB @ 68.5 tok/s</span>
-              <p class="card-desc">80/10/10 SQL/Pandas curation, PEFT LoRA (r=16, alpha=32), GGUF Q4_K_M quantization &amp; Ollama Modelfile export.</p>
-              <div class="chips"><span class="chip">PyTorch</span><span class="chip">PEFT LoRA</span><span class="chip">GGUF</span><span class="chip">Ollama</span></div>
-              <div class="card-footer">
-                <a class="btn-code" href="https://github.com/Satyamjha108/domain-llm-finetune-pipeline" target="_blank" rel="noopener">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Vision & ML (5) -->
-          <article class="p-card glass cat-vision" data-cat="vision" data-tags="streaming ml anomaly detection psi adwin scikit-learn fastapi">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-                <span class="domain-badge">Vision &amp; ML · Streaming</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3>StreamGuard ML</h3>
-              <span class="metric-pill">0.369ms P50 · PSI/ADWIN Auto-Retrain</span>
-              <p class="card-desc">Sub-10ms streaming anomaly scorer with PSI &amp; ADWIN concept drift monitoring and automated retraining.</p>
-              <div class="chips"><span class="chip">Scikit-Learn</span><span class="chip">PSI + ADWIN</span><span class="chip">FastAPI</span><span class="chip">Docker</span></div>
-              <div class="card-footer">
-                <a class="btn-code" href="https://github.com/Satyamjha108/streamguard-ml" target="_blank" rel="noopener">Source Code</a>
-              </div>
+            <div class="card-footer">
+              <a href="https://github.com/Satyamjha108/sentinel-devops-agent" target="_blank" rel="noopener">GitHub Source</a>
+              <a href="https://github.com/Satyamjha108/sentinel-devops-agent#readme" target="_blank" rel="noopener">Architecture Docs</a>
             </div>
           </article>
 
-          <article class="p-card glass cat-vision" data-cat="vision" data-tags="int8 quantization onnx opencv numpy websockets fastapi edge cv">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
-                <span class="domain-badge">Vision &amp; ML · INT8 Edge</span>
+          <!-- Mega-Project 3: edge-vision-mlops -->
+          <article class="glass-card tilt-card" id="proj-edge">
+            <div class="card-header">
+              <span class="badge badge-amber">Edge CV · Drift MLOps</span>
+              <span class="badge mono">INT8 + ADWIN</span>
+            </div>
+            <h3 class="card-title">edge-vision-mlops</h3>
+            <div class="card-tabs">
+              <button class="tab-btn active" data-tab="overview" type="button">Overview</button>
+              <button class="tab-btn" data-tab="arch" type="button">Architecture</button>
+              <button class="tab-btn" data-tab="demo" type="button">CLI / API Demo</button>
+            </div>
+            <div class="tab-panel active" data-panel="overview">
+              <p>
+                End-to-end quantized edge computer vision &amp; automated MLOps platform. Streams WebSocket bounding
+                boxes, benchmarks FP32 vs INT8 (-75% memory, 100% label agreement), detects live concept drift via
+                PSI &amp; ADWIN, and triggers automated LoRA/INT8 retraining with Prometheus telemetry.
+              </p>
+              <div class="stack-pills">
+                <span class="stack-pill">ONNX / INT8</span>
+                <span class="stack-pill">FastAPI WS</span>
+                <span class="stack-pill">PSI &amp; ADWIN</span>
+                <span class="stack-pill">Prometheus</span>
+                <span class="stack-pill">NumPy</span>
               </div>
             </div>
-            <div class="card-body">
-              <h3>Edge Vision Telemetry</h3>
-              <span class="metric-pill">250.3 FPS · 75% Tensor RAM Cut</span>
-              <p class="card-desc">FP32 vs. INT8 quantized edge CV pipeline with hardware memory profiling and WebSocket BBox streaming.</p>
-              <div class="chips"><span class="chip">INT8 Quant</span><span class="chip">ONNX</span><span class="chip">WebSockets</span><span class="chip">FastAPI</span></div>
-              <div class="card-footer">
-                <a class="btn-code" href="https://github.com/Satyamjha108/edge-vision-telemetry" target="_blank" rel="noopener">Source Code</a>
-              </div>
+            <div class="tab-panel" data-panel="arch">
+              <svg class="arch-svg" viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="48" width="90" height="40" rx="8" fill="#0f172a" stroke="#f59e0b" />
+                <text x="53" y="72" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-family="JetBrains Mono">/ws/stream</text>
+                <line x1="98" y1="68" x2="128" y2="68" stroke="#10b981" stroke-width="2" />
+                <rect x="128" y="48" width="106" height="40" rx="8" fill="#0f172a" stroke="#10b981" />
+                <text x="181" y="72" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-family="JetBrains Mono">INT8 Inference</text>
+                <line x1="234" y1="58" x2="266" y2="30" stroke="#6366f1" stroke-width="1.5" />
+                <line x1="234" y1="78" x2="266" y2="106" stroke="#f59e0b" stroke-width="1.5" />
+                <rect x="266" y="10" width="142" height="38" rx="8" fill="#0f172a" stroke="#6366f1" />
+                <text x="337" y="33" text-anchor="middle" fill="#a5b4fc" font-size="9.5" font-family="JetBrains Mono">PSI + ADWIN Watch</text>
+                <rect x="266" y="88" width="142" height="38" rx="8" fill="#0f172a" stroke="#f59e0b" />
+                <text x="337" y="111" text-anchor="middle" fill="#fcd34d" font-size="9.5" font-family="JetBrains Mono">Auto LoRA Retrain</text>
+              </svg>
             </div>
-          </article>
-
-          <article class="p-card glass cat-vision" data-cat="vision" data-tags="onnx runtime computer-vision pillow numpy fastapi docker">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
-                <span class="domain-badge">Vision &amp; ML · ONNX</span>
-              </div>
+            <div class="tab-panel" data-panel="demo">
+              <pre class="terminal-box">$ python scripts/generate_benchmarks.py
+Memory Reduction: 75.0% (3.0 KB -> 0.75 KB)
+Top-1 Label Agreement: 100.0%
+[StreamGuard] PSI=2.14 >= 0.25 -> Retrain: PASS</pre>
             </div>
-            <div class="card-body">
-              <h3>Vision Defect Inspector</h3>
-              <span class="metric-pill">100.0% Accuracy · 1.95ms Avg Latency</span>
-              <p class="card-desc">Real-time surface defect detection API returning bounding-box JSON &amp; annotated PNGs via ONNX Runtime + Z-score CV.</p>
-              <div class="chips"><span class="chip">ONNX Runtime</span><span class="chip">FastAPI</span><span class="chip">NumPy/PIL</span><span class="chip">Docker</span></div>
-              <div class="card-footer">
-                <a class="btn-code" href="https://github.com/Satyamjha108/vision-defect-inspector" target="_blank" rel="noopener">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="p-card glass cat-vision" data-cat="vision" data-tags="scikit-learn typer pandas matplotlib mlops cli python">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
-                <span class="domain-badge">Vision &amp; ML · MLOps CLI</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3>ML Experiment Tracker CLI</h3>
-              <span class="metric-pill">0.958 Test ROC-AUC · 0.9718 PR-AUC</span>
-              <p class="card-desc">Typer CLI automating tabular preprocessing, StratifiedKFold + GridSearchCV tuning &amp; ROC-PR Markdown reports.</p>
-              <div class="chips"><span class="chip">Scikit-Learn</span><span class="chip">Typer</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span></div>
-              <div class="card-footer">
-                <a class="btn-code" href="https://github.com/Satyamjha108/ml-experiment-tracker-cli" target="_blank" rel="noopener">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="p-card glass cat-vision" data-cat="vision" data-tags="redis fastapi onnx asyncio distributed micro-batching mlops">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-                <span class="domain-badge">Vision &amp; ML · Distributed</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3>Distributed ML Inference Worker</h3>
-              <span class="metric-pill">11,941 req/s (~7.4x) · 38.02 MB RAM</span>
-              <p class="card-desc">Async FastAPI + Redis worker with dynamic micro-batching (size=16, 25ms), exponential backoff &amp; DLQ recovery.</p>
-              <div class="chips"><span class="chip">Redis</span><span class="chip">ONNX</span><span class="chip">FastAPI</span><span class="chip">Asyncio</span></div>
-              <div class="card-footer">
-                <a class="btn-code" href="https://github.com/Satyamjha108/distributed-ml-inference-worker" target="_blank" rel="noopener">Source Code</a>
-              </div>
+            <div class="card-footer">
+              <a href="https://github.com/Satyamjha108/edge-vision-mlops" target="_blank" rel="noopener">GitHub Source</a>
+              <a href="https://github.com/Satyamjha108/edge-vision-mlops#readme" target="_blank" rel="noopener">Architecture Docs</a>
             </div>
           </article>
-
-          <!-- Full-Stack & 3D (6) -->
-          <article class="p-card glass cat-web" data-cat="web" data-tags="react vite nodejs express mongodb android erp">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
-                <span class="domain-badge">Full-Stack · React 19</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3>Sandip University ERP</h3>
-              <span class="metric-pill">Student &amp; Faculty Portal + Android APK</span>
-              <p class="card-desc">Role-based ERP with SGPA/CGPA What-If simulator, 75% attendance forecast, ⌘K palette &amp; print-ready PDFs.</p>
-              <div class="chips"><span class="chip">React 19</span><span class="chip">Vite</span><span class="chip">Node.js</span><span class="chip">Android APK</span></div>
-              <div class="card-footer">
-                <a class="btn-demo" href="https://satyamjha108.github.io/sandip-university-erp/" target="_blank" rel="noopener">Live Demo</a>
-                <a class="btn-code" href="https://github.com/Satyamjha108/sandip-university-erp" target="_blank" rel="noopener">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="p-card glass cat-web" data-cat="web" data-tags="express mongodb pwa nodejs android delivery">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
-                <span class="domain-badge">Full-Stack · PWA</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3>Zwinkit Campus Platform</h3>
-              <span class="metric-pill">Student + Shopkeeper PWAs &amp; APKs</span>
-              <p class="card-desc">Campus quick-commerce &amp; print-on-demand platform with Student/Shopkeeper PWAs, Express/MongoDB &amp; APKs.</p>
-              <div class="chips"><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">PWA</span><span class="chip">Android APK</span></div>
-              <div class="card-footer">
-                <a class="btn-demo" href="https://satyamjha108.github.io/zwinkit/" target="_blank" rel="noopener">Live Demo</a>
-                <a class="btn-code" href="https://github.com/Satyamjha108/zwinkit" target="_blank" rel="noopener">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="p-card glass cat-web" data-cat="web" data-tags="threejs typescript capacitor web-audio 3d game android">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg></div>
-                <span class="domain-badge">3D Engine · Three.js</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3>Garuda Max (Bharat Sniper)</h3>
-              <span class="metric-pill">3D TPS + FluidSynth Audio + APK</span>
-              <p class="card-desc">3D third-person tactical sniper &amp; action shooter set across Indian city arenas with Capacitor Android build.</p>
-              <div class="chips"><span class="chip">Three.js</span><span class="chip">TypeScript</span><span class="chip">Web Audio</span><span class="chip">Capacitor</span></div>
-              <div class="card-footer">
-                <a class="btn-demo" href="https://satyamjha108.github.io/bharat-sniper/" target="_blank" rel="noopener">Live Demo</a>
-                <a class="btn-code" href="https://github.com/Satyamjha108/bharat-sniper" target="_blank" rel="noopener">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="p-card glass cat-web" data-cat="web" data-tags="threejs typescript vite capacitor 3d runner android">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-                <span class="domain-badge">3D Engine · Three.js</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3>Gully Surfers</h3>
-              <span class="metric-pill">Mumbai · Delhi · Jaipur 3-Lane 3D</span>
-              <p class="card-desc">3D endless runner inspired by Subway Surfers on Indian streets with 3-lane physics &amp; Capacitor Android APK.</p>
-              <div class="chips"><span class="chip">Three.js</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Android APK</span></div>
-              <div class="card-footer">
-                <a class="btn-demo" href="https://satyamjha108.github.io/gully-surfers/" target="_blank" rel="noopener">Live Demo</a>
-                <a class="btn-code" href="https://github.com/Satyamjha108/gully-surfers" target="_blank" rel="noopener">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="p-card glass cat-web" data-cat="web" data-tags="svg javascript css3 web-audio game android">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><circle cx="15.5" cy="15.5" r="1.5"/></svg></div>
-                <span class="domain-badge">Web Engine · SVG + Audio</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3>Serpent &amp; Summit</h3>
-              <span class="metric-pill">3D CSS Die · 4 Maps · v2.0.0 APK</span>
-              <p class="card-desc">Liquid Glass Snakes &amp; Ladders with curved SVG Bézier physics, 3D CSS cube die, Web Audio &amp; Android APK.</p>
-              <div class="chips"><span class="chip">SVG</span><span class="chip">JavaScript</span><span class="chip">Web Audio</span><span class="chip">Android APK</span></div>
-              <div class="card-footer">
-                <a class="btn-demo" href="https://satyamjha108.github.io/serpent-and-summit/" target="_blank" rel="noopener">Live Demo</a>
-                <a class="btn-code" href="https://github.com/Satyamjha108/serpent-and-summit" target="_blank" rel="noopener">Source Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="p-card glass cat-web" data-cat="web" data-tags="javascript html5 css3 markov-chain game-ai web-audio">
-            <div class="card-banner">
-              <div class="banner-left">
-                <div class="domain-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12h4m-2-2v4m8-3h.01M18 13h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg></div>
-                <span class="domain-badge">Game AI · Heuristic &amp; Markov</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3>Ludo Royal &amp; RPS Royale</h3>
-              <span class="metric-pill">3-Tier Tactical AI + Markov Predictor</span>
-              <p class="card-desc">Liquid Glass 2-4P Ludo Royal &amp; 5-Move RPS Royale with Markov-chain prediction, Web Audio &amp; Android APKs.</p>
-              <div class="chips"><span class="chip">Markov AI</span><span class="chip">HTML5/CSS3</span><span class="chip">Web Audio</span><span class="chip">Android APK</span></div>
-              <div class="card-footer">
-                <a class="btn-demo" href="https://satyamjha108.github.io/ludo-royal/" target="_blank" rel="noopener">Ludo Demo</a>
-                <a class="btn-demo" href="https://satyamjha108.github.io/stone-paper-scissors/" target="_blank" rel="noopener">RPS Demo</a>
-                <a class="btn-code" href="https://github.com/Satyamjha108/ludo-royal" target="_blank" rel="noopener">Source</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Architecture & Engineering Standards -->
-      <section id="architecture">
-        <div class="section-head">
-          <h2>System Architecture &amp; Engineering Standards</h2>
-        </div>
-        <div class="arch-grid">
-          <div class="arch-card glass">
-            <h3>Hybrid RRF Retrieval</h3>
-            <p>Fuses Dense cosine embeddings with BM25Plus lexical search via Reciprocal Rank Fusion and page-level provenance.</p>
-          </div>
-          <div class="arch-card glass">
-            <h3>Reproducible Benchmarks</h3>
-            <p>Every AI/ML repo ships a runnable <code>scripts/benchmark.py</code> verifying latency, peak memory, and task accuracy.</p>
-          </div>
-          <div class="arch-card glass">
-            <h3>Pydantic &amp; FastAPI APIs</h3>
-            <p>Strictly typed schemas, SSE streaming, graceful Ollama fallbacks, and one-command Docker Compose stacks.</p>
-          </div>
-          <div class="arch-card glass">
-            <h3>Green CI/CD Quality Gates</h3>
-            <p>Automated Ruff linting, Pytest verification, and GitHub Pages workflows across every active repository.</p>
-          </div>
         </div>
       </section>
 
       <!-- Open-Source Contributions -->
-      <section id="open-source">
+      <section class="block" id="open-source">
         <div class="section-head">
-          <h2>Open-Source Contributions</h2>
+          <div>
+            <h2>Open-Source Contributions</h2>
+            <p>Surgical bug fixes, instrumentation, and tests submitted to core AI infrastructure libraries.</p>
+          </div>
         </div>
-        <div class="arch-grid">
-          <div class="arch-card glass">
-            <div class="skill-badges" style="margin-bottom:10px;">
-              <span class="s-badge s-emerald">Reviewer Approved</span>
-              <span class="s-badge s-cyan">BerriAI/litellm</span>
+        <div class="oss-grid">
+          <a class="glass-card" href="https://github.com/BerriAI/litellm/pull/58464" target="_blank" rel="noopener">
+            <div class="card-header">
+              <span class="badge badge-emerald">Reviewer Approved</span>
+              <span class="mono" style="font-size:11px;color:#94a3b8;">BerriAI/litellm</span>
             </div>
-            <h3><a href="https://github.com/BerriAI/litellm/pull/58464" target="_blank" rel="noopener">PR #58464 · MCP Approval Policy</a></h3>
-            <p>Propagates top-level <code>require_approval</code> across MCP chat completions, validates invalid inputs (400), and strips internal keys from upstream calls (114/114 tests).</p>
-          </div>
-          <div class="arch-card glass">
-            <div class="skill-badges" style="margin-bottom:10px;">
-              <span class="s-badge s-indigo">Checks Green</span>
-              <span class="s-badge s-cyan">traceloop/openllmetry</span>
+            <h3 style="font-size:1.05rem;margin-bottom:6px;">PR #58464 · MCP Approval Policy</h3>
+            <p style="font-size:0.86rem;color:#cbd5e1;line-height:1.55;">
+              Honors top-level <code>require_approval</code> across MCP chat completions with 400 validation &amp; 114/114 passing tests.
+            </p>
+          </a>
+          <a class="glass-card" href="https://github.com/traceloop/openllmetry/pull/4855" target="_blank" rel="noopener">
+            <div class="card-header">
+              <span class="badge badge-indigo">Checks Green</span>
+              <span class="mono" style="font-size:11px;color:#94a3b8;">traceloop/openllmetry</span>
             </div>
-            <h3><a href="https://github.com/traceloop/openllmetry/pull/4855" target="_blank" rel="noopener">PR #4855 · OpenAI Agents Metrics</a></h3>
-            <p>Wired <code>gen_ai</code> token &amp; duration histograms, error attributes, and shutdown cleanup in OpenAI Agents instrumentation (66/66 tests).</p>
-          </div>
-          <div class="arch-card glass">
-            <div class="skill-badges" style="margin-bottom:10px;">
-              <span class="s-badge s-indigo">Checks Green</span>
-              <span class="s-badge s-cyan">traceloop/openllmetry</span>
+            <h3 style="font-size:1.05rem;margin-bottom:6px;">PR #4855 · OpenAI Agents Metrics</h3>
+            <p style="font-size:0.86rem;color:#cbd5e1;line-height:1.55;">
+              Records <code>gen_ai</code> token/duration histograms, error types, and shutdown cleanup (66/66 tests).
+            </p>
+          </a>
+          <a class="glass-card" href="https://github.com/traceloop/openllmetry/pull/4856" target="_blank" rel="noopener">
+            <div class="card-header">
+              <span class="badge badge-indigo">Checks Green</span>
+              <span class="mono" style="font-size:11px;color:#94a3b8;">traceloop/openllmetry</span>
             </div>
-            <h3><a href="https://github.com/traceloop/openllmetry/pull/4856" target="_blank" rel="noopener">PR #4856 · Ollama Stream Tool Chunks</a></h3>
-            <p>Fixed <code>KeyError</code>/<code>TypeError</code> on tool-only Ollama streaming chunks with omitted or <code>null</code> content across sync &amp; async wrappers (42/42 tests).</p>
-          </div>
-          <div class="arch-card glass">
-            <div class="skill-badges" style="margin-bottom:10px;">
-              <span class="s-badge s-emerald">Maintainer Verified</span>
-              <span class="s-badge s-cyan">openai/openai-python</span>
+            <h3 style="font-size:1.05rem;margin-bottom:6px;">PR #4856 · Ollama Stream Chunks</h3>
+            <p style="font-size:0.86rem;color:#cbd5e1;line-height:1.55;">
+              Fixes tool-only streaming chunks with null/omitted content across sync &amp; async Ollama wrappers (42/42 tests).
+            </p>
+          </a>
+          <a class="glass-card" href="https://github.com/openai/openai-python/issues/4400#issuecomment-7651643729" target="_blank" rel="noopener">
+            <div class="card-header">
+              <span class="badge badge-emerald">Maintainer Verified</span>
+              <span class="mono" style="font-size:11px;color:#94a3b8;">openai/openai-python</span>
             </div>
-            <h3><a href="https://github.com/openai/openai-python/issues/4400#issuecomment-7651643729" target="_blank" rel="noopener">Issue #4400 · Streaming Helpers</a></h3>
-            <p>Delegated <code>close()</code>/<code>__exit__</code> to <code>_raw_stream</code> and exposed <code>ResponseStream.response</code> (55/55 tests); verified by OpenTelemetry maintainer.</p>
-          </div>
+            <h3 style="font-size:1.05rem;margin-bottom:6px;">Issue #4400 · Streaming Helpers</h3>
+            <p style="font-size:0.86rem;color:#cbd5e1;line-height:1.55;">
+              Delegated <code>close()</code>/<code>__exit__</code> to <code>_raw_stream</code> &amp; exposed <code>ResponseStream.response</code> (55/55 tests).
+            </p>
+          </a>
         </div>
       </section>
 
-      <!-- Skills & Education Bento -->
-      <section class="bento-2" id="skills">
-        <div class="info-card glass" id="education">
-          <h3>Education</h3>
-          <p style="font-size:1.05rem;font-weight:700;margin-bottom:6px;">B.Tech in Artificial Intelligence &amp; Machine Learning</p>
-          <p style="color:var(--cyan-text);font-weight:600;margin-bottom:10px;">Sandip University, Nashik · Maharashtra, India</p>
-          <div class="skill-badges">
-            <span class="s-badge s-cyan">Applied NLP &amp; RAG</span>
-            <span class="s-badge s-indigo">Computer Vision</span>
-            <span class="s-badge s-emerald">MLOps &amp; Systems</span>
-            <span class="s-badge">Full-Stack Engineering</span>
+      <!-- Interactive Tech Stack & Hardware Lab Matrix -->
+      <section class="block" id="lab">
+        <div class="section-head">
+          <div>
+            <h2>Tech Stack &amp; Apple Silicon Local AI Lab</h2>
+            <p>Filter core engineering capabilities or inspect local quantization constraints.</p>
           </div>
         </div>
 
-        <div class="info-card glass">
-          <h3>Technical Skills</h3>
-          <div class="skill-row">
-            <div class="skill-title">AI, ML &amp; RAG</div>
-            <div class="skill-badges">
-              <span class="s-badge s-cyan">PyTorch</span>
-              <span class="s-badge s-cyan">PEFT / LoRA</span>
-              <span class="s-badge s-cyan">LangGraph</span>
-              <span class="s-badge s-cyan">BM25 + RRF</span>
-              <span class="s-badge s-cyan">ONNX Runtime</span>
-              <span class="s-badge s-cyan">Scikit-Learn</span>
-              <span class="s-badge s-cyan">Faster-Whisper</span>
+        <div class="filter-bar">
+          <button class="filter-pill active" data-filter="all" type="button">All Domains</button>
+          <button class="filter-pill" data-filter="llm" type="button">Local LLM Orchestration</button>
+          <button class="filter-pill" data-filter="rag" type="button">Hybrid RAG &amp; Graph</button>
+          <button class="filter-pill" data-filter="vision" type="button">Edge ONNX Quantization</button>
+          <button class="filter-pill" data-filter="mlops" type="button">Docker &amp; MLOps</button>
+          <button class="filter-pill" data-filter="fullstack" type="button">Full-Stack TS/React</button>
+        </div>
+
+        <div class="lab-grid">
+          <div class="glass-card">
+            <h3 style="margin-bottom:14px;">Engineering Capabilities Matrix</h3>
+            <div class="stack-pills">
+              <span class="stack-pill tech-item" data-cat="llm">Ollama Q4_K_M</span>
+              <span class="stack-pill tech-item" data-cat="llm">LangGraph StateGraph</span>
+              <span class="stack-pill tech-item" data-cat="llm">Prompt Injection Guardrails</span>
+              <span class="stack-pill tech-item" data-cat="rag">BM25Plus + Dense Cosine</span>
+              <span class="stack-pill tech-item" data-cat="rag">Reciprocal Rank Fusion (RRF)</span>
+              <span class="stack-pill tech-item" data-cat="rag">NetworkX Knowledge Graphs</span>
+              <span class="stack-pill tech-item" data-cat="vision">ONNX Runtime</span>
+              <span class="stack-pill tech-item" data-cat="vision">INT8 Symmetric Quantization</span>
+              <span class="stack-pill tech-item" data-cat="vision">OpenCV &amp; WebSockets</span>
+              <span class="stack-pill tech-item" data-cat="mlops">Docker SDK Sandboxing</span>
+              <span class="stack-pill tech-item" data-cat="mlops">OpenTelemetry + Prometheus</span>
+              <span class="stack-pill tech-item" data-cat="mlops">PSI &amp; ADWIN Drift</span>
+              <span class="stack-pill tech-item" data-cat="fullstack">React 19 + TypeScript</span>
+              <span class="stack-pill tech-item" data-cat="fullstack">FastAPI Async + SSE</span>
+              <span class="stack-pill tech-item" data-cat="fullstack">Tailwind CSS + Vite PWA</span>
             </div>
           </div>
-          <div class="skill-row">
-            <div class="skill-title">Backend &amp; MLOps</div>
-            <div class="skill-badges">
-              <span class="s-badge s-indigo">Python 3.11+</span>
-              <span class="s-badge s-indigo">FastAPI</span>
-              <span class="s-badge s-indigo">Pydantic</span>
-              <span class="s-badge s-indigo">Docker</span>
-              <span class="s-badge s-indigo">Redis</span>
-              <span class="s-badge s-indigo">GitHub Actions</span>
-              <span class="s-badge s-indigo">Pytest &amp; Ruff</span>
+
+          <div class="glass-card">
+            <div class="card-header">
+              <span class="badge badge-amber">Apple Silicon Local AI Lab</span>
+              <span class="mono" style="font-size:11px;color:#94a3b8;">16GB Unified RAM</span>
             </div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-title">Frontend &amp; 3D</div>
-            <div class="skill-badges">
-              <span class="s-badge s-emerald">TypeScript</span>
-              <span class="s-badge s-emerald">React 19</span>
-              <span class="s-badge s-emerald">Vite</span>
-              <span class="s-badge s-emerald">Three.js</span>
-              <span class="s-badge s-emerald">Streamlit</span>
-              <span class="s-badge s-emerald">PWA &amp; Capacitor</span>
-            </div>
+            <p style="font-size:0.9rem;color:#cbd5e1;line-height:1.6;">
+              Every system is engineered to run end-to-end within a <strong>16GB Unified Memory</strong> ceiling
+              (keeping peak footprint under 12GB alongside Docker &amp; Node) via <strong>Q4_K_M</strong> Ollama models,
+              <strong>INT8</strong> quantized vision weights (-75% memory), and deterministic offline fallbacks.
+            </p>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="glass" id="contact">
-      <p style="margin-bottom:6px;">
-        <strong>Let's Connect:</strong> Open to <strong>AI/ML Engineering</strong>, <strong>Applied NLP/RAG</strong>, and <strong>Full-Stack</strong> roles &amp; internships.
-      </p>
-      <p>
-        <a href="mailto:Satyamjha8424@gmail.com">Satyamjha8424@gmail.com</a> ·
-        <a href="https://github.com/Satyamjha108" target="_blank" rel="noopener">github.com/Satyamjha108</a> ·
-        <a href="https://www.linkedin.com/in/satyamkumarjhha" target="_blank" rel="noopener">LinkedIn</a> ·
-        <a href="https://www.instagram.com/satyam_jhha_" target="_blank" rel="noopener">Instagram</a>
-      </p>
-    </footer>
-  </div>
+    <!-- Sticky Floating VisionOS Glass Dock -->
+    <div class="dock-wrap">
+      <nav class="dock" aria-label="Floating navigation dock">
+        <a href="#top">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#open-source">OSS</a>
+        <a href="#lab">Lab</a>
+        <div class="scroll-track" aria-hidden="true"><div id="scroll-fill" class="scroll-fill"></div></div>
+        <a href="https://github.com/Satyamjha108" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/satyamkumarjhha" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://instagram.com/satyam_jhha_" target="_blank" rel="noopener">Instagram</a>
+        <button id="dock-cmd-btn" type="button" class="mono">⌘K</button>
+      </nav>
+    </div>
 
-  <div id="toast" class="toast glass" role="status" aria-live="polite"></div>
+    <!-- Command Palette (Cmd+K / Ctrl+K) -->
+    <div id="cmd-backdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmd-modal">
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Type a command, mega-project, or action..." />
+        <div class="cmd-list">
+          <button class="cmd-item" data-href="#proj-campus" type="button"><span>Jump to CampusOS</span><span class="kbd">Project</span></button>
+          <button class="cmd-item" data-href="#proj-sentinel" type="button"><span>Jump to Sentinel DevOps Agent</span><span class="kbd">Project</span></button>
+          <button class="cmd-item" data-href="#proj-edge" type="button"><span>Jump to Edge Vision MLOps</span><span class="kbd">Project</span></button>
+          <button class="cmd-item" data-action="copy-email" type="button"><span>Copy Email (Satyamjha8424@gmail.com)</span><span class="kbd">Copy</span></button>
+          <button class="cmd-item" data-href="https://github.com/Satyamjha108" type="button"><span>Open GitHub Profile</span><span class="kbd">External</span></button>
+          <button class="cmd-item" data-href="https://linkedin.com/in/satyamkumarjhha" type="button"><span>Open LinkedIn Profile</span><span class="kbd">External</span></button>
+          <button class="cmd-item" data-action="toggle-motion" type="button"><span>Toggle Reduced Motion Mode</span><span class="kbd">A11y</span></button>
+        </div>
+      </div>
+    </div>
 
-  <script>
-    const root = document.documentElement;
-    const metaScheme = document.querySelector('meta[name="color-scheme"]');
-    const themeToggle = document.getElementById("themeToggle");
-    const themeIcon = document.getElementById("themeIcon");
-    const themeLabel = document.getElementById("themeLabel");
-
-    function applyTheme(mode) {
-      root.setAttribute("data-theme", mode);
-      if (metaScheme) metaScheme.content = mode;
-      try { localStorage.setItem("glass-theme", mode); } catch (_) {}
-      if (mode === "light") {
-        themeIcon.textContent = "🌙";
-        themeLabel.textContent = "Dark Glass";
-      } else {
-        themeIcon.textContent = "☀️";
-        themeLabel.textContent = "Light Glass";
-      }
-    }
-
-    applyTheme(root.getAttribute("data-theme") || "dark");
-    themeToggle.addEventListener("click", () => {
-      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
-    });
-
-    document.getElementById("printResumeBtn").addEventListener("click", () => window.print());
-
-    // Filter Pills + Live Search
-    const filterBtns = document.querySelectorAll(".filter-pill");
-    const searchInput = document.getElementById("projectSearch");
-    const cards = Array.from(document.querySelectorAll("#projectGrid .p-card"));
-    let activeCat = "all";
-
-    function applyFilters() {
-      const q = searchInput.value.trim().toLowerCase();
-      cards.forEach((card) => {
-        const matchesCat = activeCat === "all" || card.dataset.cat === activeCat;
-        const haystack = (card.textContent + " " + (card.dataset.tags || "")).toLowerCase();
-        const matchesSearch = !q || haystack.includes(q);
-        card.classList.toggle("hidden", !(matchesCat && matchesSearch));
-      });
-    }
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach((b) => {
-          b.classList.remove("active");
-          b.setAttribute("aria-pressed", "false");
-        });
-        btn.classList.add("active");
-        btn.setAttribute("aria-pressed", "true");
-        activeCat = btn.dataset.filter;
-        applyFilters();
-      });
-    });
-
-    searchInput.addEventListener("input", applyFilters);
-
-    // Copy Email Toast
-    const copyBtn = document.getElementById("copyEmailBtn");
-    const toast = document.getElementById("toast");
-    let toastTimer;
-    copyBtn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText("Satyamjha8424@gmail.com"); } catch (_) {}
-      toast.textContent = "Email copied: Satyamjha8424@gmail.com";
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
-    });
-  </script>
-</body>
+    <script src="app.js" defer></script>
+  </body>
 </html>
