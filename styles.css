@@ -43,7 +43,7 @@ body {
   background: var(--bg-void);
   color: var(--text-primary);
   overflow-x: hidden;
-  padding-bottom: 6.5rem;
+  padding-bottom: 7rem;
 }
 
 body.chromatic-pulse {
@@ -82,69 +82,6 @@ body.chromatic-pulse {
 }
 .bg-emerald {
   background: linear-gradient(90deg, #059669, #34d399);
-}
-
-/* Boot Overlay */
-.boot-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  background: rgba(3, 4, 7, 0.96);
-  transition: opacity 0.35s ease, visibility 0.35s ease;
-}
-
-.boot-overlay.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.boot-card {
-  width: min(520px, 90vw);
-  padding: 1.35rem;
-}
-
-.boot-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.85rem;
-  font-size: 0.82rem;
-}
-
-.boot-skip-btn {
-  padding: 0.28rem 0.6rem;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
-  font-size: 0.72rem;
-  cursor: pointer;
-}
-
-.boot-log {
-  min-height: 92px;
-  font-size: 0.76rem;
-  line-height: 1.6;
-  color: #cbd5e1;
-  white-space: pre-line;
-}
-
-.boot-bar-track {
-  margin-top: 0.9rem;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-}
-
-.boot-bar-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--emerald));
-  transition: width 0.25s ease;
 }
 
 /* Canvases & Vignettes */
@@ -431,15 +368,15 @@ body.chromatic-pulse {
 .hud-main {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem 2rem;
+  padding: 0.9rem 1.15rem 1.5rem;
 }
 
 .hero-section {
-  padding: 1.5rem 0 1rem;
+  padding: 0.5rem 0 0.5rem;
 }
 
 .hero-content {
-  padding: 2rem;
+  padding: 1.5rem;
 }
 
 .hero-status-row {
@@ -587,7 +524,7 @@ body.chromatic-pulse {
 
 /* Sections & Simulators */
 .section-block {
-  margin-top: 3.25rem;
+  margin-top: 2rem;
 }
 
 .section-header {
@@ -595,15 +532,15 @@ body.chromatic-pulse {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 1rem;
-  margin-bottom: 1.35rem;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 
 .section-kicker {
   display: block;
   font-size: 0.74rem;
   color: var(--accent);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 .section-title {
@@ -621,19 +558,24 @@ body.chromatic-pulse {
 
 .sim-stack {
   display: grid;
-  gap: 1.35rem;
+  gap: 1rem;
 }
 
 .sim-card {
-  padding: 1.5rem;
+  padding: 1.25rem;
 }
 
 .sim-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.sim-header > div {
+  margin-right: auto;
 }
 
 .card-tag {
@@ -656,6 +598,12 @@ body.chromatic-pulse {
   text-decoration: none;
   font-size: 0.72rem;
   white-space: nowrap;
+}
+
+.source-btn-live {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
 }
 
 .source-btn:hover {
@@ -986,7 +934,7 @@ body.chromatic-pulse {
   left: 50%;
   bottom: 1rem;
   transform: translateX(-50%);
-  z-index: 45;
+  z-index: 50;
   display: flex;
   align-items: center;
   gap: 0.4rem;

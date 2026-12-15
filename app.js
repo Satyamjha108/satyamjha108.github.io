@@ -24,42 +24,7 @@ function cycleTheme() {
 document.getElementById("theme-cycle-top")?.addEventListener("click", cycleTheme);
 document.getElementById("dock-theme")?.addEventListener("click", cycleTheme);
 
-// --- 2. Cinematic 1.2s Skippable Boot Sequence ---
-const bootOverlay = document.getElementById("boot-overlay");
-const bootLog = document.getElementById("boot-log");
-const bootBar = document.getElementById("boot-bar-fill");
-const bootSkip = document.getElementById("boot-skip");
-
-const BOOT_LINES = [
-  "INITIALIZING M5_NEURAL_ENGINE... [OK]",
-  "LOADING Q4_K_M / INT8 WEIGHTS... [OK]",
-  "MOUNTING COLIMA DOCKER SANDBOXES... [OK]",
-  "ATTACHING GLSL SYNAPTIC TOPOLOGY... [READY]",
-];
-
-let bootDone = false;
-function finishBoot() {
-  if (bootDone) return;
-  bootDone = true;
-  bootOverlay?.classList.add("is-hidden");
-}
-
-bootSkip?.addEventListener("click", finishBoot);
-
-if (REDUCED_MOTION) {
-  finishBoot();
-} else {
-  BOOT_LINES.forEach((line, idx) => {
-    setTimeout(() => {
-      if (bootDone) return;
-      if (bootLog) bootLog.textContent += (bootLog.textContent ? "\n" : "") + line;
-      if (bootBar) bootBar.style.width = `${((idx + 1) / BOOT_LINES.length) * 100}%`;
-    }, idx * 240);
-  });
-  setTimeout(finishBoot, 1200);
-}
-
-// --- 3. Hex-Memory Telemetry Rails ---
+// --- 2. Hex-Memory Telemetry Rails ---
 function populateHexRail(id) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -210,9 +175,7 @@ function scrambleText(el, durationMs = 750) {
   }
   requestAnimationFrame(frame);
 }
-setTimeout(() => {
-  document.querySelectorAll(".scramble-target").forEach((el, idx) => scrambleText(el, 650 + idx * 250));
-}, REDUCED_MOTION ? 0 : 1050);
+document.querySelectorAll(".scramble-target").forEach((el, idx) => scrambleText(el, 550 + idx * 200));
 
 // --- 8. SIMULATOR 01: CampusOS Hybrid RAG & Scholarship Matcher ---
 const RAG_KNOWLEDGE = {
@@ -895,13 +858,50 @@ async function initSingularityScene() {
     }
     requestAnimationFrame(animate);
   } catch {
-    // Graceful 2D fallback if WebGL/Three.js unavailable
+    // Graceful 2D neural particle network fallback if WebGL/Three.js unavailable
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    ctx.fillStyle = "#030407";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const nodes = Array.from({ length: 55 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.55,
+      vy: (Math.random() - 0.5) * 0.55,
+    }));
+    const resize2d = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize2d();
+    window.addEventListener("resize", resize2d);
+    const draw2d = () => {
+      ctx.fillStyle = "#030407";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const rgb = shaderAccent.map((c) => Math.round(c * 255)).join(",");
+      for (let i = 0; i < nodes.length; i += 1) {
+        const a = nodes[i];
+        if (!REDUCED_MOTION) {
+          a.x = (a.x + a.vx + canvas.width) % canvas.width;
+          a.y = (a.y + a.vy + canvas.height) % canvas.height;
+        }
+        ctx.fillStyle = `rgba(${rgb}, 0.75)`;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const b = nodes[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 140) {
+            ctx.strokeStyle = `rgba(${rgb}, ${((1 - d / 140) * 0.28).toFixed(2)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw2d);
+    };
+    draw2d();
   }
 }
 
