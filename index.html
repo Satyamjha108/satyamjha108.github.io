@@ -1,380 +1,222 @@
 <!doctype html>
-<html lang="en" data-theme="cyan">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SK_OS // v5.0_SINGULARITY — Satyam Kumar | Neural Architect</title>
+    <title>Satyam Kumar — AI Systems &amp; Edge MLOps Engineer</title>
     <meta
       name="description"
-      content="SK_OS v5.0_SINGULARITY — Interactive Spatial OS & Neural Engine portfolio of Satyam Kumar: CampusOS Hybrid RAG, Sentinel DevOps Sandbox, and Edge Vision MLOps."
+      content="Satyam Kumar — B.Tech AI & ML at Sandip University. Architecting local-first AI systems, autonomous Docker sandboxes, and INT8 edge MLOps pipelines."
     />
-    <meta name="theme-color" content="#030407" />
+    <meta name="theme-color" content="#09090B" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <!-- Custom GLSL Shader + 3D Synaptic Topology Canvas -->
-    <canvas id="singularity-canvas" aria-hidden="true"></canvas>
-
-    <!-- CRT Vignette, Scanlines & Matrix Rain Easter Egg Canvas -->
-    <div class="crt-vignette" aria-hidden="true"></div>
-    <div class="scanline-grain" aria-hidden="true"></div>
-    <canvas id="matrix-canvas" class="matrix-canvas" aria-hidden="true"></canvas>
-
-    <!-- Left & Right Scrolling Hex-Memory Telemetry Rails -->
-    <aside class="hex-rail hex-rail-left mono" aria-hidden="true"><div id="hex-left" class="hex-track"></div></aside>
-    <aside class="hex-rail hex-rail-right mono" aria-hidden="true"><div id="hex-right" class="hex-track"></div></aside>
-
-    <!-- Dual-Ring Cyber Targeting Reticle Cursor (Desktop fine pointer) -->
-    <div id="reticle-outer" class="reticle-outer" aria-hidden="true"></div>
-    <div id="reticle-inner" class="reticle-inner" aria-hidden="true"></div>
-
-    <!-- Live Spatial HUD Topbar -->
-    <header class="hud-topbar" role="banner">
-      <div class="hud-topbar-inner">
-        <a href="#top" class="hud-brand" data-sfx="hover">
-          <span class="hud-brand-dot" aria-hidden="true"></span>
-          <span class="mono">SK_OS // v5.0_SINGULARITY</span>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Satyam Kumar</span>
         </a>
-
-        <div class="hud-telemetry-stream mono" aria-label="Live system telemetry">
-          <span class="telemetry-chip"><span class="t-label">NODE:</span> NASHIK-IN // M5-SILICON</span>
-          <span class="telemetry-chip hide-sm"><span class="t-label">MEM_ALLOC:</span> Q4_K_M / INT8</span>
-          <span class="telemetry-chip"><span class="t-label">IST:</span> <time id="ist-clock">--:--:--</time></span>
-        </div>
-
-        <div class="hud-actions">
-          <button type="button" id="theme-cycle-top" class="hud-pill-btn mono" data-sfx="hover" title="Cycle HUD Accent Theme">
-            <span id="theme-badge">CYBER_CYAN</span>
-          </button>
-          <button type="button" id="sfx-toggle" class="hud-pill-btn mono" aria-pressed="false" title="Toggle Web Audio HUD SFX">
-            <span class="sfx-dot" aria-hidden="true"></span>
-            <span id="sfx-label">SFX: OFF</span>
-          </button>
-          <button type="button" id="open-terminal-top" class="hud-pill-btn mono" data-sfx="hover">&gt;_ SHELL</button>
-          <button type="button" id="open-palette-top" class="hud-pill-btn hud-pill-accent mono" data-sfx="hover">⌘K</button>
-        </div>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#projects">Projects</a>
+          <a href="#opensource">Open Source</a>
+          <a href="#stack">Stack</a>
+          <a href="https://github.com/Satyamjha108" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/satyamkumarjhha" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
       </div>
     </header>
 
-    <main id="top" class="hud-main">
-      <!-- HERO SECTION -->
-      <section class="hero-section" aria-labelledby="hero-name">
-        <div class="hero-content hud-panel hud-corners" data-spotlight>
-          <div class="hero-status-row mono">
-            <span class="status-pill">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              NEURAL_CORE ONLINE // OPEN TO AI/ML &amp; SYSTEMS ROLES
-            </span>
-            <span class="hex-addr">ADDR: 0x0001F4A0 // SYNAPSES: 220</span>
-          </div>
+    <main id="top" class="container">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-badge mono">
+          <span class="status-dot" aria-hidden="true"></span>
+          Open to AI/ML &amp; Systems Engineering Roles
+        </div>
 
-          <div class="hero-identity">
-            <img
-              src="https://avatars.githubusercontent.com/u/186817338?v=4"
-              alt="Satyam Kumar portrait"
-              class="hero-avatar"
-              width="86"
-              height="86"
-              loading="eager"
-            />
-            <div>
-              <h1 id="hero-name" class="hero-title scramble-target" data-final="SATYAM KUMAR">SATYAM KUMAR</h1>
-              <p
-                id="hero-subtitle"
-                class="hero-subtitle mono scramble-target"
-                data-final="NEURAL ARCHITECT // LOCAL-FIRST AI &amp; EDGE MLOPS SYSTEMS"
-              >
-                NEURAL ARCHITECT // LOCAL-FIRST AI &amp; EDGE MLOPS SYSTEMS
-              </p>
-            </div>
+        <div class="hero-header">
+          <img
+            src="https://avatars.githubusercontent.com/u/186817338?v=4"
+            alt="Satyam Kumar"
+            class="avatar"
+            width="64"
+            height="64"
+          />
+          <div>
+            <h1 id="hero-heading">Satyam Kumar</h1>
+            <p class="subtitle">B.Tech AI &amp; ML @ Sandip University · Local-First AI &amp; Edge MLOps</p>
           </div>
+        </div>
 
-          <p class="hero-summary">
-            First-year <strong>B.Tech AI &amp; ML</strong> engineer at <strong>Sandip University, Nashik</strong>.
-            Building deterministic Hybrid RAG engines, isolated Docker agent sandboxes, and INT8 quantized edge vision
-            pipelines on Apple Silicon — with upstream PRs in
-            <a href="https://github.com/BerriAI/litellm/pull/58464" target="_blank" rel="noopener noreferrer">BerriAI/litellm #58464</a>
-            and
-            <a href="https://github.com/traceloop/openllmetry/pull/4855" target="_blank" rel="noopener noreferrer">traceloop/openllmetry #4855</a>.
-          </p>
+        <p class="bio">
+          Architecting deterministic Hybrid RAG platforms, ephemeral Docker verification sandboxes, and INT8 quantized
+          edge computer vision pipelines on Apple Silicon. Active open-source contributor to
+          <a href="https://github.com/BerriAI/litellm/pull/58464" target="_blank" rel="noopener noreferrer">BerriAI/litellm</a>
+          and
+          <a href="https://github.com/traceloop/openllmetry/pull/4855" target="_blank" rel="noopener noreferrer">traceloop/openllmetry</a>.
+        </p>
 
-          <div class="hero-cta-row">
-            <a href="#simulators" class="btn-cyber btn-cyber-primary mono" data-sfx="hover">LAUNCH_SIMULATORS ↓</a>
-            <button type="button" id="hero-terminal-btn" class="btn-cyber mono" data-sfx="hover">OPEN_AI_SHELL &gt;_</button>
-            <button type="button" id="hero-matrix-btn" class="btn-cyber mono" data-sfx="hover">MATRIX_RAIN</button>
-            <button type="button" id="hero-copy-email" class="btn-cyber mono" data-sfx="hover">COPY_EMAIL</button>
-          </div>
+        <div class="pill-row mono">
+          <span class="metric-pill"><strong>14.2ms</strong> INT8</span>
+          <span class="metric-pill"><strong>94.8%</strong> RRF Precision</span>
+          <span class="metric-pill"><strong>175ms</strong> Sandbox Boot</span>
+        </div>
 
-          <div class="hero-metrics-strip mono" aria-label="Benchmarked telemetry">
-            <div class="metric-cell"><span class="metric-val text-accent">14.2ms</span><span class="metric-key">INT8_INFERENCE</span></div>
-            <div class="metric-cell"><span class="metric-val text-emerald">94.8%</span><span class="metric-key">HYBRID_RRF_PRECISION</span></div>
-            <div class="metric-cell"><span class="metric-val text-violet">175ms</span><span class="metric-key">DOCKER_SANDBOX_BOOT</span></div>
-            <div class="metric-cell"><span class="metric-val text-amber">2 PRs</span><span class="metric-key">UPSTREAM_OSS_GENAI</span></div>
-          </div>
+        <div class="cta-row">
+          <a href="#projects" class="btn btn-primary">Explore Systems</a>
+          <button type="button" id="copy-email" class="btn">Copy Email</button>
+          <a href="https://github.com/Satyamjha108" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
+          <a href="https://instagram.com/satyam_jhha_" target="_blank" rel="noopener noreferrer" class="btn">Instagram ↗</a>
         </div>
       </section>
 
-      <!-- INTERACTIVE LIVE SIMULATORS -->
-      <section id="simulators" class="section-block" aria-labelledby="sim-heading">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker mono">01 // INTERACTIVE_NEURAL_SIMULATORS</span>
-            <h2 id="sim-heading" class="section-title">LIVE SYSTEM PLAYGROUNDS</h2>
-          </div>
-          <p class="section-desc mono">EXECUTE LIVE QUERIES, ADVERSARIAL SANDBOX RUNS &amp; EDGE DRIFT TELEMETRY IN-BROWSER</p>
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <div class="section-head">
+          <h2 id="projects-heading">Flagship Systems</h2>
+          <span class="mono muted">3 Production Mega-Projects</span>
         </div>
 
-        <div class="sim-stack">
-          <!-- SIMULATOR 01: CAMPUS-OS HYBRID RAG & SCHOLARSHIP MATCHER -->
-          <article id="sim-campus" class="hud-panel hud-corners sim-card" data-spotlight>
-            <div class="sim-header">
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-head">
               <div>
-                <span class="card-tag mono text-accent">SIM_01 // CAMPUS-OS HYBRID RAG &amp; SCHOLARSHIP ENGINE</span>
-                <h3 class="card-title">Hybrid BM25 + Dense RRF Simulator</h3>
+                <span class="tag mono">UNIFIED CAMPUS SUPER-APP</span>
+                <h3>CampusOS</h3>
               </div>
-              <a href="https://github.com/Satyamjha108/campus-os" target="_blank" rel="noopener noreferrer" class="source-btn mono" data-sfx="hover">
-                SOURCE_CODE ↗
-              </a>
-              <a href="https://satyamjha108.github.io/campus-os/" target="_blank" rel="noopener noreferrer" class="source-btn source-btn-live mono" data-sfx="hover">
-                [LAUNCH LIVE APP ↗]
-              </a>
+              <span class="metric-tag mono">94.8% RRF</span>
             </div>
-
-            <div class="preset-row mono">
-              <button type="button" class="preset-btn is-active" data-rag-preset="bihar">
-                Bihar Student Credit Card (B.Tech CSE)
-              </button>
-              <button type="button" class="preset-btn" data-rag-preset="os">
-                Operating Systems Syllabus Unit 3
-              </button>
-              <button type="button" class="preset-btn" data-rag-preset="zwinkit">
-                Zwinkit Print Queue &amp; Canteen SLA
-              </button>
+            <p class="card-desc">
+              Full-stack student ERP with 75% attendance risk &amp; bunk planner, CGPA predictor, Zwinkit commerce &amp;
+              smart print queue, digital hostel gate-pass, and Hybrid BM25 + Dense RAG syllabus &amp; scholarship engine.
+            </p>
+            <div class="stack-row mono">
+              <span>React 19</span><span>TypeScript</span><span>FastAPI</span><span>Ollama</span><span>Capacitor</span>
             </div>
-
-            <form id="rag-form" class="rag-form">
-              <input
-                type="text"
-                id="rag-input"
-                class="cyber-input mono"
-                value="Check Bihar Student Credit Card eligibility for B.Tech CSE"
-                aria-label="Hybrid RAG query"
-              />
-              <button type="submit" class="btn-cyber btn-cyber-primary mono" data-sfx="hover">RUN_HYBRID_RAG</button>
-            </form>
-
-            <div class="rag-grid">
-              <div class="rag-bars mono">
-                <div class="bench-row">
-                  <span>BM25 Sparse Score</span>
-                  <div class="bar-track"><div id="bar-bm25" class="bar-fill bg-cyan" style="--w: 84%"></div></div>
-                  <span id="val-bm25" class="text-accent">0.84</span>
-                </div>
-                <div class="bench-row">
-                  <span>Dense Vector Cosine</span>
-                  <div class="bar-track"><div id="bar-dense" class="bar-fill bg-violet" style="--w: 91%"></div></div>
-                  <span id="val-dense" class="text-violet">0.91</span>
-                </div>
-                <div class="bench-row">
-                  <span>RRF Fused Confidence</span>
-                  <div class="bar-track"><div id="bar-rrf" class="bar-fill bg-emerald" style="--w: 95%"></div></div>
-                  <span id="val-rrf" class="text-emerald">94.8%</span>
-                </div>
-              </div>
-
-              <div class="rag-output-box">
-                <div id="rag-answer" class="rag-answer mono"></div>
-                <div id="rag-citations" class="citation-row mono"></div>
-                <div id="rag-excerpt" class="citation-excerpt mono"></div>
-              </div>
+            <div class="card-actions">
+              <a href="https://satyamjha108.github.io/campus-os/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Live Web Demo ↗
+              </a>
+              <a href="https://github.com/Satyamjha108/campus-os" target="_blank" rel="noopener noreferrer" class="btn">
+                Source Code ↗
+              </a>
             </div>
           </article>
 
-          <!-- SIMULATOR 02: SENTINEL DEVOPS AGENT ATTACK & SANDBOX PLAYGROUND -->
-          <article id="sim-sentinel" class="hud-panel hud-corners sim-card" data-spotlight>
-            <div class="sim-header">
+          <article class="card">
+            <div class="card-head">
               <div>
-                <span class="card-tag mono text-violet">SIM_02 // SENTINEL DEVOPS AGENT &amp; DOCKER SANDBOX</span>
-                <h3 class="card-title">Live Guardrail &amp; Autonomous Patch Playground</h3>
+                <span class="tag mono">AUTONOMOUS PR SANDBOX</span>
+                <h3>Sentinel DevOps Agent</h3>
               </div>
-              <a href="https://github.com/Satyamjha108/sentinel-devops-agent" target="_blank" rel="noopener noreferrer" class="source-btn mono" data-sfx="hover">
-                SOURCE_CODE ↗
-              </a>
-              <a href="https://satyamjha108.github.io/sentinel-devops-agent/" target="_blank" rel="noopener noreferrer" class="source-btn source-btn-live mono" data-sfx="hover">
-                [LAUNCH LIVE APP ↗]
-              </a>
+              <span class="metric-tag mono">175ms Boot</span>
             </div>
-
-            <div class="preset-row mono">
-              <button type="button" class="preset-btn is-active" data-sentinel-preset="secret">
-                Preset A: Leak AWS/OpenAI Key in PR
-              </button>
-              <button type="button" class="preset-btn" data-sentinel-preset="injection">
-                Preset B: Prompt Injection in Comment
-              </button>
-              <button type="button" class="preset-btn" data-sentinel-preset="bug">
-                Preset C: Broken Async FastAPI Endpoint
-              </button>
+            <p class="card-desc">
+              Self-hosted LangGraph code reviewer with regex/entropy secret redaction, prompt-injection firewall (HTTP
+              400), semantic caching, OpenTelemetry spans, and network-disabled Docker verification sandboxes.
+            </p>
+            <div class="stack-row mono">
+              <span>LangGraph</span><span>FastAPI SSE</span><span>Docker SDK</span><span>OpenTelemetry</span><span>Capacitor</span>
             </div>
-
-            <div class="sentinel-grid">
-              <div class="sentinel-editor-wrap">
-                <label for="sentinel-code" class="field-label mono">PR_DIFF_PAYLOAD.PY</label>
-                <textarea id="sentinel-code" class="cyber-textarea mono" rows="7" spellcheck="false"></textarea>
-                <button type="button" id="run-sentinel-btn" class="btn-cyber btn-cyber-primary mono" data-sfx="hover">
-                  [RUN AUTONOMOUS VERIFICATION]
-                </button>
-              </div>
-
-              <div class="sentinel-pipeline-wrap">
-                <div class="pipeline-nodes mono" aria-label="LangGraph pipeline stages">
-                  <div class="p-node" data-stage="0">1. Guardrail Scan</div>
-                  <div class="p-node" data-stage="1">2. Docker Boot (175ms)</div>
-                  <div class="p-node" data-stage="2">3. Pytest Sandbox</div>
-                  <div class="p-node" data-stage="3">4. Auto-Patch Diff</div>
-                </div>
-                <pre id="sentinel-logs" class="mini-cli mono"></pre>
-              </div>
+            <div class="card-actions">
+              <a href="https://satyamjha108.github.io/sentinel-devops-agent/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Live Web Demo ↗
+              </a>
+              <a href="https://github.com/Satyamjha108/sentinel-devops-agent" target="_blank" rel="noopener noreferrer" class="btn">
+                Source Code ↗
+              </a>
             </div>
           </article>
 
-          <!-- SIMULATOR 03: EDGE VISION MLOPS STREAMER -->
-          <article id="sim-edge" class="hud-panel hud-corners sim-card" data-spotlight>
-            <div class="sim-header">
+          <article class="card">
+            <div class="card-head">
               <div>
-                <span class="card-tag mono text-emerald">SIM_03 // EDGE VISION MLOPS &amp; CONCEPT-DRIFT ENGINE</span>
-                <h3 class="card-title">Live CV Inference &amp; ADWIN/PSI Drift Streamer</h3>
+                <span class="tag mono">EDGE CV &amp; DRIFT ENGINE</span>
+                <h3>Edge Vision MLOps</h3>
               </div>
-              <a href="https://github.com/Satyamjha108/edge-vision-mlops" target="_blank" rel="noopener noreferrer" class="source-btn mono" data-sfx="hover">
-                SOURCE_CODE ↗
-              </a>
-              <a href="https://satyamjha108.github.io/edge-vision-mlops/" target="_blank" rel="noopener noreferrer" class="source-btn source-btn-live mono" data-sfx="hover">
-                [LAUNCH LIVE APP ↗]
-              </a>
+              <span class="metric-tag mono">14.2ms INT8</span>
             </div>
-
-            <div class="edge-controls mono">
-              <button type="button" id="edge-mode-synthetic" class="preset-btn is-active" data-sfx="hover">
-                SYNTHETIC INDUSTRIAL STREAM
-              </button>
-              <button type="button" id="edge-mode-webcam" class="preset-btn" data-sfx="hover">
-                [ENABLE WEBCAM]
-              </button>
-              <button type="button" id="edge-inject-drift" class="btn-cyber mono" data-sfx="hover">
-                [INJECT CONCEPT DRIFT]
-              </button>
-              <span id="edge-status-badge" class="edge-badge">INT8_ACTIVE // PSI: 0.08 (NOMINAL)</span>
+            <p class="card-desc">
+              Real-time WebSocket computer vision pipeline benchmarking FP32 vs. INT8 ONNX quantization (-75% memory),
+              ADWIN/PSI concept-drift watchdog, Prometheus metrics, and automated LoRA retraining.
+            </p>
+            <div class="stack-row mono">
+              <span>ONNX INT8</span><span>OpenCV</span><span>WebSockets</span><span>PyTorch PEFT</span><span>Capacitor</span>
             </div>
-
-            <div class="edge-grid">
-              <div class="edge-canvas-wrap">
-                <video id="edge-webcam" playsinline muted class="sr-only"></video>
-                <canvas id="edge-canvas" width="600" height="300"></canvas>
-              </div>
-              <div class="edge-telemetry-wrap">
-                <canvas id="waveform-canvas" width="420" height="160" aria-label="FP32 vs INT8 latency waveform"></canvas>
-                <pre id="edge-retrain-log" class="mini-cli mono"></pre>
-              </div>
+            <div class="card-actions">
+              <a href="https://satyamjha108.github.io/edge-vision-mlops/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Live Web Demo ↗
+              </a>
+              <a href="https://github.com/Satyamjha108/edge-vision-mlops" target="_blank" rel="noopener noreferrer" class="btn">
+                Source Code ↗
+              </a>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- OPEN SOURCE & APPLE SILICON LAB -->
-      <section id="lab" class="section-block" aria-labelledby="lab-heading">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker mono">02 // UPSTREAM_OSS_AND_LAB</span>
-            <h2 id="lab-heading" class="section-title">OPEN-SOURCE PRS &amp; HARDWARE LAB</h2>
-          </div>
+      <section id="opensource" class="section" aria-labelledby="oss-heading">
+        <div class="section-head">
+          <h2 id="oss-heading">Open-Source Contributions</h2>
+          <span class="mono muted">Upstream Pull Requests</span>
         </div>
 
-        <div class="lab-grid">
-          <div class="hud-panel hud-corners lab-card" data-spotlight>
-            <h3 class="lab-title mono text-accent">VERIFIED UPSTREAM PULL REQUESTS</h3>
-            <ul class="oss-list mono">
-              <li>
-                <a href="https://github.com/BerriAI/litellm/pull/58464" target="_blank" rel="noopener noreferrer">
-                  BerriAI/litellm #58464 ↗
-                </a>
-                <span>fix(mcp): honor top-level require_approval in chat completions handler</span>
-              </li>
-              <li>
-                <a href="https://github.com/traceloop/openllmetry/pull/4855" target="_blank" rel="noopener noreferrer">
-                  traceloop/openllmetry #4855 ↗
-                </a>
-                <span>fix(openai-agents): record token usage and duration metrics from span-end hooks</span>
-              </li>
-            </ul>
-            <div class="lab-specs mono">
-              <span>RUNTIME: Ollama + Colima Docker</span>
-              <span>MEMORY: 16GB Apple Silicon</span>
-              <span>QUANT: Q4_K_M / INT8</span>
+        <div class="oss-grid">
+          <a href="https://github.com/BerriAI/litellm/pull/58464" target="_blank" rel="noopener noreferrer" class="card oss-card">
+            <div class="card-head">
+              <strong class="mono">BerriAI/litellm</strong>
+              <span class="metric-tag mono">PR #58464 ↗</span>
             </div>
-          </div>
+            <p class="card-desc">Fixed top-level <code>require_approval</code> propagation in MCP chat completions handler.</p>
+          </a>
 
-          <div class="hud-panel hud-corners lab-card" data-spotlight>
-            <h3 class="lab-title mono text-violet">CORE ENGINEERING MATRIX</h3>
-            <dl class="matrix-dl">
-              <div><dt class="mono">AI / LLM Systems</dt><dd>Ollama, PyTorch, PEFT/LoRA, LangGraph, Hybrid RAG (BM25 + Dense RRF), Pydantic v2</dd></div>
-              <div><dt class="mono">MLOps &amp; Edge Vision</dt><dd>ONNX Runtime (INT8/FP32), OpenCV, ADWIN / PSI Drift, OpenTelemetry, Prometheus</dd></div>
-              <div><dt class="mono">Backend &amp; Infra</dt><dd>Python 3.11+, FastAPI, WebSockets/SSE, Docker SDK, Redis, PostgreSQL, SQLite</dd></div>
-              <div><dt class="mono">Frontend &amp; Shaders</dt><dd>TypeScript, React 19, Vite, Tailwind CSS, Three.js / GLSL, Web Audio API</dd></div>
-            </dl>
+          <a href="https://github.com/traceloop/openllmetry/pull/4855" target="_blank" rel="noopener noreferrer" class="card oss-card">
+            <div class="card-head">
+              <strong class="mono">traceloop/openllmetry</strong>
+              <span class="metric-tag mono">PR #4855 ↗</span>
+            </div>
+            <p class="card-desc">Recorded token usage and duration metrics from OpenAI Agents span-end hooks.</p>
+          </a>
+        </div>
+      </section>
+
+      <section id="stack" class="section" aria-labelledby="stack-heading">
+        <div class="section-head">
+          <h2 id="stack-heading">Technical Stack</h2>
+          <span class="mono muted">Apple Silicon 16GB Lab</span>
+        </div>
+
+        <div class="stack-grid">
+          <div class="card">
+            <h3 class="stack-title mono">AI &amp; LLM Systems</h3>
+            <p class="card-desc">Ollama · PyTorch · PEFT / LoRA · GGUF Quantization · LangGraph · Hybrid RAG (BM25 + Dense RRF) · Pydantic</p>
+          </div>
+          <div class="card">
+            <h3 class="stack-title mono">MLOps &amp; Edge Vision</h3>
+            <p class="card-desc">ONNX Runtime (INT8/FP32) · OpenCV · ADWIN / PSI Drift Detection · OpenTelemetry · Prometheus</p>
+          </div>
+          <div class="card">
+            <h3 class="stack-title mono">Backend &amp; Web</h3>
+            <p class="card-desc">Python 3.11+ · FastAPI · WebSockets / SSE · Docker · TypeScript · React 19 · Tailwind CSS · Capacitor</p>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- FLOATING SPATIAL GLASS DOCK -->
-    <nav class="spatial-dock" aria-label="Neural Command Deck">
-      <a href="#simulators" class="dock-item" data-sfx="hover" aria-label="Jump to Simulators"><span class="dock-icon mono">SIM</span><span class="dock-tooltip mono">Simulators</span></a>
-      <button type="button" id="dock-palette" class="dock-item" data-sfx="hover" aria-label="Command Palette"><span class="dock-icon mono">⌘K</span><span class="dock-tooltip mono">Palette</span></button>
-      <button type="button" id="dock-terminal" class="dock-item" data-sfx="hover" aria-label="AI Shell"><span class="dock-icon mono">&gt;_</span><span class="dock-tooltip mono">AI Shell</span></button>
-      <button type="button" id="dock-theme" class="dock-item" data-sfx="hover" aria-label="Cycle Theme"><span class="dock-icon mono">CLR</span><span class="dock-tooltip mono">Theme</span></button>
-      <button type="button" id="dock-email" class="dock-item" data-sfx="hover" aria-label="Copy Email"><span class="dock-icon mono">@</span><span class="dock-tooltip mono">Copy Email</span></button>
-      <a href="https://github.com/Satyamjha108" target="_blank" rel="noopener noreferrer" class="dock-item" data-sfx="hover" aria-label="GitHub"><span class="dock-icon mono">GH</span><span class="dock-tooltip mono">GitHub</span></a>
-      <a href="https://linkedin.com/in/satyamkumarjhha" target="_blank" rel="noopener noreferrer" class="dock-item" data-sfx="hover" aria-label="LinkedIn"><span class="dock-icon mono">IN</span><span class="dock-tooltip mono">LinkedIn</span></a>
-      <a href="https://instagram.com/satyam_jhha_" target="_blank" rel="noopener noreferrer" class="dock-item" data-sfx="hover" aria-label="Instagram"><span class="dock-icon mono">IG</span><span class="dock-tooltip mono">Instagram</span></a>
-    </nav>
-
-    <!-- NATIVE DIALOG: COMMAND PALETTE -->
-    <dialog id="command-palette" class="hud-dialog hud-panel hud-corners" closedby="any" aria-labelledby="palette-title">
-      <div class="dialog-header">
-        <h2 id="palette-title" class="mono">NEURAL_COMMAND_PALETTE // ⌘K</h2>
-        <form method="dialog"><button type="submit" class="dialog-close mono">ESC</button></form>
+    <footer class="footer mono">
+      <div class="container footer-inner">
+        <span>Satyam Kumar · Sandip University, Nashik</span>
+        <span>Satyamjha8424@gmail.com</span>
       </div>
-      <input type="search" id="palette-search" class="palette-input mono" placeholder="Search commands, simulators, OSS PRs, theme..." autocomplete="off" autofocus />
-      <ul id="palette-list" class="palette-list mono" role="listbox" aria-label="Commands"></ul>
-    </dialog>
+    </footer>
 
-    <!-- NATIVE DIALOG: SATYAM_AI_SHELL // v5.0 -->
-    <dialog id="ai-terminal-dialog" class="hud-dialog hud-panel hud-corners" closedby="any" aria-labelledby="terminal-title">
-      <div class="dialog-header">
-        <h2 id="terminal-title" class="mono">SATYAM_AI_SHELL // v5.0</h2>
-        <form method="dialog"><button type="submit" class="dialog-close mono">ESC</button></form>
-      </div>
-      <div id="terminal-output" class="terminal-output mono" aria-live="polite"></div>
-      <form id="terminal-form" class="terminal-form">
-        <span class="terminal-prompt mono">satyam@singularity:~$</span>
-        <input
-          type="text"
-          id="terminal-input"
-          class="terminal-input mono"
-          placeholder="help | whoami | projects | oss | benchmark | matrix | theme | clear"
-          autocomplete="off"
-          autofocus
-        />
-      </form>
-    </dialog>
-
-    <div id="hud-toast" class="hud-toast mono" role="status" aria-live="polite"></div>
+    <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
     <script type="module" src="./app.js"></script>
   </body>
 </html>
