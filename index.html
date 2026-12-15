@@ -894,6 +894,47 @@
         </div>
       </section>
 
+      <!-- Open-Source Contributions -->
+      <section id="open-source">
+        <div class="section-head">
+          <h2>Open-Source Contributions</h2>
+        </div>
+        <div class="arch-grid">
+          <div class="arch-card glass">
+            <div class="skill-badges" style="margin-bottom:10px;">
+              <span class="s-badge s-emerald">Reviewer Approved</span>
+              <span class="s-badge s-cyan">BerriAI/litellm</span>
+            </div>
+            <h3><a href="https://github.com/BerriAI/litellm/pull/58464" target="_blank" rel="noopener">PR #58464 · MCP Approval Policy</a></h3>
+            <p>Propagates top-level <code>require_approval</code> across MCP chat completions, validates invalid inputs (400), and strips internal keys from upstream calls (114/114 tests).</p>
+          </div>
+          <div class="arch-card glass">
+            <div class="skill-badges" style="margin-bottom:10px;">
+              <span class="s-badge s-indigo">Checks Green</span>
+              <span class="s-badge s-cyan">traceloop/openllmetry</span>
+            </div>
+            <h3><a href="https://github.com/traceloop/openllmetry/pull/4855" target="_blank" rel="noopener">PR #4855 · OpenAI Agents Metrics</a></h3>
+            <p>Wired <code>gen_ai</code> token &amp; duration histograms, error attributes, and shutdown cleanup in OpenAI Agents instrumentation (66/66 tests).</p>
+          </div>
+          <div class="arch-card glass">
+            <div class="skill-badges" style="margin-bottom:10px;">
+              <span class="s-badge s-indigo">Checks Green</span>
+              <span class="s-badge s-cyan">traceloop/openllmetry</span>
+            </div>
+            <h3><a href="https://github.com/traceloop/openllmetry/pull/4856" target="_blank" rel="noopener">PR #4856 · Ollama Stream Tool Chunks</a></h3>
+            <p>Fixed <code>KeyError</code>/<code>TypeError</code> on tool-only Ollama streaming chunks with omitted or <code>null</code> content across sync &amp; async wrappers (42/42 tests).</p>
+          </div>
+          <div class="arch-card glass">
+            <div class="skill-badges" style="margin-bottom:10px;">
+              <span class="s-badge s-emerald">Maintainer Verified</span>
+              <span class="s-badge s-cyan">openai/openai-python</span>
+            </div>
+            <h3><a href="https://github.com/openai/openai-python/issues/4400#issuecomment-7651643729" target="_blank" rel="noopener">Issue #4400 · Streaming Helpers</a></h3>
+            <p>Delegated <code>close()</code>/<code>__exit__</code> to <code>_raw_stream</code> and exposed <code>ResponseStream.response</code> (55/55 tests); verified by OpenTelemetry maintainer.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- Skills & Education Bento -->
       <section class="bento-2" id="skills">
         <div class="info-card glass" id="education">
