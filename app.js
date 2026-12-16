@@ -103,6 +103,17 @@ const SAMPLES = {
     null,
     2,
   ),
+  phonelink: JSON.stringify(
+    {
+      device: "Xiaomi 2406ERN9CI",
+      release: "v2.2.0",
+      transport: "Local Wi-Fi (Zero Cloud)",
+      ports: { control: 48721, audio_pcm: 48722, files: 48723, screen_mirror: 48724 },
+      features: ["Screen Mirror + Touch", "Dialer + Call Audio", "SMS Inbox", "File Explorer", "Photos"],
+    },
+    null,
+    2,
+  ),
 };
 
 document.querySelectorAll("[data-card][data-tab]").forEach((btn) => {
@@ -213,6 +224,8 @@ const COMMANDS = [
   { label: "Jump -> CampusOS", tag: "#card-campus", run: () => document.getElementById("card-campus")?.scrollIntoView() },
   { label: "Jump -> Sentinel DevOps Agent", tag: "#card-sentinel", run: () => document.getElementById("card-sentinel")?.scrollIntoView() },
   { label: "Jump -> Edge Vision MLOps", tag: "#card-edge", run: () => document.getElementById("card-edge")?.scrollIntoView() },
+  { label: "Jump -> Phone Link for Mac", tag: "#card-phonelink", run: () => document.getElementById("card-phonelink")?.scrollIntoView() },
+  { label: "Open -> Phone Link Releases (DMG/APK)", tag: "v2.2.0", run: () => window.open("https://github.com/Satyamjha108/phone-link-mac/releases/tag/v2.2.0", "_blank", "noopener") },
   { label: "Open -> CampusOS Live App", tag: "DEMO", run: () => window.open("https://satyamjha108.github.io/campus-os/", "_blank", "noopener") },
   { label: "Open -> Sentinel Live App", tag: "DEMO", run: () => window.open("https://satyamjha108.github.io/sentinel-devops-agent/", "_blank", "noopener") },
   { label: "Open -> Edge Vision Live App", tag: "DEMO", run: () => window.open("https://satyamjha108.github.io/edge-vision-mlops/", "_blank", "noopener") },

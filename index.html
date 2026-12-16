@@ -280,6 +280,70 @@
               </div>
             </div>
           </article>
+
+          <!-- CARD 4: PHONE-LINK-MAC -->
+          <article id="card-phonelink" class="card">
+            <div class="card-head">
+              <div>
+                <span class="tag mono">CROSS-DEVICE CONTINUITY · MACOS + ANDROID</span>
+                <h3>Phone Link for Mac</h3>
+              </div>
+              <div class="tab-pills mono" role="tablist" aria-label="Phone Link for Mac views">
+                <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-card="phonelink" data-tab="overview">Overview</button>
+                <button type="button" class="tab-pill" role="tab" aria-selected="false" data-card="phonelink" data-tab="arch">Architecture</button>
+                <button type="button" class="tab-pill" role="tab" aria-selected="false" data-card="phonelink" data-tab="output">Live Output</button>
+              </div>
+            </div>
+
+            <div class="tab-panel is-active" data-panel="phonelink-overview">
+              <p class="card-desc">
+                Zero-cloud Android-to-macOS continuity suite with Liquid Glass UI: real-time notification mirroring,
+                22 FPS MediaProjection screen casting &amp; remote touch control, TelecomManager dialer + PCM call audio,
+                Google Messages / SMS inbox, Gallery photos, and full Android File Explorer.
+              </p>
+              <div class="stack-row mono">
+                <span>SwiftUI</span><span>Kotlin</span><span>Network.framework</span><span>MediaProjection</span><span>AVAudioEngine</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://github.com/Satyamjha108/phone-link-mac/releases/tag/v2.2.0" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic">Download DMG &amp; APK ↗</a>
+                <a href="https://github.com/Satyamjha108/phone-link-mac" target="_blank" rel="noopener noreferrer" class="btn">Source Code ↗</a>
+              </div>
+            </div>
+
+            <div class="tab-panel" data-panel="phonelink-arch">
+              <svg class="arch-svg" viewBox="0 0 720 120" role="img" aria-label="Phone Link for Mac architecture">
+                <path d="M128 60 H188 M312 60 H372 M512 60 H572" class="arch-line" />
+                <rect x="8" y="34" width="120" height="52" rx="8" class="arch-node" />
+                <text x="68" y="57" text-anchor="middle" class="arch-title">Android App</text>
+                <text x="68" y="73" text-anchor="middle" class="arch-sub">Kotlin + NSD</text>
+
+                <rect x="188" y="34" width="124" height="52" rx="8" class="arch-node arch-node-accent" />
+                <text x="250" y="57" text-anchor="middle" class="arch-title">Local Wi-Fi</text>
+                <text x="250" y="73" text-anchor="middle" class="arch-sub">TCP 48721-48724</text>
+
+                <rect x="372" y="34" width="140" height="52" rx="8" class="arch-node" />
+                <text x="442" y="57" text-anchor="middle" class="arch-title">SwiftUI Glass</text>
+                <text x="442" y="73" text-anchor="middle" class="arch-sub">Mac Menu + App</text>
+
+                <rect x="572" y="34" width="140" height="52" rx="8" class="arch-node" />
+                <text x="642" y="57" text-anchor="middle" class="arch-title">Full Control</text>
+                <text x="642" y="73" text-anchor="middle" class="arch-sub">Screen + Calls + Files</text>
+              </svg>
+            </div>
+
+            <div class="tab-panel" data-panel="phonelink-output">
+              <div class="term-box">
+                <div class="term-bar mono">
+                  <span>tcp://_phonelink._tcp.local:48721</span>
+                  <div class="term-actions">
+                    <button type="button" class="term-btn" data-run-sample="phonelink">▶ Run Sample</button>
+                    <button type="button" class="term-btn" data-copy-sample="phonelink">Copy</button>
+                  </div>
+                </div>
+                <pre class="term-pre mono" data-output="phonelink">Click [▶ Run Sample] to stream Phone Link for Mac v2.2 telemetry...</pre>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
