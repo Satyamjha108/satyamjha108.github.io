@@ -250,13 +250,71 @@
             <h2 id="projects-heading">Flagship Systems</h2>
           </div>
           <div class="filter-pills mono" role="group" aria-label="Filter projects">
-            <button type="button" class="tab-pill is-active" data-filter-proj="all">All (4)</button>
+            <button type="button" class="tab-pill is-active" data-filter-proj="all">All (5)</button>
             <button type="button" class="tab-pill" data-filter-proj="ai">AI / ML</button>
             <button type="button" class="tab-pill" data-filter-proj="systems">Native / Systems</button>
           </div>
         </div>
 
         <div class="bento-2">
+          <!-- CARD 0: TARE SUITE -->
+          <article id="card-tare" class="glass tilt-card project-card" data-category="systems">
+            <div class="card-head">
+              <div>
+                <span class="tag mono">MACOS + IOS + ANDROID · v1.1.0 · MIT</span>
+                <h3>Tare Suite</h3>
+              </div>
+              <div class="tab-pills mono" role="tablist" aria-label="Tare Suite views">
+                <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-card="tare" data-tab="overview">Overview</button>
+                <button type="button" class="tab-pill" role="tab" aria-selected="false" data-card="tare" data-tab="arch">Flow</button>
+                <button type="button" class="tab-pill" role="tab" aria-selected="false" data-card="tare" data-tab="output">Run</button>
+              </div>
+            </div>
+            <div class="tab-panel is-active" data-panel="tare-overview">
+              <p class="card-desc">
+                Zero-dependency, 100% offline, Trash-first storage cleaner suite (<strong>Tare</strong>, <strong>Tare Pocket</strong>, <strong>Tare Droid</strong>)
+                featuring Ollama duplicate blob graph auditing, daisy-style Space Lens sunburst, and Homebrew Cask/CLI. Reclaimed <strong>~70 GiB</strong> on Apple Silicon.
+              </p>
+              <div class="stack-row mono">
+                <span>SwiftUI</span><span>Kotlin M3</span><span>PhotoKit</span><span>Homebrew</span><span>0 Telemetry</span>
+              </div>
+              <div class="card-actions">
+                <a href="https://satyamkumar.me/tare-mac/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Project Site ↗</a>
+                <a href="https://github.com/Satyamjha108/tare-mac" target="_blank" rel="noopener noreferrer" class="btn">Source ↗</a>
+                <a href="https://github.com/Satyamjha108/tare-mac/releases/latest" target="_blank" rel="noopener noreferrer" class="btn">DMG · IPA · APK ↗</a>
+              </div>
+            </div>
+            <div class="tab-panel" data-panel="tare-arch">
+              <svg class="arch-svg" viewBox="0 0 460 110" role="img" aria-label="Tare Suite architecture">
+                <path d="M104 55 H132 M224 55 H252 M344 55 H372" class="arch-line" />
+                <rect x="8" y="30" width="96" height="50" rx="10" class="arch-node" />
+                <text x="56" y="52" text-anchor="middle" class="arch-title">7 Scanners</text>
+                <text x="56" y="67" text-anchor="middle" class="arch-sub">0.35s APFS</text>
+                <rect x="132" y="30" width="92" height="50" rx="10" class="arch-node arch-node-accent" />
+                <text x="178" y="52" text-anchor="middle" class="arch-title">Ollama Graph</text>
+                <text x="178" y="67" text-anchor="middle" class="arch-sub">0-Overlap</text>
+                <rect x="252" y="30" width="92" height="50" rx="10" class="arch-node" />
+                <text x="298" y="52" text-anchor="middle" class="arch-title">SafetyGuard</text>
+                <text x="298" y="67" text-anchor="middle" class="arch-sub">Keep + Block</text>
+                <rect x="372" y="30" width="80" height="50" rx="10" class="arch-node" />
+                <text x="412" y="52" text-anchor="middle" class="arch-title">Trash-First</text>
+                <text x="412" y="67" text-anchor="middle" class="arch-sub">Reversible</text>
+              </svg>
+            </div>
+            <div class="tab-panel" data-panel="tare-output">
+              <div class="term-box">
+                <div class="term-bar mono">
+                  <span>$ tare audit-ollama</span>
+                  <div class="term-actions">
+                    <button type="button" class="term-btn" data-run-sample="tare">▶ Run</button>
+                    <button type="button" class="term-btn" data-copy-sample="tare">Copy</button>
+                  </div>
+                </div>
+                <pre class="term-pre mono" data-output="tare">Click [▶ Run] to stream Ollama manifest-graph audit…</pre>
+              </div>
+            </div>
+          </article>
+
           <!-- CARD 1: PHONE LINK FOR MAC -->
           <article id="card-phonelink" class="glass tilt-card project-card" data-category="systems">
             <div class="card-head">
@@ -499,6 +557,7 @@
             <button type="button" class="tab-pill" data-lab="sentinel">Sentinel Box</button>
             <button type="button" class="tab-pill" data-lab="edge">INT8 Vision</button>
             <button type="button" class="tab-pill" data-lab="phonelink">Phone Link</button>
+            <button type="button" class="tab-pill" data-lab="tare">Tare Suite</button>
           </div>
         </div>
 

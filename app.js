@@ -387,6 +387,7 @@ document.querySelectorAll("[data-filter-pr]").forEach((btn) => {
 
 // --- 10. Live Terminal Samples ---
 const SAMPLES = {
+  tare: `$ tare audit-ollama\n[HIDDEN/DUP] 6.15 GB qwen3.5:9b (llamacpp copy · 0 shared)\n[ACTIVE]     8.29 GB qwen3.5:9b-mlx (protected)\n[CLI] brew install --cask satyamjha108/tap/tare\nReclaimed in M-series teardown: ~70 GiB · 0 B telemetry`,
   phonelink: JSON.stringify({
     app: "Phone Link for Mac v1.0.0",
     install: "brew install --cask satyamjha108/tap/phone-link-mac",
@@ -442,6 +443,7 @@ const LAB_PRESETS = {
   sentinel: { used: 39, w: "4.8 GB", wp: 30, kv: "1.4 GB", kvp: 9, hd: "9.8 GB", hdp: 61, tp: "175ms Sandbox Boot · 4/4 Pass", rt: "LangGraph + Docker SDK" },
   edge: { used: 7, w: "0.4 GB", wp: 3, kv: "0.6 GB", kvp: 4, hd: "15.0 GB", hdp: 93, tp: "14.2ms INT8 p50 · 70 FPS", rt: "ONNX Runtime INT8 + ADWIN" },
   phonelink: { used: 4, w: "0.2 GB", wp: 2, kv: "0.3 GB", kvp: 2, hd: "15.5 GB", hdp: 96, tp: "22 FPS Mirror · 16kHz PCM", rt: "SwiftUI + Network.framework" },
+  tare: { used: 2, w: "0.05 GB", wp: 1, kv: "0.05 GB", kvp: 1, hd: "15.9 GB", hdp: 98, tp: "0.35s Scan · ~70 GiB Reclaimed", rt: "SwiftUI + TareCore (0 Deps)" },
 };
 document.querySelectorAll("[data-lab]").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -522,6 +524,8 @@ const CLI_ANSWERS = {
 
 const COMMANDS = [
   { label: "Install Phone Link via Homebrew", tag: "COPY BREW", run: () => copyText(BREW_CMD, "Copied Homebrew command!") },
+  { label: "Install Tare Suite via Homebrew", tag: "COPY TARE", run: () => copyText("brew install --cask satyamjha108/tap/tare", "Copied Tare Homebrew command!") },
+  { label: "Open Tare Suite Website", tag: "SITE", run: () => window.open("https://satyamkumar.me/tare-mac/", "_blank", "noopener") },
   { label: "Open Phone Link Case Study Modal", tag: "MODAL", run: () => document.getElementById("case-dialog")?.showModal() },
   { label: "Jump -> Contribution Telemetry", tag: "#telemetry", run: () => document.getElementById("telemetry")?.scrollIntoView() },
   { label: "Jump -> Flagship Systems", tag: "#projects", run: () => document.getElementById("projects")?.scrollIntoView() },
