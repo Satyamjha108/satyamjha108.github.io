@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://satyamkumar.me/sitemap.xml
+Sitemap: https://satyamkumar.me/tare-mac/sitemap.xml
+Sitemap: https://satyamkumar.me/phone-link-mac/sitemap.xml
