@@ -82,7 +82,7 @@ html {
   scroll-behavior: smooth;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "IBM Plex Sans", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -156,20 +156,7 @@ body {
   to { transform: translate(4vw, 3vh) scale(1.12); }
 }
 
-.dot-grid-base {
-  z-index: -2;
-  background-image: radial-gradient(var(--dot-base) 1px, transparent 1px);
-  background-size: 28px 28px;
-  opacity: 0.45;
-}
-.dot-grid-glow {
-  z-index: -1;
-  background-image: radial-gradient(var(--accent) 1.35px, transparent 1.35px);
-  background-size: 28px 28px;
-  opacity: 0.65;
-  -webkit-mask-image: radial-gradient(380px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), #000 0%, transparent 72%);
-  mask-image: radial-gradient(380px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), #000 0%, transparent 72%);
-}
+.dot-grid-base, .dot-grid-glow, .aura-layer { display: none; }
 
 /* Liquid Glass Core Material + Cursor Specular Spotlight */
 .glass {
