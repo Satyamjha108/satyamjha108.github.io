@@ -8,26 +8,31 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;"
     />
-    <title>Satyam Kumar | AI-First Developer, Builder, Photographer</title>
+    <title>Satyam Kumar | Native macOS, Android & Local-First AI</title>
     <meta
       name="description"
-      content="Portfolio of Satyam Kumar: AI-first developer and B.Tech AI & ML student using AI and technology to better himself and others. Creator of Phone Link for Mac and Tare Suite."
+      content="Satyam Kumar is a B.Tech AI & ML student building native macOS and Android products, local-first AI systems, and privacy-focused open-source tools."
     />
+    <meta name="theme-color" content="#11110E" />
+    <meta name="author" content="Satyam Kumar" />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://satyamkumar.me/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://satyamkumar.me/" />
-    <meta property="og:title" content="Satyam Kumar | AI-First Developer, Builder, Photographer" />
+    <meta property="og:site_name" content="Satyam Kumar" />
+    <meta property="og:title" content="Satyam Kumar | Native macOS, Android & Local-First AI" />
     <meta
       property="og:description"
-      content="3D-interactive portfolio with real shipped case studies: Phone Link for Mac, Tare Suite, MacLink Hotspot, CampusOS, Sentinel DevOps Agent, and Edge Vision MLOps."
+      content="Native macOS and Android products, local-first AI systems, and open-source case studies with reproducible technical evidence."
     />
     <meta property="og:image" content="https://satyamkumar.me/assets/hero-phonelink-mac.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@Satyam_jhha" />
-    <meta name="twitter:title" content="Satyam Kumar | Designer, App Developer, Photographer" />
+    <meta name="twitter:creator" content="@Satyam_jhha" />
+    <meta name="twitter:title" content="Satyam Kumar | Native macOS, Android & Local-First AI" />
     <meta
       name="twitter:description"
-      content="Interactive portfolio featuring 3D portals, timeline 2026 to 2022, and real case studies."
+      content="Native macOS and Android products, local-first AI systems, and open-source case studies with technical evidence."
     />
     <meta name="twitter:image" content="https://satyamkumar.me/assets/hero-phonelink-mac.webp" />
     <link rel="icon" type="image/png" href="./assets/favicon-64.png" />
@@ -104,9 +109,13 @@
               Using AI and technology to better myself and the people around me. Curious learner who never quits,
               studying B.Tech AI &amp; ML at Sandip University, Nashik. Into photography, music, games, movies, and hackathons.
             </p>
+            <p class="hero-positioning hero-stagger">
+              Building native macOS and Android products, local-first AI systems, and privacy-focused open-source tools.
+            </p>
 
             <div class="hero-cta-row hero-stagger">
               <button type="button" class="btn btn-primary" data-open-project>Start a project</button>
+              <a href="./work/phone-link-mac.html" class="btn">Start with Phone Link</a>
               <a href="#doors" class="btn">See my work</a>
             </div>
           </div>
@@ -427,7 +436,13 @@
           </div>
 
           <p id="archive-status" class="sr-only" role="status"></p>
-          <div id="archive-list" class="archive-table-wrap skeleton"></div>
+          <div id="archive-list" class="archive-table-wrap skeleton" aria-busy="true" aria-hidden="true" inert>
+            <p class="noscript-note">The project index is ready when JavaScript is enabled. The flagship case studies above remain available without it.</p>
+          </div>
+
+          <noscript>
+            <p class="noscript-note">JavaScript is disabled. Browse the <a href="https://github.com/Satyamjha108?tab=repositories">complete GitHub repository list</a> or use the case studies above.</p>
+          </noscript>
 
           <div id="archive-empty" class="archive-empty" hidden>
             <h3>No matching projects</h3>
@@ -453,8 +468,12 @@
               <span class="section-index">05 / Public Record</span>
               <h2 id="telemetry-title" class="section-title">Activity &amp; <em>open source</em></h2>
             </div>
-            <p id="telemetry-status" class="section-lead mono">Loading snapshot...</p>
+            <p id="telemetry-status" class="section-lead mono">Snapshot available locally; JavaScript adds the latest heatmap.</p>
           </div>
+
+          <noscript>
+            <p class="noscript-note">JavaScript is disabled. The contribution snapshot is available in <a href="./assets/contributions.json">JSON format</a>.</p>
+          </noscript>
 
           <div class="telemetry-split">
             <div class="heatmap-box">

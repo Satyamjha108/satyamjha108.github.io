@@ -449,6 +449,9 @@ function initArchive() {
   }
 
   function renderImmediate() {
+    listEl.removeAttribute("aria-busy");
+    listEl.removeAttribute("aria-hidden");
+    listEl.inert = false;
     const matches = filteredProjects();
     const totalPages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
     if (page > totalPages) page = totalPages;

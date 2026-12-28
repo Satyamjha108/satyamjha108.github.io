@@ -177,6 +177,15 @@ textarea {
   border: 0;
 }
 
+.noscript-note {
+  margin: 1rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
 .skip-link {
   position: fixed;
   top: -100px;
@@ -527,6 +536,16 @@ textarea {
   max-width: 56ch;
   font-size: clamp(1rem, 1.3vw, 1.125rem);
   color: var(--ink-muted);
+}
+
+.hero-positioning {
+  max-width: 56ch;
+  margin: 0.9rem 0 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
 }
 
 .hero-cta-row {
