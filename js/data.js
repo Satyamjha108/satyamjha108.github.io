@@ -213,7 +213,7 @@ export const PROJECTS = [
     stack: "Python / Pydantic / RAG",
     summary:
       "Grounded scholarship and welfare eligibility assistant reaching 1.000 Recall@1 at 0.567 ms average query latency.",
-    href: "https://satyamjha108.github.io/bharat-civic-scheme-rag/",
+    href: "https://satyamkumar.me/bharat-civic-scheme-rag/",
     repo: "https://github.com/Satyamjha108/bharat-civic-scheme-rag",
     external: true,
   },
