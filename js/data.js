@@ -4,9 +4,9 @@
  */
 
 export const ROLES = [
+  "AI-First Developer",
   "UI/UX Designer",
   "App Developer",
-  "Graphic Designer",
   "Photographer",
 ];
 
@@ -54,17 +54,17 @@ export const DOORS = [
     ],
   },
   {
-    id: "graphic-design",
+    id: "ai-first",
     index: "04",
-    label: "Graphic Design",
-    roomTitle: "Visual Identity & Photography",
+    label: "AI-First Dev",
+    roomTitle: "AI for Everyday Betterment",
     summary:
-      "Editorial typography, custom app icons, hardware staging compositions, and quiet architectural framing.",
+      "Using local LLMs, RAG pipelines, and edge vision to build practical tools that help students, developers, and communities.",
     image: "./assets/mockup-mobile-duo.webp",
     imageAlt: "Dual mobile visual composition for Tare Pocket and Tare Droid",
     links: [
       { title: "Edge Vision MLOps", href: "./work/edge-vision-mlops.html" },
-      { title: "Tare Mobile Visuals", href: "./work/tare-suite.html" },
+      { title: "Sentinel DevOps Agent", href: "./work/sentinel-devops-agent.html" },
     ],
   },
 ];
@@ -75,7 +75,7 @@ export const TIMELINE = [
     phase: "Sandip University, Nashik / B.Tech AI & ML",
     title: "Joined B.Tech AI & ML (expected 2030) and started shipping publicly",
     summary:
-      "Started undergraduate studies in AI & ML at Sandip University, Nashik. Built and shipped native macOS/Android tools, RAG systems, full-stack web apps, and 3D games in public. Looking for internships and hackathons.",
+      "Started undergraduate studies in AI & ML at Sandip University, Nashik. Guided by a simple goal: use AI and technology to better myself and the people around me. Open to internships and hackathons.",
     items: [
       { key: "01", text: "Phone Link for Mac v2.0.0: #1 on Google for 'phone link mac github'" },
       { key: "02", text: "Tare Suite v1.1.0 (MIT): ~70 GiB reclaimed on Apple Silicon" },
@@ -86,47 +86,47 @@ export const TIMELINE = [
   },
   {
     year: "2025",
-    phase: "Patna, Bihar / IIT-JEE Preparation",
+    phase: "Patna, Bihar / IIT-JEE & Class 12 (PCM)",
     title: "PW Vidyapeeth, Patna (near ISKCON Temple)",
     summary:
-      "Dedicated the year in Patna to intensive IIT-JEE preparation at Physics Wallah Vidyapeeth. Focused on physics, mathematics, analytical problem solving, and consistent daily discipline.",
+      "Dedicated the year in Patna to IIT-JEE preparation at Physics Wallah Vidyapeeth alongside Class 12 PCM (Physics, Chemistry, Mathematics). Never-quitting persistence shaped how I tackle hard engineering problems.",
     items: [
       { key: "01", text: "Full-time JEE preparation at PW Vidyapeeth, ISKCON Temple branch, Patna" },
-      { key: "02", text: "Built strong quantitative fundamentals in calculus, algebra, and physics" },
-      { key: "03", text: "Kept creative balance through photography, music, games, and cinema" },
+      { key: "02", text: "Class 12 subjects: Physics, Chemistry, and Mathematics (PCM)" },
+      { key: "03", text: "Kept curious balance through photography, music, games, and cinema" },
     ],
   },
   {
     year: "2024",
-    phase: "Madhubani to Patna / Transition",
-    title: "Wrapping up JNV Madhubani and moving to Patna for JEE",
+    phase: "Madhubani to Patna / Class 10 (95%)",
+    title: "Scored 95% in Class 10 and moved to Patna for JEE",
     summary:
-      "Concluded five formative residential years at Jawahar Navodaya Vidyalaya (JNV), Madhubani (2019 to 2024) and transitioned to Patna for competitive engineering entrance preparation.",
+      "Scored 95% in Class 10 CBSE and wrapped up five residential years at Jawahar Navodaya Vidyalaya (JNV), Madhubani (2019 to 2024) before moving to Patna to chase bigger challenges.",
     items: [
-      { key: "01", text: "Completed 2019 to 2024 chapter at JNV Madhubani (CBSE, Bihar)" },
-      { key: "02", text: "Relocated to Patna and enrolled at PW Vidyapeeth" },
+      { key: "01", text: "Class 10 board result: 95% (CBSE, JNV Madhubani)" },
+      { key: "02", text: "Transitioned from Madhubani to Patna (PW Vidyapeeth) for IIT-JEE" },
     ],
   },
   {
     year: "2023",
     phase: "JNV Madhubani / Central Govt. Residential School",
-    title: "Boarding school life, academics, and creative curiosity",
+    title: "Boarding school life, curiosity, and wanting to learn everything",
     summary:
       "Studied at Jawahar Navodaya Vidyalaya (JNV), Madhubani (Ranti, Rampatti, Bihar), a fully residential CBSE school under Navodaya Vidyalaya Samiti (Ministry of Education, est. 1986).",
     items: [
       { key: "01", text: "Residential campus life under Navodaya Vidyalaya Samiti (NVS)" },
-      { key: "02", text: "Developed a sharp eye for visual framing, music, films, and games" },
+      { key: "02", text: "Developed love for photography, music, movies, games, and tech" },
     ],
   },
   {
     year: "2022",
-    phase: "JNV Madhubani / Class 8 (2019 to 2024)",
-    title: "Class 8 foundations in a residential campus",
+    phase: "JNV Madhubani / Class 8 (Enrolled 2019 to 2024)",
+    title: "Class 8 foundations after cracking JNV & Sainik School at age 9",
     summary:
-      "In 2022 I was in 8th standard at JNV Madhubani, having earned admission through JNVST in 2019. Hostel friendships, science curiosity, movies, music, and games shaped how I think and build today.",
+      "In 2022 I was in 8th standard at JNV Madhubani. Back at age 9, I cracked both the JNVST (Jawahar Navodaya Vidyalaya) and Sainik School entrance exams at the same time, setting an early habit of aiming high and never quitting.",
     items: [
-      { key: "01", text: "Class 8 student at Jawahar Navodaya Vidyalaya, Madhubani, Bihar" },
-      { key: "02", text: "Admitted via national JNVST selection test (enrolled 2019 to 2024)" },
+      { key: "01", text: "Cracked both JNVST and Sainik School entrance exams at age 9" },
+      { key: "02", text: "Class 8 student at Jawahar Navodaya Vidyalaya, Madhubani, Bihar" },
     ],
   },
 ];

@@ -139,7 +139,7 @@ def main() -> int:
     for required_phrase in [
         "UI/UX Designer",
         "App Developer",
-        "Graphic Designer",
+        "AI-First Developer",
         "Photographer",
         "Magic happens behind the doors",
         "Let's go back in time",

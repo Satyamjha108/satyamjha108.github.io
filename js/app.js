@@ -627,7 +627,7 @@ function initProjectDialog() {
     "UI/UX Design",
     "Web Development",
     "App Development",
-    "Graphic Design",
+    "AI-First Development",
     "AI / RAG System",
   ]);
   let lastBriefText = "";
