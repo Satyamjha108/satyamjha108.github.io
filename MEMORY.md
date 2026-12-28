@@ -32,7 +32,8 @@ Canonical Domain: `https://satyamkumar.me/` (root `CNAME`, never use `satyamjha1
   - CampusOS (`campus-os`, React 19 + FastAPI + Hybrid BM25 + Dense RRF RAG)
   - Sentinel DevOps Agent (`sentinel-devops-agent`, LangGraph + secret redaction + network-disabled Docker sandboxes)
   - Edge Vision MLOps (`edge-vision-mlops`, ONNX INT8, -75% tensor RAM, ADWIN/PSI drift watchdog)
-- Upstream Open Source PRs: `BerriAI/litellm #58464`, `traceloop/openllmetry #4957`, `#4855`, `#4856`, `jaywcjlove/awesome-mac #6095`, `serhii-londar/open-source-mac-os-apps #3046`.
+- Upstream Open Source PRs (8 open): `BerriAI/litellm #58464`, `traceloop/openllmetry #4957`, `#4855`, `#4856`, `jaywcjlove/awesome-mac #6476`, `#6095`, `serhii-londar/open-source-mac-os-apps #3194`, `#3046`.
+- Consolidated Lab: `Satyamjha108/ai-systems-lab` (holds 11 archived AI/ML micro-experiments).
 - Live telemetry file: `assets/contributions.json` (212 contributions, updated via GitHub).
 
 ## Preserved Files (Do Not Delete)

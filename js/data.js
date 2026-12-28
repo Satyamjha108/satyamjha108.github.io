@@ -81,7 +81,7 @@ export const TIMELINE = [
       { key: "02", text: "Tare Suite v1.1.0 (MIT): ~70 GiB reclaimed on Apple Silicon" },
       { key: "03", text: "MacLink Hotspot v1.3.0: 5 GHz AWDL bridge (awdl0 to owl0)" },
       { key: "04", text: "CampusOS, Sentinel DevOps Agent, Edge Vision MLOps & Bharat Civic RAG" },
-      { key: "05", text: "6 open upstream PRs across BerriAI/litellm and traceloop/openllmetry" },
+      { key: "05", text: "8 open upstream PRs across BerriAI/litellm, traceloop/openllmetry, and awesome-mac lists" },
     ],
   },
   {
@@ -286,6 +286,20 @@ export const OPEN_SOURCE_PRS = [
     status: "Open",
     approved: false,
     href: "https://github.com/traceloop/openllmetry/pull/4856",
+  },
+  {
+    repo: "jaywcjlove/awesome-mac #6476",
+    summary: "Submit Tare Suite to the curated awesome-mac directory.",
+    status: "Open",
+    approved: false,
+    href: "https://github.com/jaywcjlove/awesome-mac/pull/6476",
+  },
+  {
+    repo: "open-source-mac-os-apps #3194",
+    summary: "Submit Tare Suite to Open-Source macOS Apps catalog.",
+    status: "Open",
+    approved: false,
+    href: "https://github.com/serhii-londar/open-source-mac-os-apps/pull/3194",
   },
   {
     repo: "jaywcjlove/awesome-mac #6095",
