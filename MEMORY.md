@@ -14,7 +14,12 @@ Canonical Domain: `https://satyamkumar.me/` (root `CNAME`, never use `satyamjha1
 - Icons: NO Lucide icons, NO sparkle icons, NO animated arrows. Use clean typography, indices (`01`..`04`), and minimal static geometric rules.
 
 ## Grounded Identity & Facts (Never Fabricate)
-- Name: Satyam Kumar, B.Tech AI & ML at Sandip University, Nashik.
+- Name: Satyam Kumar
+- Current (2026 to 2030): B.Tech AI & ML at Sandip University, Nashik, Maharashtra.
+- 2024 to 2025: IIT-JEE preparation at PW Vidyapeeth (near ISKCON Temple), Patna, Bihar.
+- 2019 to 2024: Jawahar Navodaya Vidyalaya (JNV), Madhubani (Ranti, Rampatti, Bihar; est. 1986, CBSE-affiliated central government residential school under Navodaya Vidyalaya Samiti / Ministry of Education; Class 8 in 2022).
+- Seeking: Internships and hackathons.
+- Interests: Photographer, AI/ML student, music, games, movies.
 - Contact: `Satyamjha8424@gmail.com`, GitHub `Satyamjha108`, X `@Satyam_jhha`, LinkedIn `satyamkumarjhha`, Instagram `satyam_jhha_`.
 - Flagship shipped work:
   - Tare Suite (`tare-mac`, v1.1.0, MIT, ~70 GiB reclaimed, SwiftUI macOS + CLI + Tare Pocket iOS + Tare Droid Android)

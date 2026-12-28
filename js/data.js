@@ -72,63 +72,61 @@ export const DOORS = [
 export const TIMELINE = [
   {
     year: "2026",
-    phase: "Present / Flagship Shipping",
-    title: "Native continuity suites and open-source infrastructure",
+    phase: "Sandip University, Nashik / B.Tech AI & ML",
+    title: "Joined B.Tech AI & ML (expected 2030) and started shipping publicly",
     summary:
-      "Shipped local-first macOS, iOS, and Android software with reproducible CI releases, checksums, and Homebrew distribution. Ranked #1 on Google for 'phone link mac github'.",
+      "Started undergraduate studies in AI & ML at Sandip University, Nashik. Built and shipped native macOS/Android tools, RAG systems, full-stack web apps, and 3D games in public. Looking for internships and hackathons.",
     items: [
-      { key: "01", text: "Tare Suite v1.1.0 (MIT): ~70 GiB reclaimed on Apple Silicon" },
-      { key: "02", text: "Phone Link for Mac v2.0.0: LAN + BT continuity with PeerGuard" },
+      { key: "01", text: "Phone Link for Mac v2.0.0: #1 on Google for 'phone link mac github'" },
+      { key: "02", text: "Tare Suite v1.1.0 (MIT): ~70 GiB reclaimed on Apple Silicon" },
       { key: "03", text: "MacLink Hotspot v1.3.0: 5 GHz AWDL bridge (awdl0 to owl0)" },
-      { key: "04", text: "6 open upstream PRs across BerriAI/litellm and traceloop/openllmetry" },
+      { key: "04", text: "CampusOS, Sentinel DevOps Agent, Edge Vision MLOps & Bharat Civic RAG" },
+      { key: "05", text: "6 open upstream PRs across BerriAI/litellm and traceloop/openllmetry" },
     ],
   },
   {
     year: "2025",
-    phase: "AI Systems & Product Engineering",
-    title: "Deterministic RAG, agent sandboxes, and edge computer vision",
+    phase: "Patna, Bihar / IIT-JEE Preparation",
+    title: "PW Vidyapeeth, Patna (near ISKCON Temple)",
     summary:
-      "Focused on measurable, testable AI applications rather than static demos: hybrid retrieval pipelines, isolated LangGraph review runners, and quantized ONNX vision telemetry.",
+      "Dedicated the year in Patna to intensive IIT-JEE preparation at Physics Wallah Vidyapeeth. Focused on physics, mathematics, analytical problem solving, and consistent daily discipline.",
     items: [
-      { key: "01", text: "CampusOS: Hybrid BM25 + Dense RRF syllabus and scholarship engine" },
-      { key: "02", text: "Sentinel DevOps Agent: secret redaction and network-disabled Docker" },
-      { key: "03", text: "Edge Vision MLOps: INT8 ONNX (-75% tensor RAM) and ADWIN/PSI drift watch" },
-      { key: "04", text: "Sandip University ERP: React 19 attendance and CGPA simulation portal" },
+      { key: "01", text: "Full-time JEE preparation at PW Vidyapeeth, ISKCON Temple branch, Patna" },
+      { key: "02", text: "Built strong quantitative fundamentals in calculus, algebra, and physics" },
+      { key: "03", text: "Kept creative balance through photography, music, games, and cinema" },
     ],
   },
   {
     year: "2024",
-    phase: "Web & 3D Interaction Craft",
-    title: "Interactive TypeScript, Three.js, and Android Capacitor builds",
+    phase: "Madhubani to Patna / Transition",
+    title: "Wrapping up JNV Madhubani and moving to Patna for JEE",
     summary:
-      "Expanded from backend Python systems into interactive visual work: custom WebGL environments, responsive mobile web apps, and interface prototyping.",
+      "Concluded five formative residential years at Jawahar Navodaya Vidyalaya (JNV), Madhubani (2019 to 2024) and transitioned to Patna for competitive engineering entrance preparation.",
     items: [
-      { key: "01", text: "Built 3D browser builds including Bharat Sniper and Gully Surfers" },
-      { key: "02", text: "Packaged mobile experiences through Capacitor Android pipelines" },
-      { key: "03", text: "Refined visual rhythm, typographic pairing, and motion restraint" },
+      { key: "01", text: "Completed 2019 to 2024 chapter at JNV Madhubani (CBSE, Bihar)" },
+      { key: "02", text: "Relocated to Patna and enrolled at PW Vidyapeeth" },
     ],
   },
   {
     year: "2023",
-    phase: "Core Foundations",
-    title: "Computer science, visual design, and photography practice",
+    phase: "JNV Madhubani / Central Govt. Residential School",
+    title: "Boarding school life, academics, and creative curiosity",
     summary:
-      "Strengthened fundamentals in algorithms, relational data modeling, Python tooling, and composition through personal photography and layout studies at Sandip University, Nashik.",
+      "Studied at Jawahar Navodaya Vidyalaya (JNV), Madhubani (Ranti, Rampatti, Bihar), a fully residential CBSE school under Navodaya Vidyalaya Samiti (Ministry of Education, est. 1986).",
     items: [
-      { key: "01", text: "B.Tech AI & ML coursework at Sandip University, Nashik" },
-      { key: "02", text: "Practiced natural-light framing and minimal color grading" },
-      { key: "03", text: "Adopted Git-based workflows, Linux CLI tooling, and clean documentation" },
+      { key: "01", text: "Residential campus life under Navodaya Vidyalaya Samiti (NVS)" },
+      { key: "02", text: "Developed a sharp eye for visual framing, music, films, and games" },
     ],
   },
   {
     year: "2022",
-    phase: "Origin",
-    title: "First builds in code and visual storytelling",
+    phase: "JNV Madhubani / Class 8 (2019 to 2024)",
+    title: "Class 8 foundations in a residential campus",
     summary:
-      "Started combining programming curiosity with an eye for calm, structured interfaces. Learned how layout, contrast, and engineering reliability reinforce each other.",
+      "In 2022 I was in 8th standard at JNV Madhubani, having earned admission through JNVST in 2019. Hostel friendships, science curiosity, movies, music, and games shaped how I think and build today.",
     items: [
-      { key: "01", text: "First HTML, CSS, JavaScript, and Python experiments" },
-      { key: "02", text: "Explored minimal editorial layouts and poster typography" },
+      { key: "01", text: "Class 8 student at Jawahar Navodaya Vidyalaya, Madhubani, Bihar" },
+      { key: "02", text: "Admitted via national JNVST selection test (enrolled 2019 to 2024)" },
     ],
   },
 ];
@@ -172,7 +170,7 @@ export const PROJECTS = [
   },
   {
     id: "campus-os",
-    year: "2025",
+    year: "2026",
     title: "CampusOS",
     discipline: "Web Development",
     category: "web",
@@ -184,7 +182,7 @@ export const PROJECTS = [
   },
   {
     id: "sentinel-devops-agent",
-    year: "2025",
+    year: "2026",
     title: "Sentinel DevOps Agent",
     discipline: "Web & AI Systems",
     category: "web",
@@ -196,7 +194,7 @@ export const PROJECTS = [
   },
   {
     id: "edge-vision-mlops",
-    year: "2025",
+    year: "2026",
     title: "Edge Vision MLOps",
     discipline: "Graphic & Vision",
     category: "design",
@@ -208,7 +206,7 @@ export const PROJECTS = [
   },
   {
     id: "bharat-civic-scheme-rag",
-    year: "2025",
+    year: "2026",
     title: "Bharat Civic Scheme RAG",
     discipline: "Web Development",
     category: "web",
@@ -221,7 +219,7 @@ export const PROJECTS = [
   },
   {
     id: "sandip-university-erp",
-    year: "2025",
+    year: "2026",
     title: "Sandip University ERP",
     discipline: "UI/UX Design",
     category: "ui",
@@ -234,7 +232,7 @@ export const PROJECTS = [
   },
   {
     id: "bharat-sniper",
-    year: "2024",
+    year: "2026",
     title: "Bharat Sniper (3D Web)",
     discipline: "Graphic & 3D",
     category: "design",
@@ -247,7 +245,7 @@ export const PROJECTS = [
   },
   {
     id: "gully-surfers",
-    year: "2024",
+    year: "2026",
     title: "Gully Surfers (3D Web)",
     discipline: "Graphic & 3D",
     category: "design",
