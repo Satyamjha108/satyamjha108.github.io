@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="MacLink Hotspot 5-Mode Architecture">
+  <rect width="1200" height="420" fill="#11110e" />
+  <rect x="24" y="24" width="1152" height="372" fill="#181713" stroke="#2f2d25" stroke-width="1.5" />
+  <line x1="24" y1="84" x2="1176" y2="84" stroke="#2f2d25" stroke-width="1" />
+
+  <!-- Top bar -->
+  <rect x="48" y="48" width="10" height="10" fill="#c29547" />
+  <text x="70" y="58" fill="#eae6dc" font-family="Georgia, serif" font-size="20">MacLink Hotspot</text>
+  <text x="1152" y="57" fill="#a39e91" font-family="ui-monospace, Menlo, monospace" font-size="11" text-anchor="end" letter-spacing="1.5">V1.3.0 / APPLE SILICON MACOS &lt;-&gt; ROOTED ANDROID</text>
+
+  <!-- Node 1: Android -->
+  <rect x="64" y="136" width="276" height="184" fill="#201f1a" stroke="#c29547" stroke-width="1.5" />
+  <text x="88" y="168" fill="#c29547" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.5">01 / ANDROID (BREEZE)</text>
+  <text x="88" y="206" fill="#eae6dc" font-family="Georgia, serif" font-size="26">Redmi 13 5G</text>
+  <text x="88" y="236" fill="#a39e91" font-family="ui-monospace, Menlo, monospace" font-size="12">KernelSU + owl0 + tmpfs</text>
+  <text x="88" y="260" fill="#a39e91" font-family="ui-monospace, Menlo, monospace" font-size="12">qca_cld3_adrastea.ko (RAM)</text>
+  <line x1="88" y1="280" x2="316" y2="280" stroke="#2f2d25" stroke-width="1" />
+  <text x="88" y="302" fill="#7f8f7d" font-family="ui-monospace, Menlo, monospace" font-size="11">AwdlLocalRelay : 127.0.0.1:8888</text>
+
+  <!-- Link 1 -->
+  <line x1="340" y1="228" x2="462" y2="228" stroke="#c29547" stroke-width="2" stroke-dasharray="6 5" />
+  <polygon points="454,222 464,228 454,234" fill="#c29547" />
+  <text x="401" y="210" fill="#c29547" font-family="ui-monospace, Menlo, monospace" font-size="11" text-anchor="middle">5 GHz CH 149</text>
+  <text x="401" y="250" fill="#787366" font-family="ui-monospace, Menlo, monospace" font-size="10" text-anchor="middle">NO ROUTER</text>
+
+  <!-- Node 2: Link Layer -->
+  <rect x="464" y="136" width="272" height="184" fill="#201f1a" stroke="#7f8f7d" stroke-width="1.5" />
+  <text x="488" y="168" fill="#7f8f7d" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.5">02 / 5 SWITCHABLE MODES</text>
+  <text x="488" y="202" fill="#eae6dc" font-family="ui-monospace, Menlo, monospace" font-size="12">01 Direct AWDL Hotspot</text>
+  <text x="488" y="224" fill="#eae6dc" font-family="ui-monospace, Menlo, monospace" font-size="12">02 Same-Wi-Fi C Proxy</text>
+  <text x="488" y="246" fill="#eae6dc" font-family="ui-monospace, Menlo, monospace" font-size="12">03 USB Share to Mac</text>
+  <text x="488" y="268" fill="#eae6dc" font-family="ui-monospace, Menlo, monospace" font-size="12">04 USB Receive from Mac</text>
+  <text x="488" y="290" fill="#7f8f7d" font-family="ui-monospace, Menlo, monospace" font-size="12">05 Normal Wi-Fi Restore</text>
+
+  <!-- Link 2 -->
+  <line x1="736" y1="228" x2="858" y2="228" stroke="#c29547" stroke-width="2" stroke-dasharray="6 5" />
+  <polygon points="850,222 860,228 850,234" fill="#c29547" />
+  <text x="797" y="210" fill="#c29547" font-family="ui-monospace, Menlo, monospace" font-size="11" text-anchor="middle">fe80::%awdl0</text>
+  <text x="797" y="250" fill="#787366" font-family="ui-monospace, Menlo, monospace" font-size="10" text-anchor="middle">EUI-64 AUTO</text>
+
+  <!-- Node 3: macOS -->
+  <rect x="860" y="136" width="276" height="184" fill="#201f1a" stroke="#c29547" stroke-width="1.5" />
+  <text x="884" y="168" fill="#c29547" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.5">03 / APPLE SILICON MACOS</text>
+  <text x="884" y="206" fill="#eae6dc" font-family="Georgia, serif" font-size="26">MacBook Air</text>
+  <text x="884" y="236" fill="#a39e91" font-family="ui-monospace, Menlo, monospace" font-size="12">awdl0 + en0 + MacLink Menu</text>
+  <text x="884" y="260" fill="#a39e91" font-family="ui-monospace, Menlo, monospace" font-size="12">mac_wifi_bridge [::]:8888</text>
+  <line x1="884" y1="280" x2="1112" y2="280" stroke="#2f2d25" stroke-width="1" />
+  <text x="884" y="302" fill="#7f8f7d" font-family="ui-monospace, Menlo, monospace" font-size="11">40.0 Mbps / 0.0% idle CPU</text>
+
+  <!-- Footer stats bar -->
+  <line x1="24" y1="350" x2="1176" y2="350" stroke="#2f2d25" stroke-width="1" />
+  <text x="48" y="378" fill="#a39e91" font-family="ui-monospace, Menlo, monospace" font-size="11">0 BYTES WRITTEN TO /VENDOR OR /VENDOR_DLKM</text>
+  <text x="1152" y="378" fill="#c29547" font-family="ui-monospace, Menlo, monospace" font-size="11" text-anchor="end">SATYAMKUMAR.ME/MACLINK-HOTSPOT</text>
+</svg>
