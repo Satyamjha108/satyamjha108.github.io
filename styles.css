@@ -1980,3 +1980,99 @@ dialog.project-dialog::backdrop {
     margin-left: 0;
   }
 }
+
+/* Interactive Case-Study Plate Tilt (zero shadow, sharp 0px geometry) */
+.plate-media {
+  transition: transform 180ms ease-out, border-color 180ms ease-out;
+  will-change: transform;
+}
+
+.plate-media.is-tilting {
+  border-color: var(--accent, #c86d3b);
+}
+
+/* Monthly Contribution Velocity Chart (fed by real assets/contributions.json) */
+.velocity-block {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.velocity-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.velocity-label {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.velocity-readout {
+  font-size: 0.75rem;
+  color: var(--accent, #c86d3b);
+}
+
+.velocity-chart {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.4rem;
+  align-items: end;
+}
+
+.vel-col {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.vel-col:focus-visible {
+  outline: 1px solid var(--accent, #c86d3b);
+  outline-offset: 2px;
+}
+
+.vel-track {
+  height: 76px;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.vel-bar {
+  display: block;
+  width: 100%;
+  background: var(--rule-strong);
+  transition: background-color 140ms ease-out, opacity 140ms ease-out;
+}
+
+.vel-bar.is-active {
+  background: var(--sage, #7f8f7d);
+}
+
+.vel-col.is-peak .vel-bar,
+.vel-col:hover .vel-bar.is-active,
+.vel-col:focus-visible .vel-bar.is-active {
+  background: var(--accent, #c86d3b);
+}
+
+.vel-month {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink-muted);
+}

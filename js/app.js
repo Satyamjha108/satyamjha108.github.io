@@ -587,6 +587,8 @@ async function initTelemetry() {
       grid.appendChild(cell);
     });
 
+    renderMonthlyVelocity(Array.isArray(data.monthly) ? data.monthly : []);
+
     if (statusEl) {
       statusEl.textContent = `Updated ${String(data.updated_at || "").slice(0, 10)}`;
     }
@@ -725,6 +727,68 @@ function initProjectDialog() {
   }
 }
 
+function renderMonthlyVelocity(monthly) {
+  const chart = document.getElementById("monthly-velocity");
+  const readout = document.getElementById("velocity-readout");
+  if (!chart || monthly.length === 0) return;
+
+  const maxCount = Math.max(1, ...monthly.map((m) => Number(m.count || 0)));
+  chart.replaceChildren();
+
+  let peak = monthly[0];
+  monthly.forEach((m) => {
+    if (Number(m.count || 0) > Number(peak.count || 0)) peak = m;
+  });
+  if (readout && peak) {
+    readout.textContent = `Peak: ${peak.label} (${Number(peak.count || 0)})`;
+  }
+
+  monthly.forEach((m) => {
+    const count = Number(m.count || 0);
+    const pct = count === 0 ? 4 : Math.max(10, Math.round((count / maxCount) * 100));
+    const col = el("button", count === Number(peak.count || 0) && count > 0 ? "vel-col is-peak" : "vel-col");
+    col.type = "button";
+    col.setAttribute("aria-label", `${m.label}: ${count} contributions`);
+
+    const track = el("span", "vel-track");
+    const bar = el("span", count > 0 ? "vel-bar is-active" : "vel-bar");
+    bar.style.height = `${pct}%`;
+    track.appendChild(bar);
+    col.appendChild(track);
+    col.appendChild(el("span", "vel-month", String(m.label || m.month || "")));
+
+    const show = () => {
+      if (readout) readout.textContent = `${m.month || m.label}: ${count} contributions`;
+    };
+    col.addEventListener("mouseenter", show);
+    col.addEventListener("focus", show);
+    chart.appendChild(col);
+  });
+}
+
+function initPlateTilt() {
+  if (reducedMotion || window.matchMedia("(pointer: coarse)").matches) return;
+  const plates = document.querySelectorAll(".plate-media");
+  plates.forEach((plate) => {
+    plate.addEventListener("pointermove", (ev) => {
+      const rect = plate.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = (ev.clientX - rect.left) / rect.width - 0.5;
+      const ny = (ev.clientY - rect.top) / rect.height - 0.5;
+      const rx = (-ny * 4).toFixed(2);
+      const ry = (nx * 4).toFixed(2);
+      plate.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      plate.classList.add("is-tilting");
+    });
+    const reset = () => {
+      plate.style.transform = "";
+      plate.classList.remove("is-tilting");
+    };
+    plate.addEventListener("pointerleave", reset);
+    plate.addEventListener("pointercancel", reset);
+  });
+}
+
 function initGsapReveals() {
   if (!gsap || reducedMotion) return;
 
@@ -768,6 +832,7 @@ function boot() {
   initTelemetry();
   initOpenSource();
   initProjectDialog();
+  initPlateTilt();
   initGsapReveals();
 
   const heroCanvas = document.getElementById("hero-canvas");
