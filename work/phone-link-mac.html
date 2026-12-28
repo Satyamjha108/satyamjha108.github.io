@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+    />
+    <title>Phone Link for Mac Case Study | Satyam Kumar</title>
+    <meta
+      name="description"
+      content="Case study for Phone Link for Mac v2.0.0: local Wi-Fi and Bluetooth Android-to-macOS continuity suite with real screenshots and PeerGuard security architecture."
+    />
+    <link rel="canonical" href="https://satyamkumar.me/work/phone-link-mac.html" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="../index.html" class="wordmark">
+          <span class="wordmark-mark" aria-hidden="true"></span>
+          <span>Satyam Kumar</span>
+        </a>
+        <div class="header-actions">
+          <button type="button" id="theme-toggle" class="theme-btn">Paper</button>
+          <a href="../index.html#work" class="btn btn-sm">All Work</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="case-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <a href="../index.html#work">Case Studies</a>
+          <span>/</span>
+          <span>Phone Link for Mac</span>
+        </nav>
+
+        <h1 class="case-title">Phone Link <em>for Mac</em></h1>
+        <p class="case-lead">
+          Native Android-to-macOS continuity operating strictly over local Wi-Fi (TCP 48721 to 48724) and Bluetooth fallback.
+          Engineered without cloud relays, analytics SDKs, or subscription locks.
+        </p>
+
+        <dl class="case-meta-strip">
+          <div class="case-meta-cell">
+            <dt>Version / License</dt>
+            <dd>v2.0.0 / MIT</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Search Rank</dt>
+            <dd>#1 "phone link mac github"</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Platforms</dt>
+            <dd>macOS SwiftUI + Android Kotlin</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Transport</dt>
+            <dd>LAN TCP + Bluetooth Fallback</dd>
+          </div>
+        </dl>
+
+        <figure class="case-figure">
+          <picture>
+            <source srcset="../assets/screenshot-macos.webp" type="image/webp" />
+            <img
+              src="../assets/screenshot-macos.jpg"
+              alt="Actual macOS screenshot of Phone Link for Mac overview dashboard"
+              width="1024"
+              height="665"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>Plate 01: Real macOS dashboard screenshot showing synced notifications, SMS threads, auto-OTP copier, and focus timer.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-gallery-2">
+        <figure class="case-figure case-gallery-portrait">
+          <picture>
+            <source srcset="../assets/screenshot-android.webp" type="image/webp" />
+            <img
+              src="../assets/screenshot-android.png"
+              alt="Actual Android companion screenshot of Phone Link for Mac"
+              width="449"
+              height="1024"
+              loading="lazy"
+            />
+          </picture>
+          <figcaption>Plate 02: Android companion connected directly to MacBook Air over local LAN.</figcaption>
+        </figure>
+        <figure class="case-figure case-gallery-portrait">
+          <img
+            src="../assets/demo.gif"
+            alt="Recorded live demo GIF of Phone Link for Mac Android companion"
+            width="449"
+            height="1024"
+            loading="lazy"
+          />
+          <figcaption>Plate 03: Live companion recording demonstrating instant pairing and mirroring controls.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-content">
+        <div>
+          <h2>Problem &amp; Approach</h2>
+          <p>
+            Android users working on macOS had no open-source continuity tool that combined notifications,
+            SMS threads, call audio, file browsing, and interactive screen mirroring without routing personal data through third-party cloud relays.
+          </p>
+          <p>
+            Phone Link for Mac uses native SwiftUI, Network.framework, and AVAudioEngine on macOS paired with Kotlin, MediaProjection, and AccessibilityService on Android.
+            Distribution ships with reproducible GitHub Actions releases, SHA256SUMS.txt verification, and Homebrew Cask installation.
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://satyamkumar.me/phone-link-mac/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Project Site</a>
+            <a href="https://github.com/Satyamjha108/phone-link-mac" target="_blank" rel="noopener noreferrer" class="btn">GitHub Source</a>
+            <a href="https://github.com/Satyamjha108/phone-link-mac/releases/latest" target="_blank" rel="noopener noreferrer" class="btn">DMG &amp; APK</a>
+          </div>
+        </div>
+
+        <div>
+          <h2>Security &amp; Ports</h2>
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Implementation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Primary Control</td>
+                <td>TCP 48721 with PIN pairing</td>
+              </tr>
+              <tr>
+                <td>Secondary Streams</td>
+                <td>TCP 48722 to 48724 gated by PeerGuard</td>
+              </tr>
+              <tr>
+                <td>Cloud Exposure</td>
+                <td>0 external servers or relay traffic</td>
+              </tr>
+              <tr>
+                <td>Install Path</td>
+                <td>brew install --cask satyamjha108/tap/phone-link-mac</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <a href="./tare-suite.html" class="btn btn-sm">Next: Tare Suite</a>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms of Service</a></li>
+          <li><a href="mailto:Satyamjha8424@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="../vendor/gsap.min.js" defer></script>
+    <script type="module" src="../js/app.js"></script>
+  </body>
+</html>

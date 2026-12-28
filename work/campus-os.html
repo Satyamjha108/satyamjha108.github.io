@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+    />
+    <title>CampusOS Case Study | Satyam Kumar</title>
+    <meta
+      name="description"
+      content="Case study for CampusOS: React 19 student portal paired with FastAPI Hybrid BM25 and Dense RRF RAG retrieval."
+    />
+    <link rel="canonical" href="https://satyamkumar.me/work/campus-os.html" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="../index.html" class="wordmark">
+          <span class="wordmark-mark" aria-hidden="true"></span>
+          <span>Satyam Kumar</span>
+        </a>
+        <div class="header-actions">
+          <button type="button" id="theme-toggle" class="theme-btn">Paper</button>
+          <a href="../index.html#work" class="btn btn-sm">All Work</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="case-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <a href="../index.html#work">Case Studies</a>
+          <span>/</span>
+          <span>CampusOS</span>
+        </nav>
+
+        <h1 class="case-title">Campus<em>OS</em></h1>
+        <p class="case-lead">
+          Student workflow platform combining 75% attendance planning, CGPA prediction, print-queue coordination,
+          and Hybrid BM25 + Dense Reciprocal Rank Fusion RAG for grounded syllabus and scholarship search.
+        </p>
+
+        <dl class="case-meta-strip">
+          <div class="case-meta-cell">
+            <dt>Frontend</dt>
+            <dd>React 19 + TypeScript</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Backend</dt>
+            <dd>FastAPI + Docker</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Retrieval</dt>
+            <dd>BM25 + Dense RRF</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Local Inference</dt>
+            <dd>Ollama Ready</dd>
+          </div>
+        </dl>
+
+        <figure class="case-figure" style="padding: 2rem;">
+          <svg viewBox="0 0 880 180" width="880" height="180" role="img" aria-label="CampusOS Hybrid RAG pipeline architecture" style="width:100%;height:auto;">
+            <line x1="190" y1="90" x2="250" y2="90" stroke="#4a463b" stroke-width="1.5" />
+            <line x1="410" y1="90" x2="470" y2="90" stroke="#4a463b" stroke-width="1.5" />
+            <line x1="630" y1="90" x2="690" y2="90" stroke="#c86d3b" stroke-width="1.5" />
+            <rect x="20" y="45" width="170" height="90" fill="#181713" stroke="#4a463b" stroke-width="1.5" />
+            <text x="105" y="84" text-anchor="middle" fill="#eae6dc" font-family="IBM Plex Mono" font-size="14">React 19 PWA</text>
+            <text x="105" y="106" text-anchor="middle" fill="#a39e91" font-family="IBM Plex Mono" font-size="11">Query + PDF Upload</text>
+            <rect x="250" y="45" width="160" height="90" fill="#181713" stroke="#4a463b" stroke-width="1.5" />
+            <text x="330" y="84" text-anchor="middle" fill="#eae6dc" font-family="IBM Plex Mono" font-size="14">BM25 + Dense</text>
+            <text x="330" y="106" text-anchor="middle" fill="#a39e91" font-family="IBM Plex Mono" font-size="11">Hybrid Indexing</text>
+            <rect x="470" y="45" width="160" height="90" fill="#201f1a" stroke="#c86d3b" stroke-width="1.5" />
+            <text x="550" y="84" text-anchor="middle" fill="#eae6dc" font-family="IBM Plex Mono" font-size="14">RRF Fusion</text>
+            <text x="550" y="106" text-anchor="middle" fill="#c86d3b" font-family="IBM Plex Mono" font-size="11">Deterministic Rank</text>
+            <rect x="690" y="45" width="170" height="90" fill="#181713" stroke="#7f8f7d" stroke-width="1.5" />
+            <text x="775" y="84" text-anchor="middle" fill="#eae6dc" font-family="IBM Plex Mono" font-size="14">Cited Answer</text>
+            <text x="775" y="106" text-anchor="middle" fill="#a39e91" font-family="IBM Plex Mono" font-size="11">Page + Score Trace</text>
+          </svg>
+          <figcaption>Plate 01: Deterministic retrieval flow returning source file, page number, and fusion score.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-content">
+        <div>
+          <h2>Grounded Campus Workflows</h2>
+          <p>
+            CampusOS removes guesswork from student routines by pairing day-to-day academic calculators with document-grounded retrieval.
+            Queries over university circulars, syllabi, and scholarship notices fuse lexical BM25 scores with dense embeddings through Reciprocal Rank Fusion.
+          </p>
+          <p>
+            Related benchmarks across companion RAG repositories (<code>local-rag-study-assistant</code> and <code>bharat-civic-scheme-rag</code>) verify 1.000 Recall@K at 0.567 ms to 2.84 ms average retrieval latency.
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://satyamkumar.me/campus-os/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo</a>
+            <a href="https://github.com/Satyamjha108/campus-os" target="_blank" rel="noopener noreferrer" class="btn">GitHub Source</a>
+          </div>
+        </div>
+
+        <div>
+          <h2>Architecture Notes</h2>
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Attendance Engine</td>
+                <td>75% threshold safe-skip and recovery forecasting</td>
+              </tr>
+              <tr>
+                <td>CGPA Predictor</td>
+                <td>Credit-weighted SGPA what-if simulations</td>
+              </tr>
+              <tr>
+                <td>Optional Scale Profile</td>
+                <td>docker-compose.prod.yml adds Postgres, Redis, OTel</td>
+              </tr>
+              <tr>
+                <td>Citation Policy</td>
+                <td>Exact filename and page number returned per claim</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <a href="./sentinel-devops-agent.html" class="btn btn-sm">Next: Sentinel Agent</a>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms of Service</a></li>
+          <li><a href="mailto:Satyamjha8424@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="../vendor/gsap.min.js" defer></script>
+    <script type="module" src="../js/app.js"></script>
+  </body>
+</html>

@@ -3,43 +3,83 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+    />
     <title>Terms of Service | Satyam Kumar</title>
     <meta name="description" content="Terms of Service for satyamkumar.me." />
     <link rel="canonical" href="https://satyamkumar.me/terms.html" />
-    <link rel="icon" type="image/png" href="./assets/AppIcon-1024.png" />
+    <link rel="icon" type="image/png" href="./assets/favicon-64.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="container" style="padding: 5rem 1.25rem 3rem; max-width: 48rem;">
-      <a href="./index.html" class="mono" style="color: var(--accent-text); text-decoration: none;">&larr; Back to satyamkumar.me</a>
-      <h1 style="margin-top: 1.5rem;">Terms of Service</h1>
-      <p class="muted mono">Last updated: December 27, 2026</p>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="wordmark">
+          <span class="wordmark-mark" aria-hidden="true"></span>
+          <span>Satyam Kumar</span>
+        </a>
+        <div class="header-actions">
+          <button type="button" id="theme-toggle" class="theme-btn">Paper</button>
+          <a href="./index.html" class="btn btn-sm">Back Home</a>
+        </div>
+      </div>
+    </header>
 
-      <section style="margin-top: 2rem;">
-        <h2>1. Informational Use</h2>
-        <p>Content on <code>satyamkumar.me</code> is provided for informational and portfolio purposes only. Project links, benchmarks, and documentation reflect the state of each repository at the time they were published.</p>
-      </section>
+    <main class="container legal-main">
+      <span class="section-index">Legal / Effective December 28, 2026</span>
+      <h1>Terms of Service</h1>
+      <p class="mono muted">Domain: https://satyamkumar.me/</p>
 
-      <section style="margin-top: 1.5rem;">
-        <h2>2. Open-Source Licenses</h2>
-        <p>Source code linked from this site is governed by the license inside each respective GitHub repository (typically MIT). Please review the repository's <code>LICENSE</code> file before redistributing or modifying code.</p>
-      </section>
+      <h2>1. Informational Use</h2>
+      <p>
+        Content on <code>satyamkumar.me</code> is published for portfolio and informational purposes only.
+        Benchmarks, versions, and project notes reflect the documented state of each repository when written.
+      </p>
 
-      <section style="margin-top: 1.5rem;">
-        <h2>3. No Warranty</h2>
-        <p>This site and all linked software are provided "as is", without warranty of any kind, express or implied. You are responsible for reviewing software and verifying release checksums before installing on production systems.</p>
-      </section>
+      <h2>2. Open-Source Licensing</h2>
+      <p>
+        Linked source repositories are governed by their individual licenses (typically MIT).
+        Review the <code>LICENSE</code> file inside each repository before redistributing or modifying code.
+      </p>
 
-      <section style="margin-top: 1.5rem;">
-        <h2>4. External Links</h2>
-        <p>This portfolio links to third-party platforms (such as GitHub, X, LinkedIn, and Instagram). Satyam Kumar is not responsible for the availability or content of external websites.</p>
-      </section>
+      <h2>3. No Warranty</h2>
+      <p>
+        This site and all linked software are provided "as is", without express or implied warranty.
+        Always verify release checksums (<code>SHA256SUMS.txt</code>) and inspect code before deploying software in critical environments.
+      </p>
 
-      <section style="margin-top: 1.5rem;">
-        <h2>5. Contact</h2>
-        <p>Questions regarding these terms may be sent to <a href="mailto:Satyamjha8424@gmail.com">Satyamjha8424@gmail.com</a>.</p>
-      </section>
+      <h2>4. External Services</h2>
+      <p>
+        Outbound links point to external platforms such as GitHub, X, LinkedIn, and Instagram.
+        Satyam Kumar does not control the uptime, policies, or content of third-party sites.
+      </p>
+
+      <h2>5. Contact</h2>
+      <p>Questions regarding these terms may be sent to <a href="mailto:Satyamjha8424@gmail.com">Satyamjha8424@gmail.com</a>.</p>
     </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <span class="footer-note">Satyam Kumar / satyamkumar.me</span>
+        <ul class="footer-links">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./privacy.html">Privacy Policy</a></li>
+          <li><a href="./terms.html">Terms of Service</a></li>
+          <li><a href="mailto:Satyamjha8424@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="./vendor/gsap.min.js" defer></script>
+    <script type="module" src="./js/app.js"></script>
   </body>
 </html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+    />
+    <title>Tare Suite Case Study | Satyam Kumar</title>
+    <meta
+      name="description"
+      content="Case study for Tare Suite v1.1.0: offline, Trash-first storage cleaner across macOS, iPhone, and Android with ~70 GiB reclaimed."
+    />
+    <link rel="canonical" href="https://satyamkumar.me/work/tare-suite.html" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="../index.html" class="wordmark">
+          <span class="wordmark-mark" aria-hidden="true"></span>
+          <span>Satyam Kumar</span>
+        </a>
+        <div class="header-actions">
+          <button type="button" id="theme-toggle" class="theme-btn">Paper</button>
+          <a href="../index.html#work" class="btn btn-sm">All Work</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="case-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <a href="../index.html#work">Case Studies</a>
+          <span>/</span>
+          <span>Tare Suite</span>
+        </nav>
+
+        <h1 class="case-title">Tare <em>Suite</em></h1>
+        <p class="case-lead">
+          Zero-dependency, offline, Trash-first storage cleaner spanning macOS (SwiftUI + CLI), iPhone (Tare Pocket),
+          and Android (Tare Droid). Designed to expose real developer and local-AI disk bloat.
+        </p>
+
+        <dl class="case-meta-strip">
+          <div class="case-meta-cell">
+            <dt>Version / License</dt>
+            <dd>v1.1.0 / MIT</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Real Teardown</dt>
+            <dd>~70 GiB reclaimed</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Network Access</dt>
+            <dd>0 bytes (CI enforced)</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>External Deps</dt>
+            <dd>0</dd>
+          </div>
+        </dl>
+
+        <figure class="case-figure">
+          <picture>
+            <source srcset="../assets/mockup-macos-dashboard.webp" type="image/webp" />
+            <img
+              src="../assets/mockup-macos-dashboard.jpg"
+              alt="Tare Suite macOS dashboard featuring radial Space Lens"
+              width="1344"
+              height="756"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>Plate 01: Tare macOS interface highlighting disk usage ring, Space Lens sunburst, and category breakdown.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-gallery-2">
+        <figure class="case-figure">
+          <picture>
+            <source srcset="../assets/hero-tare-suite.webp" type="image/webp" />
+            <img
+              src="../assets/hero-tare-suite.jpg"
+              alt="Tare Suite across macOS, iPhone, and Android"
+              width="1344"
+              height="756"
+              loading="lazy"
+            />
+          </picture>
+          <figcaption>Plate 02: Full suite pairing macOS desktop, Tare Pocket (iOS), and Tare Droid (Android).</figcaption>
+        </figure>
+        <figure class="case-figure">
+          <picture>
+            <source srcset="../assets/mockup-mobile-duo.webp" type="image/webp" />
+            <img
+              src="../assets/mockup-mobile-duo.jpg"
+              alt="Tare Pocket iOS and Tare Droid Android side by side"
+              width="1344"
+              height="756"
+              loading="lazy"
+            />
+          </picture>
+          <figcaption>Plate 03: Honest sandboxed mobile utilities using official PhotoKit, MediaStore, and reversible Trash APIs.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-content">
+        <div>
+          <h2>Why Generic Cleaners Miss Modern Bloat</h2>
+          <p>
+            Most macOS storage utilities stop at browser caches and charge annual subscriptions.
+            Tare inspects the real culprits on developer machines: LM Studio dot-dir runtimes, duplicate Ollama GGUF manifests invisible to <code>ollama list</code>, orphaned Android emulators, and stopped Colima VM images.
+          </p>
+          <p>
+            Every destructive operation moves files to Trash first, respects an immutable SafetyGuard blocklist (<code>.ssh</code>, <code>.gnupg</code>, <code>.aws</code>, Keychains, symlinks), and honors user Keep List parent protection.
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://satyamkumar.me/tare-mac/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Project Site</a>
+            <a href="https://github.com/Satyamjha108/tare-mac" target="_blank" rel="noopener noreferrer" class="btn">GitHub Source</a>
+            <a href="https://github.com/Satyamjha108/tare-mac/releases/latest" target="_blank" rel="noopener noreferrer" class="btn">DMG, IPA &amp; APK</a>
+          </div>
+        </div>
+
+        <div>
+          <h2>Measured Teardown (~70 GiB)</h2>
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Culprit Found</th>
+                <th>Reclaimed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>LM Studio .internal + extensions</td>
+                <td>~23 GiB</td>
+              </tr>
+              <tr>
+                <td>Dev &amp; app caches (Homebrew, Gradle, Cargo, pip)</td>
+                <td>~15.2 GiB</td>
+              </tr>
+              <tr>
+                <td>Orphaned Avo Android emulator VM</td>
+                <td>9.5 GiB</td>
+              </tr>
+              <tr>
+                <td>Project build trees (target, .venv, node_modules)</td>
+                <td>7.5 GiB</td>
+              </tr>
+              <tr>
+                <td>Hidden Ollama GGUF duplicate</td>
+                <td>6.15 GiB</td>
+              </tr>
+              <tr>
+                <td>Stopped Colima Docker VM disk</td>
+                <td>5.3 GiB</td>
+              </tr>
+              <tr>
+                <td>Leftover MuMu Global data</td>
+                <td>1.8 GiB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <a href="./maclink-hotspot.html" class="btn btn-sm">Next: MacLink Hotspot</a>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms of Service</a></li>
+          <li><a href="mailto:Satyamjha8424@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="../vendor/gsap.min.js" defer></script>
+    <script type="module" src="../js/app.js"></script>
+  </body>
+</html>

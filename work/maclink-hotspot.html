@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+    />
+    <title>MacLink Hotspot Case Study | Satyam Kumar</title>
+    <meta
+      name="description"
+      content="Case study for MacLink Hotspot v1.3.0: 5 GHz AWDL peer-to-peer internet bridge between Apple Silicon macOS and rooted Android."
+    />
+    <link rel="canonical" href="https://satyamkumar.me/work/maclink-hotspot.html" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="../index.html" class="wordmark">
+          <span class="wordmark-mark" aria-hidden="true"></span>
+          <span>Satyam Kumar</span>
+        </a>
+        <div class="header-actions">
+          <button type="button" id="theme-toggle" class="theme-btn">Paper</button>
+          <a href="../index.html#work" class="btn btn-sm">All Work</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="case-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <a href="../index.html#work">Case Studies</a>
+          <span>/</span>
+          <span>MacLink Hotspot</span>
+        </nav>
+
+        <h1 class="case-title">MacLink <em>Hotspot</em></h1>
+        <p class="case-lead">
+          All-in-one wireless and USB internet bridge between Apple Silicon macOS (awdl0 / en0) and rooted Android (qcacld-3.0 / KernelSU),
+          featuring a dual-stack C LAN proxy and RAM-only kernel module loading.
+        </p>
+
+        <dl class="case-meta-strip">
+          <div class="case-meta-cell">
+            <dt>Version</dt>
+            <dd>v1.3.0 Open Source</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Link Layer</dt>
+            <dd>5 GHz AWDL (awdl0 to owl0)</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>System Partitions</dt>
+            <dd>Untouched (RAM-only)</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Hardware Target</dt>
+            <dd>Redmi 13 5G (breeze)</dd>
+          </div>
+        </dl>
+
+        <figure class="case-figure">
+          <picture>
+            <source srcset="../assets/hero-phonelink-mac.webp" type="image/webp" />
+            <img
+              src="../assets/hero-phonelink-mac.jpg"
+              alt="Mac and Android direct wireless bridge reference hardware"
+              width="1344"
+              height="756"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>Plate 01: Peer-to-peer macOS and Android topology across 5 GHz AWDL, same-LAN C proxy, and bidirectional USB modes.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-content">
+        <div>
+          <h2>Safety &amp; Reversibility</h2>
+          <p>
+            The patched <code>qca_cld3_adrastea.ko</code> kernel module runs strictly in RAM over a <code>tmpfs</code> overlay.
+            Neither <code>/vendor</code> nor <code>/vendor_dlkm</code> is ever modified.
+            Rebooting or selecting Normal Wi-Fi restores the original stock driver immediately.
+          </p>
+          <p>
+            On macOS, the optional passwordless toggle writes a tightly scoped <code>/etc/sudoers.d/maclink-wg</code> rule validated via <code>visudo -cf</code>,
+            and auto-discovers rotated <code>awdl0</code> IPv6 addresses via EUI-64.
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://satyamkumar.me/awdl-breeze-bridge/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Project Site</a>
+            <a href="https://github.com/Satyamjha108/awdl-breeze-bridge" target="_blank" rel="noopener noreferrer" class="btn">GitHub Source</a>
+          </div>
+        </div>
+
+        <div>
+          <h2>Five Operating Modes</h2>
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Direct AWDL Hotspot</td>
+                <td>5 GHz peer-to-peer link with no router required</td>
+              </tr>
+              <tr>
+                <td>Same-Wi-Fi Bridge</td>
+                <td>Dual-stack C proxy on [::]:8888 over stock Wi-Fi</td>
+              </tr>
+              <tr>
+                <td>USB Share to Mac</td>
+                <td>Routes phone 5G/Wi-Fi via rndis / ncm</td>
+              </tr>
+              <tr>
+                <td>USB Receive from Mac</td>
+                <td>Reverse tunnel via adb reverse tcp:8888</td>
+              </tr>
+              <tr>
+                <td>Normal Wi-Fi</td>
+                <td>Unloads RAM module and restores stock Wi-Fi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <a href="./campus-os.html" class="btn btn-sm">Next: CampusOS</a>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms of Service</a></li>
+          <li><a href="mailto:Satyamjha8424@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="../vendor/gsap.min.js" defer></script>
+    <script type="module" src="../js/app.js"></script>
+  </body>
+</html>

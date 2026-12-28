@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+    />
+    <title>Edge Vision MLOps Case Study | Satyam Kumar</title>
+    <meta
+      name="description"
+      content="Case study for Edge Vision MLOps: INT8 quantized ONNX inference pipeline with 75% smaller tensor RAM and ADWIN/PSI concept drift monitoring."
+    />
+    <link rel="canonical" href="https://satyamkumar.me/work/edge-vision-mlops.html" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="../index.html" class="wordmark">
+          <span class="wordmark-mark" aria-hidden="true"></span>
+          <span>Satyam Kumar</span>
+        </a>
+        <div class="header-actions">
+          <button type="button" id="theme-toggle" class="theme-btn">Paper</button>
+          <a href="../index.html#work" class="btn btn-sm">All Work</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="case-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <a href="../index.html#work">Case Studies</a>
+          <span>/</span>
+          <span>Edge Vision MLOps</span>
+        </nav>
+
+        <h1 class="case-title">Edge Vision <em>MLOps</em></h1>
+        <p class="case-lead">
+          Real-time WebSocket computer vision pipeline benchmarking FP32 versus INT8 ONNX Runtime inference,
+          paired with ADWIN/PSI concept drift detection and automated LoRA re-export workflows.
+        </p>
+
+        <dl class="case-meta-strip">
+          <div class="case-meta-cell">
+            <dt>Tensor Memory</dt>
+            <dd>768 KB to 192 KB (-75%)</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Edge Latency</dt>
+            <dd>14.2 ms p50 target</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Drift Detection</dt>
+            <dd>ADWIN + PSI</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Runtime</dt>
+            <dd>ONNX INT8 + OpenCV</dd>
+          </div>
+        </dl>
+
+        <figure class="case-figure">
+          <picture>
+            <source srcset="../assets/mockup-mobile-duo.webp" type="image/webp" />
+            <img
+              src="../assets/mockup-mobile-duo.jpg"
+              alt="Mobile telemetry display layout reference"
+              width="1344"
+              height="756"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>Plate 01: Telemetry-oriented interface reference representing constrained edge memory and drift state monitoring.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-content">
+        <div>
+          <h2>Continuous Accuracy Under Shift</h2>
+          <p>
+            Deployed vision models degrade silently when lighting, camera sensors, or surface textures drift away from training distributions.
+            This pipeline streams live inference frames over WebSockets while evaluating Population Stability Index (PSI) and ADWIN drift detectors in parallel.
+          </p>
+          <p>
+            Companion benchmarks in <code>edge-vision-telemetry</code> and <code>vision-defect-inspector</code> measure 250.3 FPS (3.995 ms average latency) in containerized CPU runs with 75% tensor RAM savings after INT8 quantization.
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://satyamkumar.me/edge-vision-mlops/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo</a>
+            <a href="https://github.com/Satyamjha108/edge-vision-mlops" target="_blank" rel="noopener noreferrer" class="btn">GitHub Source</a>
+          </div>
+        </div>
+
+        <div>
+          <h2>Quantization Comparison</h2>
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>FP32</th>
+                <th>INT8</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tensor Footprint</td>
+                <td>768 KB</td>
+                <td>192 KB (-75%)</td>
+              </tr>
+              <tr>
+                <td>Transport</td>
+                <td>WebSocket</td>
+                <td>WebSocket</td>
+              </tr>
+              <tr>
+                <td>Drift Watch</td>
+                <td>ADWIN / PSI</td>
+                <td>ADWIN / PSI</td>
+              </tr>
+              <tr>
+                <td>Production Checks</td>
+                <td>pytest</td>
+                <td>pytest + middleware</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <a href="./phone-link-mac.html" class="btn btn-sm">Next: Phone Link for Mac</a>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms of Service</a></li>
+          <li><a href="mailto:Satyamjha8424@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="../vendor/gsap.min.js" defer></script>
+    <script type="module" src="../js/app.js"></script>
+  </body>
+</html>

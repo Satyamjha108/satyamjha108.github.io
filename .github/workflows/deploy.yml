@@ -1,7 +1,9 @@
-name: Deploy Portfolio to GitHub Pages
+name: Verify, Backup & Deploy Portfolio
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -15,7 +17,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  verify-and-backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run automated security scan
+        run: python3 scripts/security_scan.py
+      - name: Run site, SEO, and 30-trope verification suite
+        run: python3 tests/test_site.py
+      - name: Create verified backup archive
+        run: |
+          mkdir -p backup-out
+          tar --exclude='.git' --exclude='backup-out' -czf "backup-out/portfolio-backup-${GITHUB_SHA::7}.tar.gz" .
+          (cd backup-out && sha256sum "portfolio-backup-${GITHUB_SHA::7}.tar.gz" > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-backup-${{ github.sha }}
+          path: backup-out/
+          retention-days: 30
+
   deploy:
+    needs: verify-and-backup
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

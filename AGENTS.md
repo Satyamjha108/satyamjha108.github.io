@@ -1,9 +1,10 @@
 # AGENTS.md
 
-Persistent workspace memory for `satyamjha108.github.io` (`https://satyamkumar.me/`).
+Persistent workspace instructions for `satyamjha108.github.io` (`https://satyamkumar.me/`).
 
-- Static portfolio deployed via `.github/workflows/deploy.yml` (`upload-pages-artifact@v4`).
-- Keep root `CNAME`, `robots.txt`, `sitemap.xml`, and Google Search Console verification HTML intact.
-- Keep `privacy.html`, `terms.html`, and `SECURITY.md` linked and up to date.
+- Read `MEMORY.md` and `PLAN.md` before modifying layout, copy, styles, or scripts.
+- Static portfolio deployed via `.github/workflows/deploy.yml` (`upload-pages-artifact@v4`) with automated security scan, verification tests, and backup archive (`SHA256SUMS.txt`).
+- Keep root `CNAME`, `robots.txt`, `sitemap.xml`, and `googlead27cb579d0fd515.html` intact.
+- Keep `privacy.html`, `terms.html`, `SECURITY.md`, and all `work/*.html` case study pages linked and up to date.
 - Leave `.DS_Store` untouched.
-- Avoid AI-template anti-patterns (dot-grid overlays, radial orbs, em dashes in copy, missing legal pages).
+- Run `python3 tests/test_site.py && python3 scripts/security_scan.py` before committing or pushing.
