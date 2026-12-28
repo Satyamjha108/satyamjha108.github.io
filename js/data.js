@@ -166,7 +166,7 @@ export const PROJECTS = [
     summary:
       "5 GHz peer-to-peer AWDL internet bridge between Apple Silicon macOS and rooted Android with RAM-only kernel loading.",
     href: "./work/maclink-hotspot.html",
-    repo: "https://github.com/Satyamjha108/awdl-breeze-bridge",
+    repo: "https://github.com/Satyamjha108/maclink-hotspot",
   },
   {
     id: "campus-os",

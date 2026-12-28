@@ -28,7 +28,7 @@ Canonical Domain: `https://satyamkumar.me/` (root `CNAME`, never use `satyamjha1
 - Flagship shipped work:
   - Tare Suite (`tare-mac`, v1.1.0, MIT, ~70 GiB reclaimed, SwiftUI macOS + CLI + Tare Pocket iOS + Tare Droid Android)
   - Phone Link for Mac (`phone-link-mac`, v2.0.0, MIT, TCP 48721-48724, #1 on Google for "phone link mac github", PeerGuard)
-  - MacLink Hotspot (`awdl-breeze-bridge`, v1.3.0, 5 GHz AWDL bridge, dual-stack C proxy, RAM-only kernel module)
+  - MacLink Hotspot (`maclink-hotspot`, v1.3.0, 5 GHz AWDL bridge, dual-stack C proxy, RAM-only kernel module)
   - CampusOS (`campus-os`, React 19 + FastAPI + Hybrid BM25 + Dense RRF RAG)
   - Sentinel DevOps Agent (`sentinel-devops-agent`, LangGraph + secret redaction + network-disabled Docker sandboxes)
   - Edge Vision MLOps (`edge-vision-mlops`, ONNX INT8, -75% tensor RAM, ADWIN/PSI drift watchdog)
