@@ -26,11 +26,12 @@ export function initHeroScene(canvas, toggleBtn) {
   let visible = true;
   let rafId = 0;
 
+  const isTouchOrSmall = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: !isTouchOrSmall,
       alpha: true,
       powerPreference: "low-power",
     });
@@ -42,7 +43,7 @@ export function initHeroScene(canvas, toggleBtn) {
     return null;
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(isTouchOrSmall ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
 
   const scene = new THREE.Scene();
   const colors = paletteForTheme();
@@ -54,8 +55,10 @@ export function initHeroScene(canvas, toggleBtn) {
   const group = new THREE.Group();
   scene.add(group);
 
-  // RASTER RUN inspired sculpted horizontal ridge plane
-  const terrainGeo = new THREE.PlaneGeometry(34, 24, 48, 30);
+  // RASTER RUN inspired sculpted horizontal ridge plane (lighter mesh on mobile GPUs)
+  const segX = isTouchOrSmall ? 20 : 40;
+  const segZ = isTouchOrSmall ? 12 : 24;
+  const terrainGeo = new THREE.PlaneGeometry(34, 24, segX, segZ);
   terrainGeo.rotateX(-Math.PI / 2);
   const posAttr = terrainGeo.attributes.position;
   const baseY = new Float32Array(posAttr.count);
@@ -155,10 +158,12 @@ export function initHeroScene(canvas, toggleBtn) {
 
   let clockTime = 0;
   let lastTimestamp = 0;
+  let lastWaveUpdate = 0;
 
   function renderFrame(elapsed) {
-    // Displace raster horizon slightly over time
-    if (!paused) {
+    // Displace raster horizon slightly over time (throttled on mobile to ~20fps)
+    if (!paused && (!isTouchOrSmall || elapsed - lastWaveUpdate > 0.05)) {
+      lastWaveUpdate = elapsed;
       const attrs = terrainGeo.attributes.position;
       for (let i = 0; i < attrs.count; i += 1) {
         const x = attrs.getX(i);

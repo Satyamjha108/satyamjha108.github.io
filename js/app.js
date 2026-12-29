@@ -103,13 +103,24 @@ function initTheme() {
 function initScrollRail() {
   const fill = document.getElementById("scroll-rail-fill");
   if (!fill) return;
+  let pending = false;
   const update = () => {
+    pending = false;
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const ratio = Math.max(0, Math.min(1, window.scrollY / max));
     fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
   };
   update();
-  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!pending) {
+        pending = true;
+        window.requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
 }
 
 function initRoleCycle() {
@@ -1110,18 +1121,19 @@ function initGsapReveals() {
 
   const footerWordmark = document.querySelector(".footer-mega-wordmark");
   if (footerWordmark) {
+    // Pure GPU transform (never animate letter-spacing on scroll - causes full layout reflow!)
     gsap.fromTo(
       footerWordmark,
-      { yPercent: 34, letterSpacing: "-0.06em" },
+      { yPercent: 32, scale: 0.94 },
       {
         yPercent: 0,
-        letterSpacing: "-0.03em",
+        scale: 1,
         ease: "none",
         scrollTrigger: {
           trigger: ".site-footer",
           start: "top bottom",
           end: "bottom bottom",
-          scrub: 0.6,
+          scrub: 0.5,
         },
       }
     );
@@ -1182,8 +1194,10 @@ function initGsapReveals() {
 
 function initKineticMarquee() {
   const track = document.querySelector("[data-marquee-track]");
-  if (!track || reducedMotion) return;
+  const host = track ? track.parentElement : null;
+  if (!track || !host || reducedMotion) return;
 
+  const isCoarse = !finePointer;
   let offset = 0;
   let baseSpeed = 0.7;
   let direction = -1;
@@ -1191,10 +1205,13 @@ function initKineticMarquee() {
   let lastScrollY = window.scrollY;
   let lastTime = performance.now();
   let skew = 0;
+  let visible = true;
+  let rafId = 0;
 
   window.addEventListener(
     "scroll",
     () => {
+      if (!visible) return;
       const now = performance.now();
       const dt = Math.max(8, now - lastTime);
       const dy = window.scrollY - lastScrollY;
@@ -1204,13 +1221,19 @@ function initKineticMarquee() {
       if (Math.abs(dy) > 0.5) {
         direction = dy > 0 ? -1 : 1;
       }
-      const inst = (dy / dt) * 14;
-      velocityBoost = Math.max(-14, Math.min(14, velocityBoost + inst * 0.45));
+      if (!isCoarse) {
+        const inst = (dy / dt) * 14;
+        velocityBoost = Math.max(-14, Math.min(14, velocityBoost + inst * 0.45));
+      }
     },
     { passive: true }
   );
 
   function frame() {
+    if (!visible || document.hidden) {
+      rafId = 0;
+      return;
+    }
     const halfWidth = track.scrollWidth / 2;
     if (halfWidth > 0) {
       velocityBoost *= 0.92;
@@ -1219,14 +1242,48 @@ function initKineticMarquee() {
       if (offset <= -halfWidth) offset += halfWidth;
       if (offset > 0) offset -= halfWidth;
 
-      const targetSkew = Math.max(-8, Math.min(8, velocityBoost * -0.55));
-      skew += (targetSkew - skew) * 0.14;
-      track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`;
+      if (isCoarse) {
+        track.style.transform = `translate3d(${offset.toFixed(1)}px, 0, 0)`;
+      } else {
+        const targetSkew = Math.max(-8, Math.min(8, velocityBoost * -0.55));
+        skew += (targetSkew - skew) * 0.14;
+        track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`;
+      }
     }
-    window.requestAnimationFrame(frame);
+    rafId = window.requestAnimationFrame(frame);
   }
 
-  window.requestAnimationFrame(frame);
+  function start() {
+    if (!rafId && visible && !document.hidden) {
+      rafId = window.requestAnimationFrame(frame);
+    }
+  }
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries.some((e) => e.isIntersecting);
+        if (visible) start();
+        else if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { rootMargin: "120px" }
+    );
+    io.observe(host);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    } else if (visible) {
+      start();
+    }
+  });
+
+  start();
 }
 
 function initManifestoScrub() {
@@ -1355,6 +1412,16 @@ function initDragReel() {
     }
   }
 
+  const isCoarse = !finePointer;
+  let rafId = 0;
+
+  function wake() {
+    if (!rafId) {
+      lastFrameTime = performance.now();
+      rafId = window.requestAnimationFrame(render);
+    }
+  }
+
   function render(now) {
     const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
     lastFrameTime = now;
@@ -1364,23 +1431,35 @@ function initDragReel() {
     const instSpeed = (currentX - prev) / dt;
     lspeed = damp(lspeed, instSpeed, 10, dt);
 
-    const skew = Math.max(-7.5, Math.min(7.5, lspeed * -0.0052));
-    track.style.transform = `translate3d(${currentX.toFixed(2)}px, 0, 0)`;
+    const skew = isCoarse ? 0 : Math.max(-7.5, Math.min(7.5, lspeed * -0.0052));
+    track.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
 
     const vpCenter = viewport.clientWidth * 0.5;
-    const parallaxBoost = 24 + Math.min(28, Math.abs(lspeed) * 0.016);
+    const parallaxBoost = isCoarse ? 14 : 24 + Math.min(28, Math.abs(lspeed) * 0.016);
     slides.forEach((slide, i) => {
-      slide.style.transform = `skewX(${skew.toFixed(2)}deg)`;
+      slide.style.transform = isCoarse || Math.abs(skew) < 0.05 ? "" : `skewX(${skew.toFixed(2)}deg)`;
       const img = imgs[i];
       if (img) {
         const slideCenter = slide.offsetLeft + currentX + slide.offsetWidth * 0.5;
         const rel = Math.max(-1.2, Math.min(1.2, (slideCenter - vpCenter) / Math.max(1, viewport.clientWidth)));
-        img.style.transform = `translate3d(${(rel * -parallaxBoost).toFixed(2)}px, 0, 0)`;
+        img.style.transform = `translate3d(${(rel * -parallaxBoost).toFixed(1)}px, 0, 0)`;
       }
     });
 
     updateUI();
-    window.requestAnimationFrame(render);
+
+    // Sleep automatically when settled (zero background CPU/GPU drain!)
+    const settled = !isDragging && Math.abs(currentX - targetX) < 0.15 && Math.abs(lspeed) < 2;
+    if (settled) {
+      currentX = targetX;
+      track.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
+      slides.forEach((slide) => {
+        slide.style.transform = "";
+      });
+      rafId = 0;
+    } else {
+      rafId = window.requestAnimationFrame(render);
+    }
   }
 
   viewport.addEventListener("pointerdown", (ev) => {
@@ -1393,6 +1472,7 @@ function initDragReel() {
     startTargetX = targetX;
     viewport.classList.add("is-dragging");
     viewport.setPointerCapture(ev.pointerId);
+    wake();
   });
 
   viewport.addEventListener("pointermove", (ev) => {
@@ -1404,6 +1484,7 @@ function initDragReel() {
     lastPointerTime = now;
     const dx = ev.clientX - startPointerX;
     targetX = clampTarget(startTargetX + dx * 1.35);
+    wake();
   });
 
   const endDrag = () => {
@@ -1418,6 +1499,7 @@ function initDragReel() {
     } else {
       targetX = clampTarget(projected);
     }
+    wake();
   };
 
   viewport.addEventListener("pointerup", endDrag);
@@ -1429,6 +1511,7 @@ function initDragReel() {
       if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) {
         ev.preventDefault();
         targetX = clampTarget(targetX - ev.deltaX * 1.3);
+        wake();
       }
     },
     { passive: false }
@@ -1439,26 +1522,33 @@ function initDragReel() {
     if (ev.key === "ArrowRight") {
       ev.preventDefault();
       targetX = clampTarget(targetX - step);
+      wake();
     } else if (ev.key === "ArrowLeft") {
       ev.preventDefault();
       targetX = clampTarget(targetX + step);
+      wake();
     }
   });
 
   if (prevBtn) {
     prevBtn.addEventListener("click", () => {
       targetX = clampTarget(targetX + stepSize());
+      wake();
     });
   }
   if (nextBtn) {
     nextBtn.addEventListener("click", () => {
       targetX = clampTarget(targetX - stepSize());
+      wake();
     });
   }
 
-  window.addEventListener("resize", measure);
+  window.addEventListener("resize", () => {
+    measure();
+    wake();
+  });
   measure();
-  window.requestAnimationFrame(render);
+  wake();
 }
 
 function initOdometerStats() {

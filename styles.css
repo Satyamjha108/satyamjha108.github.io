@@ -2352,7 +2352,6 @@ body {
 
 .m-word {
   display: inline;
-  transition: opacity 0.14s linear;
 }
 
 .m-word.is-accent {
@@ -2944,6 +2943,25 @@ body {
 @media (hover: hover) and (pointer: fine) {
   .footer-wordmark-wrap:hover .footer-mega-wordmark {
     -webkit-text-stroke-color: var(--ink-muted);
+  }
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  .editorial-mask-inner,
+  .section-watermark,
+  .plates-stack .plate-row,
+  .plates-stack .plate-media img,
+  .reel-slide,
+  .reel-frame img,
+  .footer-mega-wordmark,
+  .plate-media {
+    will-change: auto;
+  }
+
+  .editorial-rule,
+  .plate-row-rule,
+  .plate-curtain {
+    will-change: auto;
   }
 }
 
