@@ -5,7 +5,6 @@
  */
 import { ROLES, DOORS, TIMELINE, PROJECTS, OPEN_SOURCE_PRS } from "./data.js";
 import { logEvent, fetchJsonWithTimeout } from "./logger.js";
-import { initHeroScene } from "./scene3d.js";
 
 const BOOKMARKS_KEY = "satyam-saved-projects-v1";
 const THEME_KEY = "satyam-theme-v1";
@@ -1800,7 +1799,7 @@ function initCursorAndPreviews() {
 }
 
 function initButtonRoll() {
-  if (reducedMotion) return;
+  if (reducedMotion || !finePointer) return;
   document.querySelectorAll(".btn").forEach((btn) => {
     if (btn.dataset.rollInit === "true" || btn.children.length > 0) return;
     const label = btn.textContent.trim();
@@ -1817,6 +1816,22 @@ function initButtonRoll() {
   });
 }
 
+function shouldLoad3D() {
+  if (reducedMotion || !finePointer) return false;
+  if (window.matchMedia("(max-width: 900px)").matches) return false;
+  if (navigator.connection && navigator.connection.saveData) return false;
+  if (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4) return false;
+  return true;
+}
+
+function scheduleIdle(fn) {
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(fn, { timeout: 1400 });
+  } else {
+    window.setTimeout(fn, 180);
+  }
+}
+
 function boot() {
   initTheme();
   initScrollRail();
@@ -1827,20 +1842,38 @@ function boot() {
   initTelemetry();
   initOpenSource();
   initProjectDialog();
-  initPlateTilt();
   initButtonRoll();
   initGsapReveals();
-  initKineticMarquee();
   initManifestoScrub();
-  initDragReel();
-  initOdometerStats();
-  initCursorAndPreviews();
 
   const heroCanvas = document.getElementById("hero-canvas");
   const sceneToggle = document.getElementById("scene-toggle");
   if (heroCanvas) {
-    initHeroScene(heroCanvas, sceneToggle);
+    if (shouldLoad3D()) {
+      scheduleIdle(() => {
+        import("./scene3d.js")
+          .then((mod) => mod.initHeroScene(heroCanvas, sceneToggle))
+          .catch(() => {
+            if (sceneToggle) sceneToggle.hidden = true;
+            heroCanvas.parentElement?.classList.add("is-lite-hero");
+          });
+      });
+    } else {
+      heroCanvas.hidden = true;
+      if (sceneToggle) sceneToggle.hidden = true;
+      heroCanvas.parentElement?.classList.add("is-lite-hero");
+    }
   }
+
+  scheduleIdle(() => {
+    initKineticMarquee();
+    initDragReel();
+    initOdometerStats();
+    if (finePointer) {
+      initPlateTilt();
+      initCursorAndPreviews();
+    }
+  });
 }
 
 if (document.readyState === "loading") {
