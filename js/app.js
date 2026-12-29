@@ -1138,52 +1138,100 @@ function initGsapReveals() {
     );
   }
 
-  // 4. Case-study plates: STICKY STACKING PARALLAX + continuous inner image parallax
-  const stackRows = Array.from(document.querySelectorAll(".plates-stack .plate-row"));
-  const isDesktopStack = window.matchMedia("(min-width: 901px)").matches;
-  stackRows.forEach((row, idx) => {
-    const media = row.querySelector(".plate-media");
-    const img = media ? media.querySelector("img") : null;
+  // 4. Case-study showcase (#work): CLEAN ZERO-OVERLAP Sticky Media Rail + Normal-Flow Chapters
+  const stackWrap = document.querySelector(".plates-stack");
+  const stackRows = stackWrap ? Array.from(stackWrap.querySelectorAll(".plate-row")) : [];
+  if (stackWrap && stackRows.length > 0 && !stackWrap.classList.contains("work-showcase")) {
+    const rail = el("aside", "work-rail");
+    rail.setAttribute("aria-label", "Active case study preview");
+    const stage = el("div", "work-rail-stage");
+    const foot = el("div", "work-rail-foot");
+    const idxOut = el("span", "work-rail-idx", `01 / ${String(stackRows.length).padStart(2, "0")}`);
+    const titleOut = el("span", "work-rail-title", "");
+    foot.appendChild(idxOut);
+    foot.appendChild(titleOut);
 
-    // Continuous inner image parallax scrub as card travels through viewport
-    if (img) {
-      gsap.fromTo(
-        img,
-        { yPercent: -7, scale: 1.12 },
-        {
-          yPercent: 7,
-          scale: 1.06,
-          ease: "none",
-          scrollTrigger: {
-            trigger: row,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.7,
-          },
-        }
-      );
+    const bar = el("div", "work-rail-bar");
+    bar.setAttribute("aria-hidden", "true");
+    const barFill = el("span", "work-rail-bar-fill");
+    bar.appendChild(barFill);
+
+    const dotsWrap = el("div", "work-rail-dots");
+    const stageImgs = [];
+    const dots = [];
+    const chapters = el("div", "work-chapters");
+
+    stackRows.forEach((row, i) => {
+      const srcImg = row.querySelector(".plate-media img");
+      const title = row.querySelector("h3")?.textContent?.trim() || `Case ${i + 1}`;
+      const href = row.querySelector(".plate-media")?.getAttribute("href") || "#work";
+
+      const img = el("img", i === 0 ? "work-rail-img is-active" : "work-rail-img");
+      img.src = srcImg?.getAttribute("src") || "";
+      img.alt = srcImg?.getAttribute("alt") || title;
+      img.loading = i === 0 ? "eager" : "lazy";
+      img.decoding = "async";
+      stage.appendChild(img);
+      stageImgs.push(img);
+
+      const dot = el("button", i === 0 ? "work-rail-dot is-active" : "work-rail-dot", String(i + 1).padStart(2, "0"));
+      dot.type = "button";
+      dot.setAttribute("aria-label", `Jump to ${title}`);
+      dot.addEventListener("click", () => {
+        row.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+        setActive(i);
+      });
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+
+      row.dataset.workHref = href;
+      if (i === 0) row.classList.add("is-current");
+      chapters.appendChild(row);
+    });
+
+    stage.style.cursor = "pointer";
+    let activeWorkIdx = 0;
+    stage.addEventListener("click", () => {
+      const href = stackRows[activeWorkIdx]?.dataset.workHref;
+      if (href && href !== "#work") window.location.href = href;
+    });
+
+    function setActive(nextIdx) {
+      activeWorkIdx = Math.max(0, Math.min(stackRows.length - 1, nextIdx));
+      idxOut.textContent = `${String(activeWorkIdx + 1).padStart(2, "0")} / ${String(stackRows.length).padStart(2, "0")}`;
+      titleOut.textContent = stackRows[activeWorkIdx].querySelector("h3")?.textContent?.trim() || "";
+      barFill.style.transform = `scaleX(${((activeWorkIdx + 1) / stackRows.length).toFixed(4)})`;
+      stageImgs.forEach((im, j) => im.classList.toggle("is-active", j === activeWorkIdx));
+      dots.forEach((dt, j) => dt.classList.toggle("is-active", j === activeWorkIdx));
+      stackRows.forEach((r, j) => r.classList.toggle("is-current", j === activeWorkIdx));
     }
 
-    // Physical card stacking recession as the NEXT plate slides up over this one
-    const nextRow = stackRows[idx + 1];
-    if (isDesktopStack && nextRow) {
-      gsap.fromTo(
-        row,
-        { scale: 1, opacity: 1 },
-        {
-          scale: 0.92,
-          opacity: 0.42,
-          ease: "none",
-          scrollTrigger: {
-            trigger: nextRow,
-            start: "top 90%",
-            end: "top 22%",
-            scrub: 0.45,
-          },
-        }
+    rail.appendChild(stage);
+    rail.appendChild(foot);
+    rail.appendChild(bar);
+    rail.appendChild(dotsWrap);
+
+    stackWrap.replaceChildren(rail, chapters);
+    stackWrap.classList.add("work-showcase");
+    setActive(0);
+
+    // Swap cleanly via IntersectionObserver (zero overlapping cards, zero ghost text!)
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          const hit = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (hit) {
+            const idx = stackRows.indexOf(hit.target);
+            if (idx >= 0) setActive(idx);
+          }
+        },
+        { threshold: [0.35, 0.6], rootMargin: "-18% 0px -30% 0px" }
       );
+      stackRows.forEach((row) => io.observe(row));
     }
-  });
+  }
 
   // 5. Refresh trigger positions once web fonts settle
   if (document.fonts && document.fonts.ready) {
@@ -1720,6 +1768,14 @@ function initCursorAndPreviews() {
   // Event delegation for contextual reticle labels + directional row sweep + archive preview
   document.addEventListener("pointerover", (ev) => {
     if (!(ev.target instanceof Element)) return;
+
+    // Never show cursor reticle on top of header nav links, open dialogs, or archive preview rows!
+    if (ev.target.closest("header, nav, dialog, .k-drawer, .k-nav-preview")) {
+      reticle.classList.add("is-hidden");
+      setReticleLabel("");
+      return;
+    }
+
     const archiveRow = ev.target.closest(".archive-row");
     if (archiveRow) {
       applyRowSweepOrigin(archiveRow, ev);
@@ -1733,8 +1789,11 @@ function initCursorAndPreviews() {
       previewOpen = true;
       preview.classList.add("is-visible");
       reticle.classList.add("is-hidden");
+      setReticleLabel("");
       return;
     }
+
+    reticle.classList.remove("is-hidden");
 
     const ossRow = ev.target.closest(".oss-row");
     if (ossRow) {
@@ -1743,12 +1802,12 @@ function initCursorAndPreviews() {
       return;
     }
 
-    if (ev.target.closest("header nav a[href^='#']")) {
-      setReticleLabel("PEEK");
-    } else if (ev.target.closest("#reel-viewport")) {
+    if (ev.target.closest("#reel-viewport")) {
       setReticleLabel("DRAG");
     } else if (ev.target.closest(".door-leaf")) {
       setReticleLabel("SWING");
+    } else if (ev.target.closest(".work-rail-stage")) {
+      setReticleLabel("OPEN");
     } else if (ev.target.closest(".plate-media")) {
       setReticleLabel("OPEN");
     } else if (ev.target.closest("a[href*='work/']")) {
@@ -1764,6 +1823,12 @@ function initCursorAndPreviews() {
     if (archiveRow && !archiveRow.contains(ev.relatedTarget)) {
       previewOpen = false;
       preview.classList.remove("is-visible");
+      if (!ev.relatedTarget || !(ev.relatedTarget instanceof Element) || !ev.relatedTarget.closest("header, nav, dialog")) {
+        reticle.classList.remove("is-hidden");
+      }
+    }
+    const header = ev.target.closest("header, nav, dialog");
+    if (header && !header.contains(ev.relatedTarget)) {
       reticle.classList.remove("is-hidden");
     }
     const ossRow = ev.target.closest(".oss-row");
