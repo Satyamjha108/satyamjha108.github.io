@@ -77,7 +77,7 @@ export const TIMELINE = [
     summary:
       "Started undergraduate studies in AI & ML at Sandip University, Nashik. Guided by a simple goal: use AI and technology to better myself and the people around me. Open to internships and hackathons.",
     items: [
-      { key: "01", text: "Phone Link for Mac v2.0.0: #1 on Google for 'phone link mac github'" },
+      { key: "01", text: "Phone Link for Mac v2.0.0: #1 on Google for 'phone link mac satyam kumar' & 'satyam'" },
       { key: "02", text: "Tare Suite v1.1.0 (MIT): ~70 GiB reclaimed on Apple Silicon" },
       { key: "03", text: "MacLink Hotspot v1.3.0: 5 GHz AWDL bridge (awdl0 to owl0)" },
       { key: "04", text: "CampusOS, Sentinel DevOps Agent, Edge Vision MLOps & Bharat Civic RAG" },

@@ -27,7 +27,7 @@ Every project site serves under the custom root domain `https://satyamkumar.me/`
 | Site | Live URL | Accent | Highlights |
 | :--- | :--- | :--- | :--- |
 | **Portfolio** | [satyamkumar.me](https://satyamkumar.me/) | Copper `#C86D3B` | Three.js hero, role cycle, 4 swinging 3D doors, `2026 to 2022` timeline, 6 case studies, archive w/ skeletons |
-| **Phone Link for Mac** | [satyamkumar.me/phone-link-mac](https://satyamkumar.me/phone-link-mac/) | Steel-Slate `#7A9AB0` | `v2.0.0`, #1 Google SEO (`"phone link mac github"`), LAN + BT continuity, PeerGuard |
+| **Phone Link for Mac** | [satyamkumar.me/phone-link-mac](https://satyamkumar.me/phone-link-mac/) | Steel-Slate `#7A9AB0` | `v2.0.0`, #1 Google SEO (`"phone link mac satyam kumar"` / `"satyam"`), LAN + BT continuity, PeerGuard |
 | **Tare Suite** | [satyamkumar.me/tare-mac](https://satyamkumar.me/tare-mac/) | Mineral Sage `#6E8F79` | `v1.1.0`, offline Trash-first cleaner, interactive Space Lens (~70 GiB reclaimed) |
 | **MacLink Hotspot** | [satyamkumar.me/maclink-hotspot](https://satyamkumar.me/maclink-hotspot/) | Brass `#C29547` | `v1.3.0`, 5-mode AWDL/LAN/USB bridge, interactive SVG topology, verified release |
 | **Bharat Civic RAG** | [satyamkumar.me/bharat-civic-scheme-rag](https://satyamkumar.me/bharat-civic-scheme-rag/) | Ochre `#C87D3B` | Hybrid BM25 + Dense RRF scholarship &amp; eligibility search |
