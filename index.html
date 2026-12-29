@@ -164,6 +164,60 @@
         </div>
       </section>
 
+      <!-- KINETIC VELOCITY MARQUEE RIBBON (Reacts to scroll speed & direction) -->
+      <div class="kinetic-marquee" aria-hidden="true">
+        <div class="marquee-track" data-marquee-track>
+          <div class="marquee-group">
+            <span class="marquee-word">Native <em>macOS</em></span>
+            <span class="marquee-sep">/</span>
+            <span class="marquee-word is-stroke">Android Continuity</span>
+            <span class="marquee-sep">/</span>
+            <span class="marquee-word">Local-First <em>AI</em></span>
+            <span class="marquee-sep">/</span>
+            <span class="marquee-word is-stroke">Zero Telemetry</span>
+            <span class="marquee-sep">/</span>
+            <span class="marquee-word">Open <em>Source</em></span>
+            <span class="marquee-sep">/</span>
+            <span class="marquee-word is-stroke">SwiftUI &amp; Kotlin</span>
+            <span class="marquee-sep">/</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="marquee-word">Native <em>macOS</em></span>
+            <span class="marquee-sep">/</span>
+            <span class="marquee-word is-stroke">Android Continuity</span>
+            <span class="marquee-sep">/</span>
+            <span class="marquee-word">Local-First <em>AI</em></span>
+            <span class="marquee-sep">/</span>
+            <span class="marquee-word is-stroke">Zero Telemetry</span>
+            <span class="marquee-sep">/</span>
+            <span class="marquee-word">Open <em>Source</em></span>
+            <span class="marquee-sep">/</span>
+            <span class="marquee-word is-stroke">SwiftUI &amp; Kotlin</span>
+            <span class="marquee-sep">/</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCROLL-SCRUBBED WORD-BY-WORD MANIFESTO -->
+      <section id="manifesto" class="manifesto-band" aria-labelledby="manifesto-label">
+        <div class="container">
+          <span id="manifesto-label" class="section-index">00 / Manifesto</span>
+          <p id="manifesto-text" class="manifesto-text">
+            I build fast, <em data-accent="true">local-first</em> software connecting
+            <em data-accent="true">macOS,</em> Android, and practical AI:
+            <em data-accent="true">zero cloud relays,</em> zero tracking cookies, and
+            <em data-accent="true">real shipped proof</em> you can inspect and run yourself.
+          </p>
+          <div class="manifesto-meter" aria-hidden="true">
+            <span id="manifesto-fill" class="manifesto-fill"></span>
+          </div>
+          <div class="manifesto-meta">
+            <span>Scroll to illuminate</span>
+            <span id="manifesto-pct" class="mono">00%</span>
+          </div>
+        </div>
+      </section>
+
       <!-- SECTION 01: MAGIC HAPPENS BEHIND THE DOORS -->
       <section id="doors" class="band reveal-band" aria-labelledby="doors-title">
         <div class="container">
@@ -217,8 +271,8 @@
         </div>
       </section>
 
-      <!-- SECTION 03: REAL CASE STUDY PLATES -->
-      <section id="work" class="band reveal-band" aria-labelledby="work-title">
+      <!-- SECTION 03: REAL CASE STUDY PLATES (Sticky Stacking Gallery) -->
+      <section id="work" class="band band-stack" aria-labelledby="work-title">
         <div class="container">
           <div class="section-header">
             <div>
@@ -228,11 +282,11 @@
               </h2>
             </div>
             <p class="section-lead">
-              Dedicated case study pages with actual screenshots, architecture notes, security guarantees, and release links.
+              Four sharp-edged plates that stack as you scroll. Each opens a full case study with screenshots, architecture notes, and release links.
             </p>
           </div>
 
-          <div class="plates-list">
+          <div class="plates-list plates-stack">
             <article class="plate-row">
               <a href="./work/phone-link-mac.html" class="plate-media">
                 <picture>
@@ -402,6 +456,106 @@
         </div>
       </section>
 
+      <!-- SMOOOTHY-STYLE INERTIA DRAG VISUAL REEL -->
+      <section id="reel" class="band band-reel" aria-labelledby="reel-title">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-index">03.5 / Visual Proof Reel</span>
+              <h2 id="reel-title" class="section-title">
+                Drag through <em>the builds</em>
+              </h2>
+            </div>
+            <div class="reel-controls-wrap">
+              <p class="section-lead">
+                Grab and fling with mouse, touch, or trackpad. Plates skew with inertia and parallax internally.
+              </p>
+              <div class="reel-toolbar">
+                <span id="reel-counter" class="mono reel-counter">01 / 07</span>
+                <div class="reel-btns">
+                  <button type="button" id="reel-prev" class="btn btn-sm" aria-label="Previous plate">Prev</button>
+                  <button type="button" id="reel-next" class="btn btn-sm" aria-label="Next plate">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="reel-viewport" class="reel-viewport" tabindex="0" role="region" aria-label="Draggable showcase of app screenshots">
+          <div id="reel-track" class="reel-track">
+            <figure class="reel-slide">
+              <div class="reel-frame">
+                <img src="./assets/hero-phonelink-mac.webp" alt="Phone Link for Mac hardware continuity showcase" width="1344" height="756" loading="lazy" draggable="false" />
+              </div>
+              <figcaption class="reel-cap">
+                <span class="mono">01 / Phone Link for Mac</span>
+                <span>Wi-Fi &amp; Bluetooth Continuity</span>
+              </figcaption>
+            </figure>
+            <figure class="reel-slide">
+              <div class="reel-frame">
+                <img src="./assets/mockup-macos-dashboard.webp" alt="Tare Suite macOS radial Space Lens dashboard" width="1344" height="756" loading="lazy" draggable="false" />
+              </div>
+              <figcaption class="reel-cap">
+                <span class="mono">02 / Tare Suite</span>
+                <span>macOS Space Lens</span>
+              </figcaption>
+            </figure>
+            <figure class="reel-slide">
+              <div class="reel-frame">
+                <img src="./assets/hero-maclink-hotspot.webp" alt="MacLink Hotspot wireless AWDL bridge showcase" width="1280" height="720" loading="lazy" draggable="false" />
+              </div>
+              <figcaption class="reel-cap">
+                <span class="mono">03 / MacLink Hotspot</span>
+                <span>5 GHz AWDL + USB Bridge</span>
+              </figcaption>
+            </figure>
+            <figure class="reel-slide">
+              <div class="reel-frame">
+                <img src="./assets/mockup-mobile-duo.webp" alt="Tare Pocket and Tare Droid companion mobile apps" width="1200" height="750" loading="lazy" draggable="false" />
+              </div>
+              <figcaption class="reel-cap">
+                <span class="mono">04 / Tare Pocket &amp; Droid</span>
+                <span>iOS + Android Companions</span>
+              </figcaption>
+            </figure>
+            <figure class="reel-slide">
+              <div class="reel-frame">
+                <img src="./assets/screenshot-macos.webp" alt="Native SwiftUI macOS application screenshot" width="1200" height="750" loading="lazy" draggable="false" />
+              </div>
+              <figcaption class="reel-cap">
+                <span class="mono">05 / Native macOS UI</span>
+                <span>SwiftUI Desktop Craft</span>
+              </figcaption>
+            </figure>
+            <figure class="reel-slide">
+              <div class="reel-frame">
+                <img src="./assets/screenshot-android.webp" alt="Phone Link Android companion app live status screenshot" width="1200" height="750" loading="lazy" draggable="false" />
+              </div>
+              <figcaption class="reel-cap">
+                <span class="mono">06 / Android Client</span>
+                <span>PeerGuard Authenticated</span>
+              </figcaption>
+            </figure>
+            <figure class="reel-slide">
+              <div class="reel-frame">
+                <img src="./assets/screenshot-android-setup.webp" alt="Android onboarding and pairing setup screen" width="1200" height="750" loading="lazy" draggable="false" />
+              </div>
+              <figcaption class="reel-cap">
+                <span class="mono">07 / Pairing Setup</span>
+                <span>Local LAN Discovery</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="reel-progress" aria-hidden="true">
+            <span id="reel-progress-fill" class="reel-progress-fill"></span>
+          </div>
+        </div>
+      </section>
+
       <!-- SECTION 04: SEARCHABLE, PAGINATED ARCHIVE WITH SKELETON LOADERS -->
       <section id="archive" class="band reveal-band" aria-labelledby="archive-title">
         <div class="container">
@@ -548,6 +702,9 @@
           <li><a href="./terms.html">Terms of Service</a></li>
           <li><a href="mailto:Satyamjha8424@gmail.com">Email</a></li>
         </ul>
+      </div>
+      <div class="footer-wordmark-wrap" aria-hidden="true">
+        <span class="footer-mega-wordmark">Satyam <em>Kumar</em></span>
       </div>
     </footer>
 
