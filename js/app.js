@@ -1770,7 +1770,7 @@ function initCursorAndPreviews() {
     if (!(ev.target instanceof Element)) return;
 
     // Never show cursor reticle on top of header nav links, open dialogs, or archive preview rows!
-    if (ev.target.closest("header, nav, dialog, .k-drawer, .k-nav-preview")) {
+    if (ev.target.closest("header, nav, dialog, .k-drawer, .k-nav-preview, .k-ask-fab, .k-ask-panel")) {
       reticle.classList.add("is-hidden");
       setReticleLabel("");
       return;

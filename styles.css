@@ -747,7 +747,7 @@ textarea {
 
 .door-bay {
   position: relative;
-  min-height: 430px;
+  min-height: 496px;
   background-color: var(--bg-inset);
   border: 1px solid var(--rule-strong);
   overflow: hidden;
@@ -757,12 +757,38 @@ textarea {
 .door-interior {
   position: absolute;
   inset: 0;
-  padding: 1.35rem;
+  min-height: 0;
+  padding: 0 1.25rem 2rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: flex-start;
+  gap: 0.9rem;
   background-color: var(--bg-plane);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.door-interior::-webkit-scrollbar {
+  width: 3px;
+}
+
+.door-interior::-webkit-scrollbar-thumb {
+  background-color: var(--accent);
+}
+
+.door-interior > div:first-child {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background-color: var(--bg-plane);
+  padding: 1rem 0 0.65rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .door-interior-media {
@@ -771,19 +797,56 @@ textarea {
   object-fit: cover;
   border: 1px solid var(--rule);
   background-color: var(--bg-void);
+  flex-shrink: 0;
+  transition: transform 6s ease-out;
+}
+
+.door-bay.is-open .door-interior-media {
+  animation: door-plate-drift 10s ease-in-out infinite alternate;
+}
+
+@keyframes door-plate-drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(0, -4px, 0);
+  }
+}
+
+.door-interior > * {
+  transition: opacity 0.42s ease, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.door-bay:not(.is-open) .door-interior > * {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.door-bay.is-open .door-interior > *:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.door-bay.is-open .door-interior > *:nth-child(3) {
+  transition-delay: 0.14s;
+}
+
+.door-bay.is-open .door-interior > *:nth-child(4) {
+  transition-delay: 0.2s;
 }
 
 .door-interior-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1.48rem;
   font-weight: 400;
   line-height: 1.1;
 }
 
 .door-interior-desc {
   margin: 0.5rem 0 0;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
   color: var(--ink-muted);
 }
 
@@ -793,24 +856,41 @@ textarea {
   gap: 0.45rem;
   border-top: 1px solid var(--rule);
   padding-top: 0.85rem;
+  flex-shrink: 0;
+  margin-top: auto;
 }
 
 .door-links a {
   display: flex;
   justify-content: space-between;
+  gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
-  padding-block: 0.25rem;
-  border-bottom: 1px solid transparent;
+  padding: 0.4rem 0.2rem;
+  border-bottom: 1px solid var(--rule);
+  transition: color 0.18s ease, border-color 0.18s ease, padding-left 0.22s ease;
 }
 
 .door-links a:hover {
   color: var(--accent);
   border-bottom-color: var(--accent);
+  padding-left: 0.45rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door-bay.is-open .door-interior-media {
+    animation: none;
+  }
+
+  .door-interior > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 .door-leaf {
