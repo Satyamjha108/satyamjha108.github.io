@@ -2060,6 +2060,10 @@ dialog.project-dialog::backdrop {
 }
 
 @media (max-width: 600px) {
+  .hero-title {
+    font-size: clamp(2.8rem, 13.5vw, 4.4rem);
+  }
+
   .section-header {
     padding-bottom: 1.75rem;
     margin-bottom: 2rem;
