@@ -1654,7 +1654,9 @@ function initCursorAndPreviews() {
       return;
     }
 
-    if (ev.target.closest("#reel-viewport")) {
+    if (ev.target.closest("header nav a[href^='#']")) {
+      setReticleLabel("PEEK");
+    } else if (ev.target.closest("#reel-viewport")) {
       setReticleLabel("DRAG");
     } else if (ev.target.closest(".door-leaf")) {
       setReticleLabel("SWING");
