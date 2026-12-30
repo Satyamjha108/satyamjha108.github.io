@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 CASE_STUDIES = [
+    "work/mac-digital-wellbeing.html",
     "work/phone-link-mac.html",
     "work/tare-suite.html",
     "work/maclink-hotspot.html",

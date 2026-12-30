@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+    />
+    <title>Mac Digital Wellbeing Case Study | Satyam Kumar</title>
+    <meta
+      name="description"
+      content="How a zero-sudo macOS menu bar app attributes per-app battery drain from kernel nanojoules, and publishes its residual. Swift, Blood engine, MIT."
+    />
+    <link rel="canonical" href="https://satyamkumar.me/work/mac-digital-wellbeing.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Mac Digital Wellbeing Case Study | Satyam Kumar" />
+    <meta
+      property="og:description"
+      content="How a zero-sudo macOS menu bar app attributes per-app battery drain from kernel nanojoules, and publishes its residual. Swift, Blood engine, MIT."
+    />
+    <meta property="og:url" content="https://satyamkumar.me/work/mac-digital-wellbeing.html" />
+    <meta property="og:image" content="https://satyamkumar.me/mac-digital-wellbeing/og.png" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../kinetic.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Mac Digital Wellbeing: a study in honest attribution",
+        "author": {
+          "@type": "Person",
+          "name": "Satyam Kumar",
+          "url": "https://satyamkumar.me/"
+        },
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "mainEntityOfPage": "https://satyamkumar.me/work/mac-digital-wellbeing.html",
+        "image": "https://satyamkumar.me/mac-digital-wellbeing/og.png"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://satyamkumar.me/" },
+          { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://satyamkumar.me/#work" },
+          { "@type": "ListItem", "position": 3, "name": "Mac Digital Wellbeing", "item": "https://satyamkumar.me/work/mac-digital-wellbeing.html" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="../index.html" class="wordmark">
+          <span class="wordmark-mark" aria-hidden="true"></span>
+          <span>Satyam Kumar</span>
+        </a>
+        <div class="header-actions">
+          <button type="button" id="theme-toggle" class="theme-btn">Paper</button>
+          <a href="../index.html#work" class="btn btn-sm">All Work</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="case-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <a href="../index.html#work">Work</a>
+          <span>/</span>
+          <span>Mac Digital Wellbeing</span>
+        </nav>
+
+        <p class="section-index" style="color: #c86d3b">Case study · 01</p>
+        <h1 class="case-title">Mac Digital <em>Wellbeing</em></h1>
+        <p class="case-lead">
+          <em>A study in honest attribution.</em> A zero-sudo macOS menu bar app that pairs exact
+          foreground screen time with kernel nanojoule battery attribution, and publishes the
+          unmeasurable display and system residual instead of hiding it.
+        </p>
+
+        <dl class="case-meta-strip">
+          <div class="case-meta-cell">
+            <dt>Version / License</dt>
+            <dd>v0.3.0 / MIT</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>App &amp; Engine</dt>
+            <dd>Swift 6 + Blood 0.0.27</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>WASM Widget</dt>
+            <dd>2.0 KB gzipped (4.3 KB raw)</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Permissions</dt>
+            <dd>None (no sudo, no FDA, 0 net)</dd>
+          </div>
+        </dl>
+
+        <div class="case-gallery-2">
+          <figure class="case-figure">
+            <img
+              src="../assets/mdw-overview.png"
+              alt="Mac Digital Wellbeing Overview tab rendered from SwiftUI views showing Focus dial, 4.67 W live draw, and conservation check"
+              width="394"
+              height="500"
+              fetchpriority="high"
+            />
+            <figcaption>Plate 01: Overview tab rendered from SwiftUI views (ImageRenderer, 2x) on a real session (5976 + 2574 + 0 = 8550 mWh).</figcaption>
+          </figure>
+          <figure class="case-figure">
+            <img
+              src="../assets/mdw-battery.png"
+              alt="Mac Digital Wellbeing Battery tab showing real wattage bars from samples.jsonl, voltage, current, GPU rail, and residual split"
+              width="394"
+              height="500"
+              loading="lazy"
+            />
+            <figcaption>Plate 02: Battery tab with measured system_load_mw bars, IOKit health (100.3%, 70 cycles), and GPU rail (0.15 W).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-content">
+        <h2>The problem</h2>
+        <p>
+          Apple gives iPhone users clear Screen Time and per-app battery percentages. On macOS,
+          Activity Monitor offers an abstract Energy Impact score that belongs to no physical unit,
+          cannot be summed against battery drain, and resets on reboot.
+        </p>
+
+        <h2>The constraint</h2>
+        <p>
+          macOS does not expose physical per-app watt-meters for the backlight, Wi-Fi radio,
+          speakers, or shared DRAM. Pretending those watts belong to whichever app happens to be in
+          front produces confident nonsense. Every ledger balances explicitly:
+        </p>
+        <p class="mono">attributed_apps_mWh + display_system_residual_mWh + sleep_drain_mWh = total_drain_mWh</p>
+
+        <h2>The engine</h2>
+        <p>
+          A native Swift 6 collector samples IOKit battery state, userspace IOReport GPU rails, and
+          kernel <code>proc_pid_rusage(RUSAGE_INFO_V6)</code> nanojoules into an owner-only
+          <code>0600</code> local JSONL file. A 747 KB native <strong>Blood 0.0.27</strong> engine
+          (and matching 2.0 KB gzipped WASM32 build) computes the ledger with integer math. Its
+          randomized <code>std.Tape</code> property tests prove integer bookkeeping that always
+          sums, not a physical meter, and the site says so explicitly.
+        </p>
+
+        <h2>The interface</h2>
+        <p>
+          Four plates in one quiet menu bar window: Overview, Battery, Focus, and Admin. No settings
+          maze, no onboarding tour, no cloud account, and no Electron runtime. Interactive tabs and
+          the live Blood WASM conservation simulator run on the
+          <a href="https://satyamkumar.me/mac-digital-wellbeing/">dedicated product site</a>.
+        </p>
+
+        <h2>The numbers</h2>
+        <dl class="case-meta-strip">
+          <div class="case-meta-cell">
+            <dt>App Archive</dt>
+            <dd>672 KB zip</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Live WASM</dt>
+            <dd>2.0 KB gzipped</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Local Log</dt>
+            <dd>0600 perms · 20 MB cap</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Network Calls</dt>
+            <dd>0 (MIT open source)</dd>
+          </div>
+        </dl>
+
+        <h2>What's next</h2>
+        <p>
+          Planned for v0.4: Developer ID notarization (external dependency, $99/yr Apple Developer
+          Program; currently ad-hoc signed) and multi-day trend digests stored strictly in the same
+          local <code>0600</code> file.
+        </p>
+
+        <div class="plate-actions">
+          <a href="https://satyamkumar.me/mac-digital-wellbeing/" class="btn btn-primary">Live site</a>
+          <a href="https://github.com/Satyamjha108/mac-digital-wellbeing" target="_blank" rel="noopener noreferrer" class="btn">Source</a>
+          <a href="https://github.com/Satyamjha108/mac-digital-wellbeing/releases/latest" target="_blank" rel="noopener noreferrer" class="btn">Releases</a>
+          <a href="./tare-suite.html" class="btn" style="border-top: 2px solid #d4962a">Next: Tare Suite</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <span class="footer-note">Satyam Kumar / Case Study: Mac Digital Wellbeing</span>
+        <ul class="footer-links">
+          <li><a href="../index.html">Portfolio</a></li>
+          <li><a href="./tare-suite.html">Tare Suite</a></li>
+          <li><a href="./phone-link-mac.html">Phone Link</a></li>
+          <li><a href="./maclink-hotspot.html">MacLink</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="../vendor/gsap.min.js" defer></script>
+    <script src="../vendor/ScrollTrigger.min.js" defer></script>
+    <script src="../js/app.js" type="module"></script>
+    <script src="../kinetic.js" defer></script>
+  </body>
+</html>
