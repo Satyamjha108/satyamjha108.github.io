@@ -141,7 +141,7 @@ def main() -> int:
         "App Developer",
         "AI-First Developer",
         "Photographer",
-        "Magic happens behind the doors",
+        "The workshop behind the doors",
         "Let's go back in time",
         "Start a project",
         "See my work",
