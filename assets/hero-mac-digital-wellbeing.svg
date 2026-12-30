@@ -1,54 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 756" width="1344" height="756">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#070B11"/>
-      <stop offset="55%" stop-color="#0E1525"/>
-      <stop offset="100%" stop-color="#14102A"/>
-    </linearGradient>
-    <radialGradient id="g1" cx="18%" cy="18%" r="48%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g2" cx="84%" cy="15%" r="46%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#34D399"/>
-      <stop offset="50%" stop-color="#22D3EE"/>
-      <stop offset="100%" stop-color="#A78BFA"/>
-    </linearGradient>
-  </defs>
-  <rect width="1344" height="756" fill="url(#bg)"/>
-  <rect width="1344" height="756" fill="url(#g1)"/>
-  <rect width="1344" height="756" fill="url(#g2)"/>
-  <rect x="86" y="78" width="1172" height="600" rx="34" fill="#0B111E" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
-  <circle cx="136" cy="126" r="9" fill="#FB7185"/>
-  <circle cx="168" cy="126" r="9" fill="#FBBF24"/>
-  <circle cx="200" cy="126" r="9" fill="#34D399"/>
-  <rect x="970" y="109" width="240" height="34" rx="17" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.5"/>
-  <text x="1090" y="132" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" font-weight="700">BLOOD 0.0.27 VERIFIED</text>
-  <line x1="86" y1="168" x2="1258" y2="168" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>
-  <text x="140" y="256" fill="#FFFFFF" font-family="-apple-system, Inter, sans-serif" font-size="56" font-weight="800">Mac Digital Wellbeing</text>
-  <text x="140" y="306" fill="#94A3B8" font-family="-apple-system, Inter, sans-serif" font-size="25">Screen Time + Calibrated Nanojoule Battery Attribution · Zero sudo</text>
-  <!-- Ring Chart -->
-  <circle cx="280" cy="492" r="108" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="24"/>
-  <circle cx="280" cy="492" r="108" fill="none" stroke="#10B981" stroke-width="24" stroke-dasharray="450 230" stroke-linecap="round" transform="rotate(-90 280 492)"/>
-  <circle cx="280" cy="492" r="108" fill="none" stroke="#F59E0B" stroke-width="24" stroke-dasharray="180 500" stroke-dashoffset="-465" stroke-linecap="round" transform="rotate(-90 280 492)"/>
-  <text x="280" y="488" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, Inter, sans-serif" font-size="54" font-weight="800">100</text>
-  <text x="280" y="524" text-anchor="middle" fill="#34D399" font-family="ui-monospace, monospace" font-size="16" font-weight="700">CONSERVED</text>
-  <!-- Bars -->
-  <text x="480" y="410" fill="#F2F6FF" font-family="-apple-system, Inter, sans-serif" font-size="22" font-weight="600">Antigravity (Active)</text>
-  <text x="1196" y="410" text-anchor="end" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="22" font-weight="700">66.1%</text>
-  <rect x="480" y="424" width="716" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.08"/>
-  <rect x="480" y="424" width="473" height="22" rx="11" fill="#10B981"/>
-  <text x="480" y="492" fill="#F2F6FF" font-family="-apple-system, Inter, sans-serif" font-size="22" font-weight="600">Display &amp; System (Base)</text>
-  <text x="1196" y="492" text-anchor="end" fill="#FCD34D" font-family="ui-monospace, monospace" font-size="22" font-weight="700">30.5%</text>
-  <rect x="480" y="506" width="716" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.08"/>
-  <rect x="480" y="506" width="218" height="22" rx="11" fill="#F59E0B"/>
-  <text x="480" y="574" fill="#F2F6FF" font-family="-apple-system, Inter, sans-serif" font-size="22" font-weight="600">Safari Web Content (Bg)</text>
-  <text x="1196" y="574" text-anchor="end" fill="#67E8F9" font-family="ui-monospace, monospace" font-size="22" font-weight="700">2.9%</text>
-  <rect x="480" y="588" width="716" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.08"/>
-  <rect x="480" y="588" width="38" height="22" rx="11" fill="#06B6D4"/>
-  <rect x="140" y="636" width="1060" height="4" rx="2" fill="url(#accent)" opacity="0.7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#11110E"/>
+  <rect x="44" y="44" width="1112" height="542" fill="#181713" stroke="#2F2D25" stroke-width="2"/>
+  <rect x="44" y="44" width="1112" height="5" fill="#C86D3B"/>
+  <rect x="92" y="96" width="14" height="14" fill="#C86D3B"/>
+  <text x="120" y="109" fill="#B8B3A5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" font-weight="600" letter-spacing="3">MACOS UTILITY · ZERO SUDO · ZERO CLOUD</text>
+  <text x="1108" y="109" text-anchor="end" fill="#6FA07E" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" font-weight="600">v0.3.0 · BLOOD 0.0.27</text>
+  <line x1="92" y1="138" x2="1108" y2="138" stroke="#2F2D25" stroke-width="2"/>
+  <text x="92" y="232" fill="#EAE6DC" font-family="Georgia, serif" font-size="68" font-weight="500">Mac Digital Wellbeing</text>
+  <text x="92" y="286" fill="#B8B3A5" font-family="Georgia, serif" font-style="italic" font-size="30">A ledger for every watt and minute — kept on your Mac, by your Mac.</text>
+  <!-- Risograph segmented ledger bar -->
+  <rect x="92" y="346" width="670" height="44" fill="#5F8F6D"/>
+  <rect x="766" y="346" width="308" height="44" fill="#D4962A"/>
+  <rect x="1078" y="346" width="30" height="44" fill="#2E6FA3"/>
+  <rect x="92" y="418" width="14" height="14" fill="#5F8F6D"/>
+  <text x="116" y="431" fill="#EAE6DC" font-family="ui-monospace, monospace" font-size="17">Apps 66.1%</text>
+  <rect x="300" y="418" width="14" height="14" fill="#D4962A"/>
+  <text x="324" y="431" fill="#EAE6DC" font-family="ui-monospace, monospace" font-size="17">Display &amp; System Residual 30.5%</text>
+  <rect x="710" y="418" width="14" height="14" fill="#2E6FA3"/>
+  <text x="734" y="431" fill="#EAE6DC" font-family="ui-monospace, monospace" font-size="17">Sleep Drain 2.9%</text>
+  <line x1="92" y1="482" x2="1108" y2="482" stroke="#2F2D25" stroke-width="2"/>
+  <text x="92" y="530" fill="#8B877B" font-family="ui-monospace, monospace" font-size="18">Swift 6.4 · Blood 0.0.27 (747 KB) · WASM32 (2.0 KB gz) · MIT</text>
+  <rect x="968" y="514" width="22" height="22" fill="#C86D3B"/>
+  <rect x="996" y="514" width="22" height="22" fill="#5F8F6D"/>
+  <rect x="1024" y="514" width="22" height="22" fill="#D4962A"/>
+  <rect x="1052" y="514" width="22" height="22" fill="#2E6FA3"/>
+  <rect x="1080" y="514" width="22" height="22" fill="#C84B3E"/>
 </svg>
