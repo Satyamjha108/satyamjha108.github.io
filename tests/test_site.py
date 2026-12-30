@@ -194,6 +194,11 @@ def main() -> int:
     if cname != "satyamkumar.me":
         errors.append(f"[DOMAIN] CNAME expected 'satyamkumar.me', got '{cname}'")
 
+    if "https://satyamkumar.me/assets/og-studio.png" not in idx:
+        errors.append("[SEO] index.html og:image must point to dedicated og-studio.png")
+    if not (ROOT / "assets/og-studio.png").is_file():
+        errors.append("[SEO] assets/og-studio.png missing on disk")
+
     if errors:
         print(f"TEST SUITE FAILED ({len(errors)} issues):")
         for e in errors:
