@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-FColLIdv3PFsI+2WXbjhSMGHBX4Fg/taNwxCi0LZhdE='; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#11110e">
+  <title>404: Page Not Found | Satyam Kumar</title>
+  <style>
+    :root { color-scheme: dark light; --bg:#11110e; --ink:#eae6dc; --muted:#a39e91; --glass:rgba(38,36,30,.72); --line:rgba(234,230,220,.15); --accent:#c86d3b; --trace:#c8c0af; }
+    @media (prefers-color-scheme: light) { :root { --bg:#ece7dc; --ink:#171612; --muted:#625e54; --glass:rgba(255,255,255,.62); --line:rgba(23,22,18,.14); --accent:#a94f25; --trace:#514c42; } }
+    @supports (color: light-dark(black, white)) { :root { --bg:light-dark(#11110e,#ece7dc); --ink:light-dark(#eae6dc,#171612); --muted:light-dark(#a39e91,#625e54); --glass:light-dark(rgba(38,36,30,.72),rgba(255,255,255,.62)); --line:light-dark(rgba(234,230,220,.15),rgba(23,22,18,.14)); --accent:light-dark(#c86d3b,#a94f25); --trace:light-dark(#c8c0af,#514c42); } }
+    * { box-sizing:border-box; }
+    body { margin:0; min-block-size:100dvh; display:grid; place-items:center; padding:clamp(1rem,4vw,3rem); color:var(--ink); background:var(--bg); font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { inline-size:min(100%,46rem); padding:clamp(1.25rem,5vw,3rem); border:1px solid var(--line); border-radius:1.5rem; background:var(--glass); -webkit-backdrop-filter:blur(20px) saturate(140%); backdrop-filter:blur(20px) saturate(140%); }
+    .eyebrow, pre, .links a, .hint { font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; }
+    .eyebrow { color:var(--accent); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { margin:.4rem 0; font:clamp(3.5rem,15vw,7rem)/.95 Georgia,serif; letter-spacing:-.07em; }
+    h2 { margin:1.2rem 0 .4rem; font:clamp(1.7rem,5vw,2.4rem)/1.1 Georgia,serif; }
+    p { color:var(--muted); }
+    pre { margin:1.5rem 0; padding:1rem; overflow-wrap:anywhere; white-space:pre-wrap; color:var(--trace); background:color-mix(in srgb,var(--bg) 72%,transparent); border:1px solid var(--line); border-radius:.8rem; font-size:clamp(.72rem,2.5vw,.88rem); }
+    .links { display:flex; flex-wrap:wrap; gap:.65rem; margin-block:1rem; }
+    .links a { min-block-size:2.75rem; display:inline-flex; align-items:center; padding:.55rem .85rem; border:1px solid var(--line); border-radius:999px; color:var(--ink); text-decoration:none; }
+    .links a:hover { border-color:var(--accent); color:var(--accent); }
+    a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .hint { margin-block:1.4rem 0; font-size:.82rem; }
+    kbd { padding:.15rem .4rem; border:1px solid var(--line); border-radius:.35rem; color:var(--ink); }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Kernel report · route 404</div>
+    <h1>404</h1>
+    <h2>This page took a wrong turn in the call stack.</h2>
+    <p>It wandered off. The rest of the site is still compiling, more or less.</p>
+    <pre aria-label="Blood-style stack trace">thread 'main' panicked at 'route not found'
+  in /routes/404.blood:404:1
+  at resolve_path() -> None
+  note: the bug is probably between the chair and the keyboard</pre>
+    <div class="eyebrow">Choose a stable process</div>
+    <nav class="links" aria-label="Site links">
+      <a href="/">Home</a>
+      <a href="/mac-digital-wellbeing/">Mac Digital Wellbeing</a>
+      <a href="/maclink-hotspot/">MacLink Hotspot</a>
+      <a href="/phone-link-mac/">Phone Link for Mac</a>
+      <a href="/tare-mac/">Tare Suite</a>
+    </nav>
+    <p class="hint" id="status">Press <kbd>R</kbd> to reboot this route and return home.</p>
+  </main>
+  <script>
+    document.addEventListener('keydown', (event) => {
+      if (event.key.toLowerCase() !== 'r' || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+      document.getElementById('status').textContent = 'Rebooting route...';
+      window.location.assign('/');
+    });
+  </script>
+</body>
+</html>
