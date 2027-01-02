@@ -19,6 +19,7 @@
 [data-brand="maclink"]   { --lg-a: #f04a2e; --lg-b: #32ade6; --lg-c: #f59e0b; --lg-accent: #f04a2e; }
 [data-brand="phonelink"] { --lg-a: #3b82f6; --lg-b: #a78bfa; --lg-c: #34d399; --lg-accent: #3b82f6; }
 [data-brand="tare"]      { --lg-a: #e89c28; --lg-b: #34d399; --lg-c: #38bdf8; --lg-accent: #e89c28; }
+[data-brand="portage"]   { --lg-a: #4db6ac; --lg-b: #38bdf8; --lg-c: #34d399; --lg-accent: #429990; }
 
 /* Light + explicit theme overrides */
 @media (prefers-color-scheme: light) {
@@ -118,6 +119,7 @@ body::before {
 .j-violet    { --j-top: #b48eff; --j-bot: #7c3aed; }
 .j-cyan      { --j-top: #56ccf2; --j-bot: #0284c7; }
 .j-rose      { --j-top: #ff6b81; --j-bot: #e11d48; }
+.j-verdigris { --j-top: #5ecbc0; --j-bot: #2f7d75; }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {

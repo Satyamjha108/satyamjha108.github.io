@@ -8,11 +8,12 @@
     wellbeing: { n: 2, name: 'Mac Digital Wellbeing', url: 'https://satyamkumar.me/mac-digital-wellbeing/', stack: 'Swift 6, IOKit, Blood 0.0.27 (2.0 KB WASM)' },
     maclink:   { n: 3, name: 'MacLink Hotspot', url: 'https://satyamkumar.me/maclink-hotspot/', stack: 'SwiftUI, AWDL/USB/LAN, C Proxy, Kotlin, Blood FSM' },
     phonelink: { n: 4, name: 'Phone Link for Mac', url: 'https://satyamkumar.me/phone-link-mac/', stack: 'SwiftUI, CryptoKit X25519/AES-256-GCM, BLE GATT, Kotlin' },
-    tare:      { n: 5, name: 'Tare Suite', url: 'https://satyamkumar.me/tare-mac/', stack: 'Swift 6, CLI, Kotlin, Dry-Run Cache Analyzer' }
+    tare:      { n: 5, name: 'Tare Suite', url: 'https://satyamkumar.me/tare-mac/', stack: 'Swift 6, CLI, Kotlin, Dry-Run Cache Analyzer' },
+    portage:   { n: 6, name: 'Portage', url: 'https://satyamkumar.me/portage/', stack: 'SwiftUI, CLI, C, Android USB MTP' }
   };
   const KEYS = Object.keys(SITES);
   const CMDS = ['help', 'whoami', 'ls', 'projects', 'stack', 'stats', 'open', 'theme', 'sfx', 'replay', 'sudo', 'clear', 'exit'];
-  const TOY_LABELS = { portfolio: 'sys.live', wellbeing: 'mWh.check', maclink: '5-mode.net', phonelink: 'x25519.step', tare: 'cache.dry' };
+  const TOY_LABELS = { portfolio: 'sys.live', wellbeing: 'mWh.check', maclink: '5-mode.net', phonelink: 'x25519.step', tare: 'cache.dry', portage: 'mtp.info' };
   const brand = (document.documentElement.dataset.brand || document.body?.dataset.brand || 'portfolio').toLowerCase();
   const activeBrand = SITES[brand] ? brand : 'portfolio';
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -319,6 +320,10 @@
         toyEl.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => { stopToyLoops(); show(+b.dataset.s); tick(700, 0.022); }));
         toyEl.querySelector('#pl-rep').addEventListener('click', replay);
         autoReplay ? replay() : show(3);
+      } else if (activeBrand === 'portage') {
+        toyEl.replaceChildren(toyHeader('Android file transfer'),
+          make('div', { class: 'pg-stat' }, 'Connect over USB, unlock Android and choose File Transfer (MTP).'),
+          make('div', { class: 'pg-stat pg-mono' }, 'macOS 14+ / arm64'));
       } else {
         const items = [['~/Library/Caches', 12.4], ['Ollama Blobs', 18.6], ['Xcode DerivedData', 14.2]];
         toyEl.replaceChildren(
@@ -453,7 +458,7 @@
       else if (btn.dataset.act === 'toy') toggleToy();
       else if (btn.dataset.act === 'sfx') setSfx(!sfxOn);
     });
-    modeEl.addEventListener('click', () => toast('Keys: j/k scroll | g/G top/end | 1-5 sites | ~ or / shell | t toy', 3200));
+    modeEl.addEventListener('click', () => toast(`Keys: j/k scroll | g/G top/end | 1-${KEYS.length} sites | ~ or / shell | t toy`, 3200));
     shellEl.querySelector('[data-act="close-shell"]').addEventListener('click', () => toggleShell(false));
     document.addEventListener('copy', () => { toast('Copied to clipboard'); tick(820, 0.028); });
 
@@ -484,8 +489,8 @@
       else if (e.key === 'j' || e.key === 'k') { window.scrollBy({ top: e.key === 'j' ? 220 : -220, behavior: reduced() ? 'auto' : 'smooth' }); }
       else if (e.key === 'g') { window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); }
       else if (e.key === 'G') { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduced() ? 'auto' : 'smooth' }); }
-      else if (e.key === '?') { toast('Keys: j/k scroll | g/G top/end | 1-5 sites | / or ~ shell | t toy', 3400); }
-      else if (e.key >= '1' && e.key <= '5') {
+      else if (e.key === '?') { toast(`Keys: j/k scroll | g/G top/end | 1-${KEYS.length} sites | / or ~ shell | t toy`, 3400); }
+      else if (/^[1-9]$/.test(e.key) && +e.key <= KEYS.length) {
         const key = KEYS[+e.key - 1];
         if (key === activeBrand) toast(`Already on [${e.key}] ${SITES[key].name}`);
         else { toast(`Jumping to [${e.key}] ${SITES[key].name}...`); setTimeout(() => { window.location.href = SITES[key].url; }, 180); }

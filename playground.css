@@ -18,6 +18,7 @@
 [data-brand="maclink"]   { --pg-acc: #f04a2e; }
 [data-brand="phonelink"] { --pg-acc: #3b82f6; }
 [data-brand="tare"]      { --pg-acc: #e89c28; }
+[data-brand="portage"]   { --pg-acc: #4db6ac; }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
