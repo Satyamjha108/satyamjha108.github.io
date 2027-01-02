@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
+    />
+    <title>Portage Case Study | Satyam Kumar</title>
+    <meta
+      name="description"
+      content="How Portage transfers large files between Android and macOS over USB with Swift 6, C11 and libusb."
+    />
+    <link rel="canonical" href="https://satyamkumar.me/work/portage.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Portage Case Study | Satyam Kumar" />
+    <meta
+      property="og:description"
+      content="How Portage transfers large files between Android and macOS over USB with Swift 6, C11 and libusb."
+    />
+    <meta property="og:url" content="https://satyamkumar.me/work/portage.html" />
+    <meta property="og:image" content="https://satyamkumar.me/portage/og.png" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../kinetic.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Portage: Android file transfer over USB",
+        "author": {
+          "@type": "Person",
+          "name": "Satyam Kumar",
+          "url": "https://satyamkumar.me/"
+        },
+        "datePublished": "2027-01-02",
+        "dateModified": "2027-01-02",
+        "mainEntityOfPage": "https://satyamkumar.me/work/portage.html",
+        "image": "https://satyamkumar.me/portage/og.png"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://satyamkumar.me/" },
+          { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://satyamkumar.me/#work" },
+          { "@type": "ListItem", "position": 3, "name": "Portage", "item": "https://satyamkumar.me/work/portage.html" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="../index.html" class="wordmark">
+          <span class="wordmark-mark" aria-hidden="true"></span>
+          <span>Satyam Kumar</span>
+        </a>
+        <div class="header-actions">
+          <button type="button" id="theme-toggle" class="theme-btn">Paper</button>
+          <a href="../index.html#work" class="btn btn-sm">All Work</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="case-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <a href="../index.html#work">Work</a>
+          <span>/</span>
+          <span>Portage</span>
+        </nav>
+
+        <p class="section-index" style="color: #429990">Case study · 05</p>
+        <h1 class="case-title"><em>Portage</em></h1>
+        <p class="case-lead">
+          <em>From the camera roll to the editing desk.</em> Portage puts the phone’s storage
+          beside a Mac folder so you can copy footage over USB without installing an Android app.
+        </p>
+
+        <dl class="case-meta-strip">
+          <div class="case-meta-cell">
+            <dt>Version / License</dt>
+            <dd>v0.1.0 / MIT</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Interface</dt>
+            <dd>Swift 6 / SwiftUI / CLI</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Transport</dt>
+            <dd>C11 / libusb / MTP</dd>
+          </div>
+          <div class="case-meta-cell">
+            <dt>Mac</dt>
+            <dd>Apple Silicon / macOS 14+</dd>
+          </div>
+        </dl>
+
+        <figure class="case-figure">
+          <img src="../assets/hero-portage.svg" alt="Portage connects a Mac and an Android phone over USB" width="1200" height="630" fetchpriority="high" />
+          <figcaption>Plate 01: A direct USB connection carries file data in both directions.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-content">
+        <h2>The problem</h2>
+        <p>A phone can charge while its files stay invisible to the Mac. Android may be locked,
+          USB may be set to charging only, or a camera service may already hold the interface.
+          Each case calls for a different next step.</p>
+
+        <h2>The interface</h2>
+        <p>Unlock the phone and choose File Transfer. The sidebar lists the storage volumes
+          Android reports. Camera opens <code>/DCIM/Camera</code> in one step. If the macOS
+          camera service holds the connection, Portage asks before releasing it.</p>
+
+        <h2>The engine</h2>
+        <p>The Swift app and command line tool share a C11 transport built on libusb.
+          The transfer engine tracks sizes with 64-bit counters and streams a file in chunks,
+          keeping a multi-gigabyte recording out of memory as a single allocation.</p>
+
+        <h2>When the cable comes loose</h2>
+        <p>Resume depends on the phone’s support for partial reads. When a local copy already
+          exists, you can also keep both files, replace the local file or skip the download.
+          The product site simulates an interrupted transfer so you can try the controls.</p>
+        <p>The v0.1.0 build is ad-hoc signed and has not been notarized by Apple.</p>
+
+        <div class="plate-actions">
+          <a href="https://satyamkumar.me/portage/" class="btn btn-primary">Live site</a>
+          <a href="https://github.com/Satyamjha108/portage" target="_blank" rel="noopener noreferrer" class="btn">Source</a>
+          <a href="https://github.com/Satyamjha108/portage/releases/latest" target="_blank" rel="noopener noreferrer" class="btn">Releases</a>
+          <a href="./tare-suite.html" class="btn" style="border-top: 2px solid #d4962a">Next: Tare Suite</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <span class="footer-note">Satyam Kumar / Case Study: Portage</span>
+        <ul class="footer-links">
+          <li><a href="../index.html">Portfolio</a></li>
+          <li><a href="./tare-suite.html">Tare Suite</a></li>
+          <li><a href="./phone-link-mac.html">Phone Link</a></li>
+          <li><a href="./maclink-hotspot.html">MacLink</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="../vendor/gsap.min.js" defer></script>
+    <script src="../vendor/ScrollTrigger.min.js" defer></script>
+    <script src="../js/app.js" type="module"></script>
+    <script src="../kinetic.js" defer></script>
+  </body>
+</html>

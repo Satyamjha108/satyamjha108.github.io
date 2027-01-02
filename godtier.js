@@ -6,6 +6,7 @@
 import { PROJECTS, OPEN_SOURCE_PRS } from "./js/data.js";
 
 const PALETTES = [
+  { id: "verdigris", name: "Verdigris", swatch: "#429990" },
   { id: "darkroom", name: "Darkroom", swatch: "#d47b4a" },
   { id: "paper", name: "Paper", swatch: "#f7f4ec" },
   { id: "matcha", name: "Matcha", swatch: "#7ec26f" },
@@ -149,7 +150,7 @@ function initCmdK() {
   const input = el("input", {
     type: "text",
     class: "cmdk-input",
-    placeholder: "Search 22+ projects, themes, brew commands...",
+    placeholder: `Search ${PROJECTS.length} projects, themes, brew commands...`,
     autocomplete: "off",
     spellcheck: "false",
     "aria-label": "Filter commands",

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <title>Portage: USB file transfer between macOS and Android</title>
+  <rect width="1200" height="630" fill="#11110E"/>
+  <rect x="44" y="44" width="1112" height="542" fill="#181713" stroke="#2F2D25" stroke-width="2"/>
+  <rect x="44" y="44" width="1112" height="5" fill="#429990"/>
+  <rect x="92" y="96" width="14" height="14" fill="#429990"/>
+  <g font-family="ui-monospace, monospace" font-size="18" fill="#B8B3A5" letter-spacing="2">
+    <text x="120" y="109">MACOS UTILITY · USB FILE TRANSFER</text>
+    <text x="1108" y="109" text-anchor="end" fill="#4DB6AC">v0.1.0 · MIT</text>
+    <path d="M92 138H1108M92 478H1108" stroke="#35332D" stroke-width="2"/>
+    <text x="92" y="528">SWIFT 6 / C11 / LIBUSB</text>
+    <text x="1108" y="528" text-anchor="end">05 / VERDIGRIS</text>
+  </g>
+  <g font-family="Georgia, serif">
+    <text x="92" y="294" fill="#EAE6DC" font-size="100">Portage</text>
+    <text x="92" y="362" fill="#B8B3A5" font-size="32" font-style="italic">Android to Mac, over a cable.</text>
+  </g>
+  <g fill="none" stroke="#429990" stroke-width="10">
+    <path d="M640 240H836V360H640ZM738 360V400M692 400H784M978 206H1088V400H978ZM1016 373H1050"/>
+    <path d="M836 300H978" stroke-dasharray="10 9" stroke="#EAE6DC"/>
+  </g>
+</svg>

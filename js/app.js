@@ -1692,6 +1692,7 @@ function initCursorAndPreviews() {
 
   const PREVIEW_MAP = {
     "phone-link-mac": "./assets/hero-phonelink-mac.webp",
+    portage: "./assets/hero-portage.svg",
     "tare-suite": "./assets/mockup-macos-dashboard.webp",
     "maclink-hotspot": "./assets/hero-maclink-hotspot.webp",
     "campus-os": "./assets/hero-tare-suite.webp",

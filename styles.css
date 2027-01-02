@@ -3267,8 +3267,17 @@ body {
 /* The Shelf: 2x2 studio ecosystem grid */
 .studio-shelf {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.25rem;
+}
+
+.studio-shelf > .shelf-plate { grid-column: span 2; }
+.studio-shelf > .shelf-plate:nth-child(-n+2) { grid-column: span 3; }
+
+@media (max-width: 1050px) {
+  .studio-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .studio-shelf > .shelf-plate:nth-child(n) { grid-column: auto; }
+  .studio-shelf > .shelf-plate:last-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 720px) {

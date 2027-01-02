@@ -9,6 +9,18 @@
 
 /* === 2. Meta Astryx-inspired FULL-SURFACE semantic token palettes === */
 /* Every palette overrides surfaces, ink, borders, and accent with WCAG contrast. */
+:root[data-palette="verdigris"] {
+  color-scheme: dark;
+  --bg-void: #0d1117;
+  --bg-plane: #161b24;
+  --bg-panel: #1c222e;
+  --ink: #eef1f6;
+  --ink-muted: #8b96a9;
+  --rule: #303947;
+  --rule-strong: #5c6575;
+  --accent: #4db6ac;
+  --accent-ink: #0d1117;
+}
 :root[data-palette="darkroom"] {
   color-scheme: dark;
   --bg-void: #0c0c0a;

@@ -133,6 +133,17 @@ export const TIMELINE = [
 
 export const PROJECTS = [
   {
+    id: "portage",
+    year: "2027",
+    title: "Portage",
+    discipline: "App Development",
+    category: "app",
+    stack: "Swift 6 / C11 / libusb",
+    summary: "Browse Android storage over USB from macOS, stream large files and resume interrupted downloads on supported devices.",
+    href: "./work/portage.html",
+    repo: "https://github.com/Satyamjha108/portage",
+  },
+  {
     id: "phone-link-mac",
     year: "2026",
     title: "Phone Link for Mac",

@@ -38,6 +38,7 @@
   const hist = []; let hIdx = -1;
   const startedAt = Date.now();
   const PALETTES = [
+    { id: 'verdigris', color: '#429990', label: 'Verdigris' },
     { id: 'darkroom', color: '#d47b4a', label: 'Darkroom' },
     { id: 'paper', color: '#f7f4ec', label: 'Paper' },
     { id: 'matcha', color: '#7ec26f', label: 'Matcha' },

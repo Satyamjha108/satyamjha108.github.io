@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 CASE_STUDIES = [
+    "work/portage.html",
     "work/mac-digital-wellbeing.html",
     "work/phone-link-mac.html",
     "work/tare-suite.html",
@@ -19,6 +20,7 @@ CASE_STUDIES = [
 ]
 
 REQUIRED_FILES = [
+    "assets/hero-portage.svg",
     "index.html",
     "styles.css",
     "privacy.html",
