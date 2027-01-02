@@ -39,6 +39,9 @@ function applyFullPalette(id) {
     document.querySelectorAll("[data-gt-palette]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.gtPalette === valid);
     });
+    document.querySelectorAll(".pg-swatch").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.paletteBtn === valid);
+    });
   };
   if (typeof document.startViewTransition === "function" && !reducedMotion()) {
     document.startViewTransition(commit);
@@ -139,6 +142,8 @@ function initCmdK() {
   const dialog = el("dialog", {
     id: "cmdk-dialog",
     class: "cmdk-dialog",
+    role: "dialog",
+    "aria-modal": "true",
     "aria-label": "Command palette",
   });
   const input = el("input", {

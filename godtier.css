@@ -475,7 +475,7 @@ body,
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 24ch;
+  max-width: 30ch;
 }
 .cmdk-foot {
   display: flex;
