@@ -1,0 +1,500 @@
+/* godtier.css — Astryx full-surface themes + Unslop Bento + 21st.dev Cmd+K + Hairline Bridge */
+
+/* === 1. View-Transition crossfade on theme swaps (progressive enhancement) === */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* === 2. Meta Astryx-inspired FULL-SURFACE semantic token palettes === */
+/* Every palette overrides surfaces, ink, borders, and accent with WCAG contrast. */
+:root[data-palette="darkroom"] {
+  color-scheme: dark;
+  --bg-void: #0c0c0a;
+  --bg-plane: #141310;
+  --bg-panel: #1a1814;
+  --ink: #ece8de;
+  --ink-muted: #aaa496;
+  --rule: #2d2a23;
+  --rule-strong: #474237;
+  --accent: #d47b4a;
+  --accent-ink: #0c0c0a;
+}
+:root[data-palette="paper"] {
+  color-scheme: light;
+  --bg-void: #f7f4ec;
+  --bg-plane: #efeae0;
+  --bg-panel: #fbf9f4;
+  --ink: #181612;
+  --ink-muted: #5a554c;
+  --rule: #d9d2c4;
+  --rule-strong: #b8ae9c;
+  --accent: #9c4a2d;
+  --accent-ink: #fbf9f4;
+}
+:root[data-palette="matcha"] {
+  color-scheme: dark;
+  --bg-void: #0c120e;
+  --bg-plane: #131c16;
+  --bg-panel: #18241c;
+  --ink: #eaf1ea;
+  --ink-muted: #98ab9b;
+  --rule: #26362b;
+  --rule-strong: #3c5443;
+  --accent: #7ec26f;
+  --accent-ink: #0c120e;
+}
+:root[data-palette="chocolate"] {
+  color-scheme: dark;
+  --bg-void: #140f0c;
+  --bg-plane: #1d1511;
+  --bg-panel: #251b16;
+  --ink: #f0e6de;
+  --ink-muted: #b5a193;
+  --rule: #382a23;
+  --rule-strong: #544036;
+  --accent: #de9b68;
+  --accent-ink: #140f0c;
+}
+:root[data-palette="butter"] {
+  color-scheme: light;
+  --bg-void: #fcf6e4;
+  --bg-plane: #f3ead0;
+  --bg-panel: #fffbf0;
+  --ink: #221b0f;
+  --ink-muted: #665941;
+  --rule: #dfd3b0;
+  --rule-strong: #c2b285;
+  --accent: #a65214;
+  --accent-ink: #fffbf0;
+}
+:root[data-palette="stone"] {
+  color-scheme: dark;
+  --bg-void: #121211;
+  --bg-plane: #191918;
+  --bg-panel: #20201e;
+  --ink: #ededea;
+  --ink-muted: #a3a39d;
+  --rule: #2f2f2c;
+  --rule-strong: #4a4a45;
+  --accent: #d4cdc0;
+  --accent-ink: #121211;
+}
+:root[data-palette="y2k"] {
+  color-scheme: dark;
+  --bg-void: #080d1a;
+  --bg-plane: #0f172a;
+  --bg-panel: #152038;
+  --ink: #eaf2ff;
+  --ink-muted: #8ea5c8;
+  --rule: #233354;
+  --rule-strong: #374f80;
+  --accent: #4cc2ff;
+  --accent-ink: #080d1a;
+}
+
+/* Smooth palette surfaces without transition: all */
+body,
+.site-header,
+.bento-card,
+.cmdk-dialog {
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+/* === 3. Unslopped Builder OS Bento Deck + 1px Spotlight Border Sheen === */
+.bento-band {
+  padding-block: 48px;
+  border-top: 1px solid var(--rule);
+}
+.bento-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.bento-kicker {
+  display: inline-block;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.bento-title {
+  margin: 0;
+  font-family: var(--font-serif, "Newsreader", Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+  line-height: 1.08;
+  color: var(--ink);
+}
+.bento-cmdk-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-panel);
+  color: var(--ink);
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 160ms ease, transform 140ms ease;
+}
+.bento-cmdk-btn:hover {
+  border-color: var(--accent);
+}
+.bento-cmdk-btn:active {
+  transform: scale(0.98);
+}
+.bento-kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-plane);
+  color: var(--ink-muted);
+  font-size: 10.5px;
+}
+
+/* Strict 8px rhythm, zero card-in-card nesting */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  --bmx: 50%;
+  --bmy: 50%;
+}
+.bento-card {
+  position: relative;
+  padding: 20px;
+  border: 1px solid var(--rule);
+  background: var(--bg-panel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+}
+/* Safari-safe 1px spotlight border sheen using mask-composite: exclude + -webkit-mask-composite: xor */
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--cmx, -200px) var(--cmy, -200px),
+    var(--accent),
+    transparent 62%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 220ms ease;
+}
+@media (hover: hover) {
+  .bento-grid:hover .bento-card::before {
+    opacity: 0.9;
+  }
+}
+
+.bento-span-8 { grid-column: span 8; }
+.bento-span-4 { grid-column: span 4; }
+.bento-span-6 { grid-column: span 6; }
+@media (max-width: 900px) {
+  .bento-span-8, .bento-span-4, .bento-span-6 { grid-column: span 12; }
+}
+
+.bento-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+.bento-label {
+  color: var(--ink);
+  font-weight: 500;
+}
+.bento-badge {
+  padding: 2px 6px;
+  border: 1px solid var(--rule-strong);
+  font-size: 10px;
+  color: var(--accent);
+}
+.bento-copy {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.bento-copy strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Astryx theme buttons inside Bento */
+.palette-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.palette-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-plane);
+  color: var(--ink);
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 11px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 150ms ease, transform 140ms ease;
+}
+.palette-pill:hover {
+  border-color: var(--accent);
+}
+.palette-pill:active {
+  transform: scale(0.97);
+}
+.palette-pill.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg-plane));
+}
+.palette-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+/* One-click install snippets */
+.install-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.install-btn {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--rule);
+  background: var(--bg-plane);
+  color: var(--ink);
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 150ms ease;
+}
+.install-btn:hover {
+  border-color: var(--accent);
+}
+.install-btn span:last-child {
+  color: var(--accent);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+/* === 4. Hairline Isometric macOS <-> Android Bridge SVG === */
+.bridge-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  color: var(--ink);
+  --bx: 0;
+  --by: 0;
+}
+.br-layer {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.br-mac {
+  transform: translate3d(calc(var(--bx) * -6px), calc(var(--by) * -4px), 0);
+}
+.br-android {
+  transform: translate3d(calc(var(--bx) * 6px), calc(var(--by) * 4px), 0);
+}
+.br-wire {
+  stroke-dasharray: 6 10;
+  animation: br-flow 2.8s linear infinite;
+}
+.br-wire-rev {
+  stroke-dasharray: 5 12;
+  animation: br-flow-rev 3.4s linear infinite;
+}
+@keyframes br-flow {
+  from { stroke-dashoffset: 32; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes br-flow-rev {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 34; }
+}
+.br-label {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  fill: var(--ink-muted);
+}
+.br-label-strong {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 10.5px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+/* Live stats mini-grid */
+.bento-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.bento-stat-num {
+  display: block;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.bento-stat-key {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+/* === 5. Native <dialog> Cmd+K Command Palette (21st.dev / Raycast-grade) === */
+.cmdk-dialog {
+  width: min(620px, calc(100vw - 24px));
+  max-height: min(520px, 78vh);
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-panel);
+  color: var(--ink);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.cmdk-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.cmdk-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.cmdk-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.cmdk-prefix {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 12px;
+  color: var(--accent);
+}
+.cmdk-input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 13.5px;
+  min-width: 0;
+}
+.cmdk-input::placeholder {
+  color: var(--ink-muted);
+}
+.cmdk-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cmdk-group-label {
+  padding: 8px 10px 4px;
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.cmdk-item {
+  appearance: none;
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  font-family: var(--font-sans, "Instrument Sans", sans-serif);
+  font-size: 13.5px;
+}
+.cmdk-item[aria-selected="true"],
+.cmdk-item:hover {
+  background: var(--bg-plane);
+  border-color: var(--rule-strong);
+}
+.cmdk-item[aria-selected="true"] .cmdk-item-title {
+  color: var(--accent);
+}
+.cmdk-item-sub {
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 24ch;
+}
+.cmdk-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--rule);
+  background: var(--bg-plane);
+  font-family: var(--font-mono, "IBM Plex Mono", monospace);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .br-layer, .br-wire, .br-wire-rev, .bento-card::before {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

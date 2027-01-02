@@ -59,25 +59,23 @@ body::before {
     radial-gradient(58% 46% at 52% 94%, color-mix(in srgb, var(--lg-c) var(--lg-wash-b), transparent), transparent 72%);
 }
 
-/* Sticky frosted glass nav bar */
+/* Sticky frosted glass nav bar (light blur only on fixed chrome for smooth scrolling) */
 .glass-nav, .site-nav, header.sticky, nav.sticky, [data-glass-nav] {
   position: sticky; top: 0; z-index: 50;
   background: var(--lg-nav);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
   border-bottom: 0.5px solid var(--lg-border);
   box-shadow: inset 0 0.5px 0 var(--lg-rim), inset 0 -0.5px 0 var(--lg-rim-soft);
 }
 
-/* Frosted Liquid Glass cards + top-leading specular rim */
+/* Crisp hairline cards (zero heavy scroll-killing blur on content cards) */
 .glass-card, .card, [data-glass] {
   position: relative;
   background: var(--lg-surface);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
   border: 0.5px solid var(--lg-border);
   box-shadow: inset 0 1px 0 var(--lg-rim), inset 0.5px 0 0 var(--lg-rim-soft), var(--lg-shadow);
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, background-color 220ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease;
 }
 .glass-card::after, .card::after, [data-glass]::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
@@ -94,7 +92,8 @@ body::before {
 
 /* Tactile glass buttons */
 .glass-btn, .btn, button[data-glass] {
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+  touch-action: manipulation;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms ease;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(0, 0, 0, 0.14);
 }
 .glass-btn:hover, .btn:hover, button[data-glass]:hover {

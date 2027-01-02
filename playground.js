@@ -33,13 +33,38 @@
   const toyHeader = (title) => make('div', { class: 'pg-head' },
     make('span', { class: 'pg-title' }, title), make('button', { class: 'pg-x', 'data-close': '' }, 'x'));
 
-  let sfxOn = false, audioCtx = null, toastTimer = null, fpsRaf = null, stepTimer = null;
+  let sfxOn = false, audioCtx = null, lastTickAt = 0, toastTimer = null, fpsRaf = null, stepTimer = null;
   let shellOpen = false, toyOpen = false;
   const hist = []; let hIdx = -1;
   const startedAt = Date.now();
+  const PALETTES = [
+    { id: 'darkroom', color: '#d47b4a', label: 'Darkroom' },
+    { id: 'paper', color: '#f7f4ec', label: 'Paper' },
+    { id: 'matcha', color: '#7ec26f', label: 'Matcha' },
+    { id: 'chocolate', color: '#de9b68', label: 'Chocolate' },
+    { id: 'butter', color: '#fcf6e4', label: 'Butter' },
+    { id: 'stone', color: '#d4cdc0', label: 'Stone' },
+    { id: 'y2k', color: '#4cc2ff', label: 'Y2K' }
+  ];
+
+  function applyPalette(id) {
+    const valid = PALETTES.some((p) => p.id === id) ? id : 'darkroom';
+    const commit = () => {
+      document.documentElement.dataset.palette = valid;
+      try { localStorage.setItem('satyam-palette', valid); } catch (_) {}
+      document.querySelectorAll('[data-gt-palette]').forEach((el) => el.classList.toggle('is-active', el.dataset.gtPalette === valid));
+      document.querySelectorAll('.pg-swatch').forEach((el) => el.classList.toggle('is-active', el.dataset.paletteBtn === valid));
+    };
+    if (typeof document.startViewTransition === 'function' && !reduced()) document.startViewTransition(commit);
+    else commit();
+    return valid;
+  }
 
   function tick(freq = 660, dur = 0.03) {
     if (!sfxOn) return;
+    const now = performance.now();
+    if (now - lastTickAt < 45) return;
+    lastTickAt = now;
     try {
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -47,7 +72,7 @@
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(freq, t);
       osc.frequency.exponentialRampToValueAtTime(freq * 0.52, t + dur);
-      g.gain.setValueAtTime(0.045, t);
+      g.gain.setValueAtTime(0.04, t);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       osc.connect(g); g.connect(audioCtx.destination);
       osc.start(t); osc.stop(t + dur);
@@ -87,9 +112,25 @@
     const modeEl = make('button', { class: 'pg-glass pg-mode pg-mono', title: 'Press ? for Vim keys, ~ for shell' },
       make('i'), make('span', {}, 'NORMAL'));
 
+    let savedPalette = 'default';
+    try { savedPalette = localStorage.getItem('satyam-palette') || 'default'; } catch (_) {}
+    savedPalette = applyPalette(savedPalette);
+
+    const swatchWrap = make('span', { class: 'pg-swatches', role: 'group', 'aria-label': 'Accent palette switcher' },
+      ...PALETTES.map((p) => make('button', {
+        class: 'pg-swatch' + (p.id === savedPalette ? ' is-active' : ''),
+        type: 'button',
+        'data-palette-btn': p.id,
+        style: `background:${p.color}`,
+        title: `Palette: ${p.label}`,
+        'aria-label': `Switch palette to ${p.label}`
+      }))
+    );
+
     const dock = make('div', { class: 'pg-glass pg-dock' },
       make('button', { class: 'pg-chip', 'data-act': 'toy', title: 'Interactive proof (t)' },
         make('span', { class: 'pg-dot-live' }), TOY_LABELS[activeBrand]),
+      swatchWrap,
       make('button', { class: 'pg-chip', 'data-act': 'sfx', title: 'Toggle micro-SFX (default OFF)' }, 'sfx:off'),
       make('button', { class: 'pg-chip', 'data-act': 'shell', title: 'Open terminal (~ or /)' }, '>_'));
 
@@ -397,6 +438,14 @@
     });
 
     dock.addEventListener('click', (e) => {
+      const swatch = e.target.closest('[data-palette-btn]');
+      if (swatch) {
+        const picked = applyPalette(swatch.dataset.paletteBtn);
+        dock.querySelectorAll('.pg-swatch').forEach((el) => el.classList.toggle('is-active', el.dataset.paletteBtn === picked));
+        tick(740, 0.025);
+        toast(`Palette: ${picked}`);
+        return;
+      }
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
       if (btn.dataset.act === 'shell') toggleShell();
@@ -406,6 +455,22 @@
     modeEl.addEventListener('click', () => toast('Keys: j/k scroll | g/G top/end | 1-5 sites | ~ or / shell | t toy', 3200));
     shellEl.querySelector('[data-act="close-shell"]').addEventListener('click', () => toggleShell(false));
     document.addEventListener('copy', () => { toast('Copied to clipboard'); tick(820, 0.028); });
+
+    const hlBand = document.querySelector('.hairline-band');
+    if (hlBand && !reduced() && window.matchMedia('(hover: hover)').matches) {
+      hlBand.addEventListener('pointermove', (e) => {
+        const r = hlBand.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        hlBand.style.setProperty('--mx', nx.toFixed(3));
+        hlBand.style.setProperty('--my', ny.toFixed(3));
+      }, { passive: true });
+      hlBand.addEventListener('pointerleave', () => {
+        hlBand.style.setProperty('--mx', '0');
+        hlBand.style.setProperty('--my', '0');
+      });
+    }
 
     document.addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;

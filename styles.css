@@ -138,9 +138,64 @@ body {
   overflow-x: clip;
 }
 
+/* Hairline pointer-reactive isometric divider (zero rAF, pure CSS vars) */
+.hairline-band {
+  position: relative;
+  width: 100%;
+  height: 88px;
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-muted);
+  --mx: 0;
+  --my: 0;
+}
+.hairline-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hl-layer {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hl-back { transform: translate3d(calc(var(--mx) * 6px), calc(var(--my) * 3px), 0); }
+.hl-mid { transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 6px), 0); }
+.hl-front { transform: translate3d(calc(var(--mx) * 22px), calc(var(--my) * 9px), 0); }
+@media (prefers-reduced-motion: reduce) {
+  .hl-layer { transition: none; transform: none !important; }
+}
+
 ::selection {
-  background-color: var(--accent);
-  color: var(--accent-ink);
+  background-color: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: inherit;
+}
+
+/* Astryx-inspired token palettes (one-click switchable via [data-palette]) */
+:root[data-palette="matcha"] {
+  --accent: #6da358;
+  --accent-ink: #0c120e;
+}
+:root[data-palette="cobalt"] {
+  --accent: #3b82f6;
+  --accent-ink: #f8fafc;
+}
+:root[data-palette="stone"] {
+  --accent: #8f8a81;
+  --accent-ink: #0e0e0d;
+}
+:root[data-palette="copper"] {
+  --accent: #c86d3b;
+  --accent-ink: #fdfbf7;
+}
+
+a,
+button,
+[role="button"],
+.btn,
+.theme-btn,
+input[type="button"],
+input[type="submit"] {
+  touch-action: manipulation;
 }
 
 a {
@@ -2755,6 +2810,7 @@ body {
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
+  -webkit-user-select: none;
 }
 
 .reel-viewport.is-dragging {
@@ -2779,7 +2835,6 @@ body {
   flex-direction: column;
   gap: 0.85rem;
   transform-origin: center bottom;
-  will-change: transform;
 }
 
 @media (max-width: 640px) {
@@ -2804,7 +2859,6 @@ body {
   object-fit: cover;
   display: block;
   pointer-events: none;
-  will-change: transform;
 }
 
 .reel-cap {

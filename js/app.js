@@ -1427,6 +1427,8 @@ function initDragReel() {
   let maxScroll = 0;
   let lspeed = 0;
   let lastFrameTime = performance.now();
+  let vpCenter = 0;
+  let slideCenters = [];
 
   function measure() {
     const style = window.getComputedStyle(viewport);
@@ -1435,6 +1437,8 @@ function initDragReel() {
     const visibleW = Math.max(1, viewport.clientWidth - padLeft - padRight);
     maxScroll = Math.max(0, track.scrollWidth - visibleW);
     targetX = Math.max(-maxScroll, Math.min(0, targetX));
+    vpCenter = viewport.clientWidth * 0.5;
+    slideCenters = slides.map((slide) => slide.offsetLeft + slide.offsetWidth * 0.5);
   }
 
   function stepSize() {
@@ -1481,14 +1485,14 @@ function initDragReel() {
     const skew = isCoarse ? 0 : Math.max(-7.5, Math.min(7.5, lspeed * -0.0052));
     track.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
 
-    const vpCenter = viewport.clientWidth * 0.5;
     const parallaxBoost = isCoarse ? 14 : 24 + Math.min(28, Math.abs(lspeed) * 0.016);
+    const vpWidth = Math.max(1, vpCenter * 2);
     slides.forEach((slide, i) => {
       slide.style.transform = isCoarse || Math.abs(skew) < 0.05 ? "" : `skewX(${skew.toFixed(2)}deg)`;
       const img = imgs[i];
-      if (img) {
-        const slideCenter = slide.offsetLeft + currentX + slide.offsetWidth * 0.5;
-        const rel = Math.max(-1.2, Math.min(1.2, (slideCenter - vpCenter) / Math.max(1, viewport.clientWidth)));
+      if (img && slideCenters[i] !== undefined) {
+        const slideCenter = slideCenters[i] + currentX;
+        const rel = Math.max(-1.2, Math.min(1.2, (slideCenter - vpCenter) / vpWidth));
         img.style.transform = `translate3d(${(rel * -parallaxBoost).toFixed(1)}px, 0, 0)`;
       }
     });
@@ -1511,6 +1515,10 @@ function initDragReel() {
 
   viewport.addEventListener("pointerdown", (ev) => {
     if (ev.button !== 0 && ev.pointerType === "mouse") return;
+    if (ev.pointerType === "mouse") ev.preventDefault();
+    try {
+      window.getSelection()?.removeAllRanges();
+    } catch (_) {}
     isDragging = true;
     startPointerX = ev.clientX;
     lastPointerX = ev.clientX;
@@ -1761,16 +1769,35 @@ function initCursorAndPreviews() {
   document.addEventListener("pointerleave", () => {
     pointerActive = false;
     reticle.classList.remove("is-active");
+    setReticleLabel("");
     previewOpen = false;
     preview.classList.remove("is-visible");
   });
+
+  window.addEventListener("blur", () => {
+    pointerActive = false;
+    reticle.classList.remove("is-active");
+    setReticleLabel("");
+  });
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (reticle.classList.contains("is-labeled")) setReticleLabel("");
+    },
+    { passive: true }
+  );
 
   // Event delegation for contextual reticle labels + directional row sweep + archive preview
   document.addEventListener("pointerover", (ev) => {
     if (!(ev.target instanceof Element)) return;
 
-    // Never show cursor reticle on top of header nav links, open dialogs, or archive preview rows!
-    if (ev.target.closest("header, nav, dialog, .k-drawer, .k-nav-preview, .k-ask-fab, .k-ask-panel, .k-admin-tab, .k-admin-card")) {
+    // Never show cursor reticle on top of header nav links, open dialogs, dock, HUD, or archive preview rows!
+    if (
+      ev.target.closest(
+        "header, nav, dialog, .k-drawer, .k-nav-preview, .k-ask-fab, .k-ask-panel, .k-admin-tab, .k-admin-card, .k-scroll-hud, .pg-dock, .pg-mode, .pg-toy, .pg-shell"
+      )
+    ) {
       reticle.classList.add("is-hidden");
       setReticleLabel("");
       return;

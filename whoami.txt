@@ -1,0 +1,11 @@
+$ whoami
+Satyam Kumar (@Satyamjha108)
+Native macOS / iOS / Android & Local-First AI Engineer
+B.Tech AI & ML · Sandip University, Nashik
+
+$ brew tap satyamjha108/tap
+brew install --cask satyamjha108/tap/phone-link-mac
+brew install --cask satyamjha108/tap/tare
+
+$ curl -s https://satyamkumar.me/llms.txt
+Full index of flagship apps, AI/RAG systems, web games, and open-source PRs.

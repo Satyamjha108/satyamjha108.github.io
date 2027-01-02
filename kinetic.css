@@ -871,21 +871,21 @@ dialog.k-drawer[open].is-visible::backdrop {
   }
 }
 
-/* Fixed 0px bottom-right live scroll chapter HUD (desktop/tablet) */
+/* Fixed 0px bottom-right live scroll chapter HUD (stacked cleanly ABOVE ASK ME) */
 .k-scroll-hud {
   position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
+  right: 0.75rem;
+  bottom: 3.35rem;
   z-index: 90;
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.45rem 0.7rem;
+  gap: 0.55rem;
+  padding: 0.36rem 0.62rem;
   border: 1px solid var(--rule-strong, #4a463b);
   background-color: var(--bg-void, #11110e);
   color: var(--ink, #eae6dc);
   font-family: var(--font-mono, "IBM Plex Mono", monospace);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
@@ -893,6 +893,9 @@ dialog.k-drawer[open].is-visible::backdrop {
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
   transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
 }
 
@@ -950,9 +953,9 @@ dialog.k-drawer[open].is-visible::backdrop {
    CORNER "ASK ME" GROUNDED AI ASSISTANT (Zero backend, zero phone lag, 0px)
    Stacked cleanly above .k-scroll-hud on desktop; safe-area bottom corner on mobile.
    ========================================================================== */
-/* Editorial polish: keep corner tools unobtrusive and clear of hero text & CTAs */
-.k-ask-fab { right: 0.75rem !important; bottom: 0.5rem !important; padding: 0.32rem 0.62rem !important; font-size: 0.62rem !important; opacity: 0.88; }
-.k-admin-tab { left: 0.75rem !important; bottom: 0.5rem !important; padding: 0.3rem 0.58rem !important; font-size: 0.62rem !important; opacity: 0.88; }
+/* Editorial polish: keep corner tools unobtrusive and zero-overlap with center dock */
+.k-ask-fab { right: 0.75rem !important; bottom: 0.875rem !important; padding: 0.34rem 0.64rem !important; font-size: 0.62rem !important; opacity: 0.92; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.k-admin-tab { left: 0.75rem !important; bottom: 0.875rem !important; padding: 0.32rem 0.6rem !important; font-size: 0.62rem !important; opacity: 0.92; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
 .k-ask-fab:hover, .k-admin-tab:hover { opacity: 1; }
 @media (max-width: 900px) { .k-admin-tab { display: none !important; } }
 .k-ask-fab {

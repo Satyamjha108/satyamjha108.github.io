@@ -1,0 +1,38 @@
+# Satyam Kumar — satyamkumar.me
+> Native macOS, iOS, Android, and local-first AI systems engineer (Sandip University, Nashik · B.Tech AI & ML).
+
+## Flagship Software
+- Mac Digital Wellbeing (v0.3.0): Zero-sudo Screen Time & nanojoule battery attribution (Swift 6.4 + Blood 0.0.27 + 2.0 KB WASM32).
+  https://satyamkumar.me/mac-digital-wellbeing/
+- Tare Suite (v1.1.0, MIT): Offline, Trash-first storage cleaner for macOS, iOS & Android with Ollama duplicate auditor.
+  Install: `brew install --cask satyamjha108/tap/tare`
+  https://satyamkumar.me/tare-mac/
+- Phone Link for Mac (v2.0.0, 4 stars, MIT): Local Wi-Fi & Bluetooth Android-to-macOS continuity (X25519 / AES-256-GCM, TCP 48721-48724).
+  Install: `brew install --cask satyamjha108/tap/phone-link-mac`
+  https://satyamkumar.me/phone-link-mac/
+- MacLink Hotspot (v1.3.0): 5-mode USB & 5 GHz AWDL wireless bridge (awdl0 <-> owl0, RAM-only tmpfs kernel rollback).
+  https://satyamkumar.me/maclink-hotspot/
+
+## AI, Web & 3D Projects
+- CampusOS: https://satyamkumar.me/campus-os/
+- Bharat Civic Scheme RAG: https://satyamkumar.me/bharat-civic-scheme-rag/
+- Sentinel DevOps Agent: https://satyamkumar.me/sentinel-devops-agent/
+- Edge Vision MLOps: https://satyamkumar.me/edge-vision-mlops/
+- Zwinkit: https://satyamkumar.me/zwinkit/
+- Sandip University ERP: https://satyamkumar.me/sandip-university-erp/
+- AI Systems Lab: https://github.com/Satyamjha108/ai-systems-lab
+- Nexus Graph RAG: https://github.com/Satyamjha108/nexus-graph-rag
+- LLM Guardrails Gateway: https://github.com/Satyamjha108/llm-guardrails-gateway
+- StreamGuard ML: https://github.com/Satyamjha108/streamguard-ml
+- Distributed ML Inference Worker: https://github.com/Satyamjha108/distributed-ml-inference-worker
+- Multi-Agent Code Sandbox: https://github.com/Satyamjha108/multi-agent-code-sandbox
+- Gully Surfers (3D Web): https://satyamkumar.me/gully-surfers/
+- Bharat Sniper (3D Web): https://satyamkumar.me/bharat-sniper/
+- Ludo Royal v2.0: https://satyamkumar.me/ludo-royal/
+- Serpent & Summit v2.0: https://satyamkumar.me/serpent-and-summit/
+- RPS Royale: https://satyamkumar.me/stone-paper-scissors/
+
+## Contact
+- Portfolio: https://satyamkumar.me/
+- GitHub: https://github.com/Satyamjha108
+- Email: Satyamjha8424@gmail.com

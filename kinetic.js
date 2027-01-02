@@ -214,6 +214,10 @@
       setSplit(((cx - rect.left) / rect.width) * 100);
     }
     box.addEventListener("pointerdown", (ev) => {
+      if (ev.pointerType === "mouse") ev.preventDefault();
+      try {
+        window.getSelection()?.removeAllRanges();
+      } catch (_) {}
       dragging = true;
       box.setPointerCapture(ev.pointerId);
       updateFromClientX(ev.clientX);
@@ -979,6 +983,17 @@
     document.body.appendChild(hud);
 
     let hudPending = false;
+    let cachedOffsets = [];
+    const cacheOffsets = () => {
+      cachedOffsets = sections.map((sec) => ({
+        name: sec.id.replace(/[-_]/g, " "),
+        top: sec.offsetTop,
+      }));
+    };
+    cacheOffsets();
+    window.addEventListener("resize", cacheOffsets, { passive: true });
+    window.addEventListener("load", cacheOffsets, { passive: true });
+
     const update = () => {
       hudPending = false;
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -990,11 +1005,9 @@
 
       let activeName = "Top";
       const mid = window.scrollY + window.innerHeight * 0.38;
-      sections.forEach((sec) => {
-        if (sec.offsetTop <= mid) {
-          activeName = sec.id.replace(/[-_]/g, " ");
-        }
-      });
+      for (let i = 0; i < cachedOffsets.length; i += 1) {
+        if (cachedOffsets[i].top <= mid) activeName = cachedOffsets[i].name;
+      }
       secLabel.textContent = activeName;
     };
 
